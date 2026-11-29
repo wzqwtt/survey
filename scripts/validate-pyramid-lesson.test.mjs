@@ -26,6 +26,8 @@ import {
   validateLesson11Diagram,
   validateLesson12Content,
   validateLesson12Diagram,
+  validateLesson13Content,
+  validateLesson13Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -1541,6 +1543,140 @@ test('validateLessonFile accepts lesson 12 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-11-28-lesson-12.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson13Content rejects missing order source and wrong micro answer', () => {
+  const badSnippet = `
+原创虚构 好像 可能 还不确定
+撑住 回头检查
+归纳 演绎
+relate vertically and horizontally
+When ideas are not arranged in a clear and logical order
+Organise your reasoning into a clear and logical structure
+Check your ideas carefully
+教学设计 核对先后
+第6课 第7课 第10课 第12课 第14课 阶段复习
+书中写明只有四种标准顺序
+排列顺序 顺序原则
+过去两年东区环形慢跑道整条洒水多在周二四六点前完成，慢跑者投诉路面打滑好像每月一两次，还不确定是否与洒水直接相关。
+分段洒水试点两周：有人说入口不再同时湿路，也有人抱怨要等第二段才能跑完整圈，还不确定哪种声音更多。
+试点只覆盖十个清晨，全园区常跑时段登记约六十人，样本好像还不够代表全体。
+洒水车司机班表好像只能多绕一圈，还不确定周三是否能加一班。
+东区三个入口旁消防栓检修还没对接物业，白天是否禁水还没核对。
+有人希望保留整段保湿，也有人说分段可能减少投诉；上周投诉条数好像在一到四条之间波动，还没有连续八周的记录。
+<CaseCompare verbose="理由一试点 理由二历史" conclusion="不宜现在就宣布东区全线改成分段错开洒水；应先核对消防栓检修禁水时段与司机班表能否多绕一圈。" />
+title: '合规与禁水'
+title: '试点与投诉'
+title: '运维班表'
+compareNotes 同一批事实 乱序 顺序原则
+垃圾袋
+<MicroExercise correctId="A" explanation="纵向撑住很好" options={[
+  { id: 'A', text: '必须全面改' },
+  { id: 'B', text: '先核对围挡再试点' },
+]} />
+PyramidDiagram 组件
+p. 88
+`;
+  const root = path.resolve(import.meta.dirname, '..');
+  const errors = validateLesson13Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('Questioning the order') || e.includes('grouping')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('正确答案应为 B')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('官方') || e.includes('固定几种')), errors.join('; '));
+  assert.ok(errors.length >= 4, `expected multiple errors, got ${errors.length}`);
+});
+
+test('validateLesson13Diagram rejects bad supports and empty order caption', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr-13-'));
+  const diagramPath = path.join(root, 'src/data');
+  fs.mkdirSync(diagramPath, {recursive: true});
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-13-diagram.json'),
+    JSON.stringify({
+      caption: '示意图',
+      levels: [
+        {
+          id: 'step',
+          layer: 'top',
+          items: [{id: 's1', text: '立即全线改洒水必须执行'}],
+        },
+        {
+          id: 'reasons',
+          layer: 'middle',
+          label: '理由',
+          items: [
+            {id: 'r1', text: '理由一：试点'},
+            {id: 'r2', text: '理由二：班表'},
+          ],
+        },
+        {
+          id: 'facts',
+          layer: 'bottom',
+          items: [
+            {
+              id: 'f1',
+              supports: 'r9',
+              text: '东区三个入口旁消防栓检修还没对接物业，白天是否禁水还没核对。',
+            },
+          ],
+        },
+      ],
+    }),
+  );
+  const errors = validateLesson13Diagram(root);
+  assert.ok(errors.some((e) => e.includes('排列') || e.includes('顺序')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('supports') || e.includes('r9')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('三条') || e.includes('正好')), errors.join('; '));
+});
+
+test('validateLesson13Content rejects fact drift and missing order compareNotes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const snippet = `
+原创虚构 好像 可能 还不确定
+撑住 回头检查
+归纳 演绎
+relate vertically and horizontally
+When ideas are not arranged in a clear and logical order
+Organise your reasoning into a clear and logical structure
+Check your ideas carefully
+Questioning the order of a grouping
+教学设计 核对先后 时间先后
+第7课 第10课 第12课 第14课 阶段复习
+排列顺序 排队
+过去两年东区环形慢跑道整条洒水多在周二四六点前完成，慢跑者肯定每月都打滑。
+分段洒水试点两周：有人说入口不再同时湿路，也有人抱怨要等第二段才能跑完整圈，还不确定哪种声音更多。
+试点只覆盖十个清晨，全园区常跑时段登记约六十人，样本好像还不够代表全体。
+洒水车司机班表好像只能多绕一圈，还不确定周三是否能加一班。
+东区三个入口旁消防栓检修还没对接物业，白天是否禁水还没核对。
+有人希望保留整段保湿，也有人说分段可能减少投诉；上周投诉条数好像在一到四条之间波动，还没有连续八周的记录。
+<CaseCompare verbose="理由一试点 理由二历史 东区三个入口旁消防栓检修还没对接物业，白天是否禁水还没核对。" conclusion="不宜现在就宣布东区全线改成分段错开洒水；应先核对消防栓检修禁水时段与司机班表能否多绕一圈；「三周」为原创教学建议观察窗口。" />
+title: '合规与禁水：应最先核对。'
+title: '试点与投诉：样本小感受不一。'
+title: '运维班表：周三能不能加一班还不确定。'
+compareNotes 两版差不多
+垃圾袋
+不代替第12课纵向
+<MicroExercise correctId="B" explanation="B 按核对先后 A 编号乱跳" options={[
+  { id: 'B', text: '不宜现在就改；先核对围挡与样本' },
+  { id: 'A', text: '理由三投诉 理由一试开 理由二围挡' },
+  { id: 'C', text: '岗亭冬青修剪' },
+]} />
+`;
+  const errors = validateLesson13Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('字面') || e.includes('两年')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('顺序') || e.includes('原则') || e.includes('compareNotes')), errors.join('; '));
+});
+
+test('validateLessonFile accepts lesson 13 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-11-29-lesson-13.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;

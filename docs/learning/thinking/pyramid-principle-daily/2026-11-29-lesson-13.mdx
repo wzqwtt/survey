@@ -1,0 +1,167 @@
+---
+series: pyramid
+sidebar_position: 14
+sidebar_label: 第13课
+title: 第13课：检查一组理由的排列顺序
+description: 并列理由成立后，还要检查排列顺序是否有清楚原则，避免乱序让读者迷失在并列块里。
+tags: [金字塔原理, 每日学习]
+date: 2026-11-29
+lesson: 13
+one_liner: 并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+---
+
+import PyramidSeriesRoot from '@site/src/components/pyramid-series/PyramidSeriesRoot';
+import LessonChrome from '@site/src/components/pyramid-series/LessonChrome';
+import CourseRoadmap from '@site/src/components/pyramid-series/CourseRoadmap';
+import LessonHero from '@site/src/components/pyramid-series/LessonHero';
+import PyramidDiagram from '@site/src/components/pyramid-series/PyramidDiagram';
+import CaseCompare from '@site/src/components/pyramid-series/CaseCompare';
+import MicroExercise from '@site/src/components/pyramid-series/MicroExercise';
+import CollapsiblePanel from '@site/src/components/pyramid-series/CollapsiblePanel';
+import ReviewPrompt from '@site/src/components/pyramid-series/ReviewPrompt';
+import diagram from '@site/src/data/pyramid-lesson-13-diagram.json';
+
+<PyramidSeriesRoot>
+
+<LessonChrome
+  seriesTitle="《金字塔原理》每日一小课"
+  lessonLabel="第13课：检查一组理由的排列顺序"
+  designMinutes="3 到 5 分钟"
+  localeDate="2026-11-29"
+/>
+
+<CourseRoadmap currentLesson={13} />
+
+<LessonHero oneLiner="并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。" />
+
+上一课我们练过：金字塔搭好后要回头检查，顶端结论有没有被下层理由撑住。
+
+今天只练一件事：**并列的一组理由，排好队了吗？** 第 12 课看的是纵向；本课看的是**同一组已经并列的理由，为什么第二条在第二，而不是随便调到第一或第三**。第 7 课已练并列理由的个数与分组，本课不把「有三个理由」当核心。第 10 课已辨认归纳与演绎；本课不重讲定义，也不把演绎链条包装成必须背诵的「全书固定顺序」。
+
+本课的生活案例与练习均为原创虚构，不是原书案例，也不是真实事件。
+
+## 为什么并列也要排队
+
+官网[课程页](https://www.barbaraminto.com/course)在 **The Basic Pyramid Concept** 中写明：想法在结构中 **relate vertically and horizontally**。第 12 课聚焦纵向；**本课聚焦横向里同一组并列理由的排列顺序**——条数与分组过关之后，读者还需要知道：你按什么原则把它们从左到右（或从上到下）排成这样。
+
+[Pearson 书目页](https://www.pearson.com/en-gb/subject-catalog/p/the-pyramid-principle/P200000015259/9781292763255)的**出版社公开介绍**写明：“When ideas are not arranged in a clear and logical order, it may confuse the readers.” 同页还有 “Organise your reasoning into a clear and logical structure.”、“Check your ideas carefully to make sure they are effective before you present them.” **公开目录** Part 2 有 “Questioning the order of a grouping”——本课把它落实为：**问这组并列理由，有没有让读者跟得上的排列原则**。不写章节页码。
+
+[概念页](https://www.barbaraminto.com/concept)说明：相似事实收成组、抽出见解、再组成金字塔。本课用来说明：**一组见解排好顺序**，读者才不容易在并列块里跳来跳去。不重讲怎么从事实抽见解（第 6 课已练）。
+
+下列说明是本课**教学设计**，用来说明什么叫「清楚而有逻辑的顺序」，不当作书中逐字原句，也不是对原书目录的完整复述：
+
+1. 并列理由可以讨论同一判断时，仍要先选定一条**排列原则**，并在这一段里贯彻到底。
+2. **常见教学设计示例**（须在本段自声明原则，勿写成全书标准分类）：
+   - **核对先后**：先做会卡死方案的约束（合规、禁水、安全窗口），再看试点与记录，最后才谈班表与人力。
+   - **时间先后**：按事情发生的自然步骤排，避免读者在时间线上来回跳。
+   - **重要性**：先写读者最关心的风险或代价，再写次要条件——但须与案例一致，不能偷偷重排事实强度。
+3. 没有原则时，常见症状是：重要约束埋在段尾、试点结论插在班表后面、或「理由一、二、三」只是占位编号——读者不知道你下一站要讲什么。
+4. 排序不能用来**升格**事实：「好像」「可能」「还不确定」在理由里怎么出现，与第 12 课一样，不能借换顺序变成「必须」「肯定」。
+
+后续课次只作衔接、不在本课展开：第 14 课拟做「阶段复习：把检查步骤串起来」（复习第 7、12、13 课的检查，不是原书目录）。
+
+<PyramidDiagram data={diagram} />
+
+<CaseCompare
+  scene="场景：园区慢跑道养护组要在内网写说明，答复常跑同事：要不要把东区环形慢跑道洒水，从「每周二四清晨整条同时洒水」改成「按三个入口分段、错开半小时洒水」。"
+  verbose="关于东区洒水调整。记得分类扔垃圾袋。结论：不宜现在就宣布东区全线改成分段错开洒水；应先核对消防栓检修禁水时段，再看清试点样本与投诉记录，然后才核对司机班表能否多绕一圈；其后可再考虑一次限定范围的分段试做。「三周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。理由三：有人希望保留整段保湿，也有人说分段可能减少投诉；上周投诉条数好像在一到四条之间波动，还没有连续八周的记录。洒水车司机班表好像只能多绕一圈，还不确定周三是否能加一班。理由一：分段洒水试点两周：有人说入口不再同时湿路，也有人抱怨要等第二段才能跑完整圈，还不确定哪种声音更多；试点只覆盖十个清晨，全园区常跑时段登记约六十人，样本好像还不够代表全体。理由二：过去两年东区环形慢跑道整条洒水多在周二四六点前完成，慢跑者投诉路面打滑好像每月一两次，还不确定是否与洒水直接相关。东区三个入口旁消防栓检修还没对接物业，白天是否禁水还没核对。合规句放在段尾，容易被掠过。"
+  conclusion="总判断：不宜现在就宣布东区全线改成分段错开洒水；应先核对消防栓检修禁水时段，再看清试点样本与投诉记录，然后才核对司机班表能否多绕一圈；其后可再考虑一次限定范围的分段试做。「三周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。"
+  reasons={[
+    {
+      title: '合规与禁水窗口：消防栓检修与白天禁水还没对接，应最先核对，以免尚未核对就安排作业。',
+      facts: [
+        '东区三个入口旁消防栓检修还没对接物业，白天是否禁水还没核对。',
+      ],
+    },
+    {
+      title: '试点与投诉记录：两周试点样本好像还不够、感受不一，投诉条数好像有波动，还看不清能否支撑改全线。',
+      facts: [
+        '过去两年东区环形慢跑道整条洒水多在周二四六点前完成，慢跑者投诉路面打滑好像每月一两次，还不确定是否与洒水直接相关。',
+        '分段洒水试点两周：有人说入口不再同时湿路，也有人抱怨要等第二段才能跑完整圈，还不确定哪种声音更多。',
+        '试点只覆盖十个清晨，全园区常跑时段登记约六十人，样本好像还不够代表全体。',
+        '有人希望保留整段保湿，也有人说分段可能减少投诉；上周投诉条数好像在一到四条之间波动，还没有连续八周的记录。',
+      ],
+    },
+    {
+      title: '运维班表能力：司机班表好像只能多绕一圈，周三能否加一班还不确定，应排在看清试点之后。',
+      facts: [
+        '洒水车司机班表好像只能多绕一圈，还不确定周三是否能加一班。',
+      ],
+    },
+  ]}
+  compareNotes={[
+    '啰嗦版与结构版使用同一批事实与不确定性措辞（「好像」「还不确定」等保持原样）；差别在于并列理由有没有清楚的排列原则，而不是偷偷增删事实或把结论写得更满。',
+    '啰嗦版用「理由一、二、三」占位，却把偏好与投诉放在最前、班表夹在中间又没有理由标签、历史投诉与合规同段、合规禁水压在段尾——读者不知道下一步该先核对什么。',
+    '结构版采用教学设计里的**核对先后**原则：先合规禁水窗口，再试点与投诉记录，最后运维班表；三条理由标题点出顺序逻辑，而不是空编号。',
+    '垃圾袋分类提醒是旁支，结构版未把它升格为理由，与正文一致。',
+    '两版顶端判断一致且已减弱，本课练的是顺序，不是重讲纵向撑住或个数分组。',
+  ]}
+/>
+
+<MicroExercise
+  prompt="港区公共车行岗亭要在张贴栏写一则简短说明：是否把临停证补办窗口，从「只有午间一小时」改成「工作日上午加开四十分钟」。已知：过去半年午间排队平均要等候十二到十八分钟，有人说上午加开可能缓解，也有人说岗亭只有一名录入员，还不确定上午能否同时管进出杆；上个月试开两次上午四十分钟：有人说少排队，也有人说挡了装修货车卸货，还不确定哪种声音更多；试开只覆盖四个工作日，月均办证约一百二十件，样本好像不够；隔壁消防通道画线翻新还没对接物业，上午围挡会不会占车位还没核对；有人希望保留午间集中办理，也有人说分段加开可能减少投诉；上周投诉条数好像在零到两条之间波动，还没有连续六周的记录。哪一种写法体现了「并列理由按清楚原则排队」，而不是「理由能并列但读者不知道你下一步讲什么」？"
+  options={[
+    {
+      id: 'A',
+      text: '不宜现在就改上午加开。理由三：投诉零到两条还没六周记录。理由一：试开有人说少排队也有人说挡卸货还不确定哪种更多；试开只有四个工作日样本好像不够。理由二：消防通道画线还没对接上午围挡占不占车位不知道。录入员上午能否管杆还不确定。',
+    },
+    {
+      id: 'B',
+      text: '不宜现在就宣布上午全线加开四十分钟；应先核对消防通道围挡与车位是否冲突，再对照试开样本与投诉记录，最后看一名录入员上午能否同时管进出杆；再考虑限定范围试开（「十天」为原创教学建议观察窗口，不是已确认可立即开工的承诺）。',
+    },
+    {
+      id: 'C',
+      text: '岗亭旁冬青记得修剪，别挡车牌识别镜头。',
+    },
+  ]}
+  correctId="B"
+  explanation="B 按核对先后重排：先合规围挡，再试点与投诉记录，最后人力与杆机能力，并列块跟得上。A 虽仍是并列理由，但编号乱跳、投诉抢在合规之前，没有顺序原则。C 只有旁支。"
+/>
+
+<ReviewPrompt
+  questions={[
+    '你这组并列理由，如果让读者猜「下一段要讲什么」，他能猜对吗？依据哪条原则？',
+    '有没有把该先写的约束（合规、安全窗口）埋在段尾，或把时间步骤排成来回跳？',
+    '换顺序时，你有没有偷偷把「好像」「还不确定」讲得像已确认？',
+  ]}
+/>
+
+<CollapsiblePanel title="适用边界">
+  <p>这一课只教检查一组并列理由的排列顺序，不是完整出版前审稿流程。</p>
+  <ul>
+    <li>本课不代替第 7 课检查并列理由的个数与分组，也不把「有三个理由」当核心。</li>
+    <li>本课不代替第 12 课回头检查纵向关系；结论与理由能否撑住，请回上一课。</li>
+    <li>第 10 课归纳与演绎、第 11 课动笔前界定问题分别在前序课次练过；本课不重讲定义，也不声称书中只有固定几种「官方顺序」类型。</li>
+    <li>下一课「阶段复习：把检查步骤串起来」将复习第 7、12、13 课的检查要点；本课只预告第 14 课，不在此展开串联练习。</li>
+    <li>本系列学习顺序是自拟路线，不是原书 12 章课表；中文课文只借鉴 ASD-STE100 的简明写法，不是该标准的认证文本。</li>
+  </ul>
+</CollapsiblePanel>
+
+<CollapsiblePanel title="可靠来源">
+  <ul>
+    <li>
+      <a href="https://www.barbaraminto.com/course">课程页</a>：**The Basic Pyramid Concept** — 想法 **relate vertically and horizontally**；第 12 课练纵向，本课练同一组并列理由的横向排列顺序。（撰写本节前已打开课程页核对。）
+    </li>
+    <li>
+      <a href="https://www.barbaraminto.com/concept">概念页</a>：收成组、抽出见解、再组成金字塔；本课用来说明一组见解排好顺序才易读。（撰写本节前已打开概念页核对。）
+    </li>
+    <li>
+      <a href="https://www.pearson.com/en-gb/subject-catalog/p/the-pyramid-principle/P200000015259/9781292763255">
+        Pearson 书目页
+      </a>
+      ：**出版社公开介绍**含 “When ideas are not arranged in a clear and logical order, it may confuse the readers.”、“Organise your reasoning into a clear and logical structure.”、“Check your ideas carefully to make sure they are effective before you present them.”；**公开目录**有 “Questioning the order of a grouping”。不写章节页码。
+    </li>
+    <li>
+      <a href="https://www.barbaraminto.com/textbook">教材页</a>：1996 教材与 12 章表述不是本每日课表；本课不引用页码。
+    </li>
+    <li>
+      <a href="https://www.asd-ste100.org/">ASD-STE100</a> 与{' '}
+      <a href="https://www.asd-europe.org/standards-specifications/simplified-technical-english/what-are-the-basics-of-simplified-technical-english/">
+        ASD 简介
+      </a>
+      ：只用于说明课文写法的借鉴来源。
+    </li>
+  </ul>
+</CollapsiblePanel>
+
+</PyramidSeriesRoot>

@@ -118,6 +118,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson12Content(text, root));
   }
 
+  if (fm?.lesson === '13') {
+    errors.push(...validateLesson13Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -2714,6 +2718,308 @@ export function validateLesson12Diagram(root, lessonText = '') {
 
   if (lessonText && !lessonText.includes('过去一年周五多为现场自取')) {
     errors.push('下午茶惯例宜在正文中交代现场自取背景');
+  }
+
+  return errors;
+}
+
+const LESSON13_FACT_SNIPPETS = [
+  '过去两年东区环形慢跑道整条洒水多在周二四六点前完成，慢跑者投诉路面打滑好像每月一两次，还不确定是否与洒水直接相关。',
+  '分段洒水试点两周：有人说入口不再同时湿路，也有人抱怨要等第二段才能跑完整圈，还不确定哪种声音更多。',
+  '试点只覆盖十个清晨，全园区常跑时段登记约六十人，样本好像还不够代表全体。',
+  '洒水车司机班表好像只能多绕一圈，还不确定周三是否能加一班。',
+  '东区三个入口旁消防栓检修还没对接物业，白天是否禁水还没核对。',
+  '有人希望保留整段保湿，也有人说分段可能减少投诉；上周投诉条数好像在一到四条之间波动，还没有连续八周的记录。',
+];
+
+/**
+ * Lesson 13 semantics: questioning the order of a grouping — horizontal order of parallel reasons.
+ */
+export function validateLesson13Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第13课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!/撑住|回头检查/.test(text)) {
+    errors.push('上节回顾应概括第 12 课回头检查结论有没有被理由撑住');
+  }
+
+  if (!/第\s*7\s*课/.test(text) || !/个数|分组/.test(text)) {
+    errors.push('应说明第 7 课已做并列理由个数与分组检查，本课不把「有三个理由」当核心');
+  }
+
+  if (/本课重点是检查并列理由的个数|How to Look Critically at the Groupings/i.test(text)) {
+    errors.push('不要把第 7 课个数/分组检查写成本课核心（本课聚焦并列理由的排列顺序）');
+  }
+
+  if (!/归纳/.test(text) || !/演绎/.test(text)) {
+    errors.push('宜简要区分本课不重讲第 10 课归纳与演绎定义');
+  }
+
+  if (/官方四种|书中写明只有[三四]种/.test(text)) {
+    errors.push('勿声称书中只有固定几种官方顺序类型');
+  }
+
+  if (!/relate vertically and horizontally/i.test(text)) {
+    errors.push('应转述课程页 relate vertically and horizontally，并点明本课聚焦横向排列顺序');
+  }
+
+  if (!/When ideas are not arranged in a clear and logical order/i.test(text)) {
+    errors.push(
+      '应转述 Pearson When ideas are not arranged in a clear and logical order, it may confuse the readers',
+    );
+  }
+
+  if (!/Organise your reasoning into a clear and logical structure/i.test(text)) {
+    errors.push('应转述 Pearson Organise your reasoning into a clear and logical structure');
+  }
+
+  if (!/Check your ideas carefully/i.test(text)) {
+    errors.push('应转述 Pearson Check your ideas carefully to make sure they are effective before you present them');
+  }
+
+  if (!/Questioning the order of a grouping/i.test(text)) {
+    errors.push('应引用 Pearson 公开目录 Questioning the order of a grouping');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('排列原则示例应标明为教学设计');
+  }
+
+  if (!/核对先后|时间先后|重要性/.test(text)) {
+    errors.push('宜给出教学设计里的排列原则示例（如核对先后、时间先后或重要性）');
+  }
+
+  if (!/第\s*14\s*课|阶段复习/.test(text)) {
+    errors.push('适用边界或前瞻应预告第 14 课阶段复习');
+  }
+
+  if (!/排列顺序|顺序原则|排队/.test(text)) {
+    errors.push('应强调检查并列理由的排列顺序是否有清楚原则');
+  }
+
+  if (text.includes('完全等量')) {
+    errors.push('compareNotes 不应使用「完全等量」类表述');
+  }
+
+  for (const snippet of LESSON13_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare 应保留慢跑道洒水案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/理由\s*[一二三123]/.test(verbose)) {
+    errors.push('啰嗦版宜用无原则的「理由一、二、三」式占位或乱序');
+  }
+
+  if (verbose && !verbose.includes(LESSON13_FACT_SNIPPETS[4])) {
+    errors.push('啰嗦版与结构版宜使用同一字面事实句（含消防栓检修那句）');
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/同一批事实|相同事实/.test(text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实');
+  }
+
+  if (!/顺序|排列|核对先后|原则/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明啰嗦版乱序、结构版按顺序原则排列');
+  }
+
+  if (!/垃圾袋|垃圾/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（如垃圾袋分类提醒）');
+  }
+  if (caseBlock && /title:\s*'[^']*垃圾/.test(text)) {
+    errors.push('结构版不得把垃圾旁支升格为一条理由');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  const checkReasons = reasonTitles.filter((t) => /合规|试点|投诉|运维|班表|禁水/.test(t));
+  if (checkReasons.length !== 3) {
+    errors.push('CaseCompare 结构版应有三条并列理由（合规、试点与投诉、运维班表等）');
+  }
+  if (reasonTitles.some((t) => /^理由\s*[一二三123]/.test(t.trim()))) {
+    errors.push('结构版不宜用「理由一、二、三」式标题（留给啰嗦版作错例）');
+  }
+
+  if (!/第\s*12\s*课.*纵向|纵向.*第\s*12\s*课|不代替.*12/.test(text)) {
+    errors.push('适用边界应说明本课不代替第 12 课纵向撑住检查');
+  }
+
+  errors.push(...validateLesson13Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /野餐|群聊|出租房|年会抽奖|捐步|消防演练|三楼会议室|工牌|晨间短讯|六点半|工具屋|扫码柜|下午茶|点单配送|现场自取|员工书屋|慢跑|洒水|慢跑道/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
+  }
+
+  if (microBlock) {
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/核对|顺序|先后|不宜|试开|围挡/.test(optionB)) {
+      errors.push('MicroExercise B 宜体现按清楚原则重排并列理由');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/理由\s*[一二三123]|理由三|理由一/.test(optionA)) {
+      errors.push('MicroExercise A 宜体现理由能并列但排列无原则（如编号乱跳）');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/顺序|排列|原则|先后|乱跳/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明顺序原则，而不是重讲纵向撑住');
+    }
+    if (explanation && /纵向撑住|升格结论/.test(explanation)) {
+      errors.push('MicroExercise 解析不宜把本课重心写成纵向撑住');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  if (/p\.\s*\d+|第\s*\d+\s*页|页码\s*\d+/.test(text)) {
+    errors.push('第13课不应编造具体引语页码');
+  }
+
+  if (!/第\s*7\s*课|第\s*10\s*课|第\s*11\s*课|不代替|不重讲/.test(text)) {
+    errors.push('适用边界应提及本课不代替前几课已学步骤');
+  }
+
+  if (/社区共享工具屋|周五下午茶|书屋扫码|任务看板|卫生院|小程序号源|工牌自助/.test(text)) {
+    errors.push('本课案例不宜重复前几课已用场景');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 13 diagram: parallel reasons ordered by a clear principle (核对先后).
+ */
+export function validateLesson13Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-13-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-13-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-13-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/排列|顺序|核对/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明并列理由排列顺序');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText && !/不宜|先核对|还不能/.test(topText)) {
+    errors.push('图顶层应保持与课文一致的谨慎判断');
+  }
+  if (/三周|限定范围|观察窗口/.test(topText) && !/原创教学/.test(topText)) {
+    errors.push('图顶层期限或试点窗口应标明原创教学建议');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (!/并列|核对先后|顺序/.test(middle.label ?? '')) {
+    errors.push('图的中层标签应点出并列理由的排列原则');
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应正好三条并列理由');
+  }
+  if (reasonItems.some((i) => /^理由\s*[一二三123]/.test(i.text ?? ''))) {
+    errors.push('图的中层不宜用「理由一、二、三」式条目');
+  }
+
+  const r1 = reasonItems.find((i) => i.id === 'r1');
+  const r2 = reasonItems.find((i) => i.id === 'r2');
+  const r3 = reasonItems.find((i) => i.id === 'r3');
+  if (r1 && !/合规|禁水|消防栓/.test(r1.text ?? '')) {
+    errors.push('核对先后原则下 r1 宜为合规禁水类理由');
+  }
+  if (r2 && !/试点|投诉|样本/.test(r2.text ?? '')) {
+    errors.push('核对先后原则下 r2 宜为试点与投诉记录类理由');
+  }
+  if (r3 && !/班表|运维|司机/.test(r3.text ?? '')) {
+    errors.push('核对先后原则下 r3 宜为运维班表类理由');
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length < 6) {
+    errors.push('图底层应含慢跑道洒水案例六条事实');
+  }
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+  }
+
+  for (const snippet of LESSON13_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const r1Facts = facts.filter((f) => f.supports === 'r1');
+  if (!r1Facts.some((f) => /消防栓|禁水/.test(f.text))) {
+    errors.push('合规组应含消防栓检修与禁水类事实');
+  }
+  const r2Facts = facts.filter((f) => f.supports === 'r2');
+  if (
+    !r2Facts.some((f) => /试点|分段洒水/.test(f.text))
+    || !r2Facts.some((f) => /六十人|样本/.test(f.text))
+    || !r2Facts.some((f) => /投诉|一到四条/.test(f.text))
+  ) {
+    errors.push('试点投诉组应含试点感受、样本与投诉波动类事实');
+  }
+  const r3Facts = facts.filter((f) => f.supports === 'r3');
+  if (!r3Facts.some((f) => /司机|班表|周三/.test(f.text))) {
+    errors.push('运维组应含司机班表类事实');
+  }
+
+  if (lessonText && !lessonText.includes('东区三个入口旁消防栓检修')) {
+    errors.push('洒水案例宜在正文中交代消防栓检修背景');
   }
 
   return errors;
