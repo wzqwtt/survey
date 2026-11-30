@@ -28,6 +28,8 @@ import {
   validateLesson12Diagram,
   validateLesson13Content,
   validateLesson13Diagram,
+  validateLesson14Content,
+  validateLesson14Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -1677,6 +1679,161 @@ test('validateLessonFile accepts lesson 13 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-11-29-lesson-13.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson14Content rejects book order claim and wrong micro answer', () => {
+  const badSnippet = `
+原创虚构 好像 可能 还不确定
+排列顺序 清楚原则 迷路
+第7课 个数 分组 见解
+There are three reasons is not an appropriate insight
+第12课 撑住 纵向
+第13课 排列顺序 核对先后
+教学设计
+原书目录规定应先做第7课分组检查再做第12课纵向检查最后做第13课顺序检查
+Questioning the order of a grouping
+Questioning the problem-solving process
+Questioning the summary statement
+relate vertically and horizontally
+When ideas are not arranged in a clear and logical order
+Organise your reasoning into a clear and logical structure
+Check your ideas carefully
+Review your ideas and understand
+第15课 按检查步骤改一稿
+先分组 第7 再纵向 第12 最后顺序 第13
+过去一年周六上午多是九点到十二点连班；大约十点到十一点读者好像更多，但只有八个周末的手写点人数，还不确定能不能代表所有周六。
+上个月试了对班两个周六：有人说交接更清楚，也有人说换班时读者要多等一会儿，还不确定哪种感受更常见。
+试做只覆盖两个周六，约十四个值班位，月均周末班次大约四十个，样本好像还不够代表全体。
+服务台旁消防通道有时会堆捐赠纸箱；周末消防巡查时段还没对接物业，还不确定换班会不会挡住通道。
+有人只能值九十分钟，也有人更想连值三小时；上个月群里有两条消息说若拆班可能退出，条数好像太少，还不代表全体意愿。
+签到平板也许能拆成两个时段，但班表模板还没试过，还不确定同一上午能不能拆开登记。
+<CaseCompare verbose="下周六起必须全面改成两段对班 有三个理由" conclusion="下周六起必须全面改成两段对班" />
+title: '人力与工具：准班意愿不一。'
+title: '合规与通道：周末消防巡查与通道堆物还没对接，应最先核对，以免尚未核对就安排换班。'
+title: '试点与点人数：两次试做样本好像还不够、感受不一，历史点人数还不确定能否代表全体，还看不清能否支撑全面改班。'
+compareNotes 两版差不多
+花茶
+<MicroExercise correctId="A" explanation="A 编号改了就够" options={[
+  { id: 'A', text: '必须全面改窗口' },
+  { id: 'B', text: '先核对围挡' },
+]} />
+one_liner: 搭好金字塔后，把三项检查按顺序串起来。
+LessonHero oneLiner="不同的句子"
+localeDate="2026-11-29"
+date: 2026-11-29
+`;
+  const root = path.resolve(import.meta.dirname, '..');
+  const errors = validateLesson14Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('官方') || e.includes('原书')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('正确答案应为 B')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('conclusion') || e.includes('逐字')), errors.join('; '));
+  assert.ok(errors.length >= 4, `expected multiple errors, got ${errors.length}`);
+});
+
+test('validateLesson14Diagram rejects bad supports and missing chain caption', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr-14-'));
+  const diagramPath = path.join(root, 'src/data');
+  fs.mkdirSync(diagramPath, {recursive: true});
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-14-diagram.json'),
+    JSON.stringify({
+      caption: '示意图',
+      levels: [
+        {
+          id: 'step',
+          layer: 'top',
+          items: [{id: 's1', text: '下周六起必须全面改成两段对班'}],
+        },
+        {
+          id: 'reasons',
+          layer: 'middle',
+          label: '理由',
+          items: [
+            {id: 'r1', text: '试点'},
+            {id: 'r2', text: '合规'},
+            {id: 'r3', text: '人力'},
+          ],
+        },
+        {
+          id: 'facts',
+          layer: 'bottom',
+          items: [
+            {
+              id: 'f4',
+              supports: 'r2',
+              text: '服务台旁消防通道有时会堆捐赠纸箱；周末消防巡查时段还没对接物业，还不确定换班会不会挡住通道。',
+            },
+          ],
+        },
+      ],
+    }),
+  );
+  const errors = validateLesson14Diagram(root);
+  assert.ok(errors.some((e) => e.includes('三项检查') || e.includes('串')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('supports') || e.includes('r1')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('六条') || e.includes('fiction') || e.includes('虚构')), errors.join('; '));
+});
+
+test('validateLesson14Content rejects missing three-step compareNotes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const conclusion =
+    '总判断：不宜现在就宣布下周六起全面改成两段对班；应先核对周末消防巡查与通道堆物，再看清试做样本与点人数记录，然后才核对准班意愿与签到方式；其后可再考虑一次限定范围的对班试做。「四周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+  const snippet = `
+原创虚构 好像 可能 还不确定
+排列顺序 清楚原则 迷路
+第7课 个数 分组 见解
+There are three reasons is not an appropriate insight
+第12课 撑住 纵向
+第13课 排列顺序 核对先后
+教学设计 本系列阶段复习的教学设计
+Pearson 公开目录 Part 2 顺序是 Questioning the order of a grouping、Questioning the problem-solving process、Questioning the summary statement，与本系列先7再12再13不同
+Questioning the order of a grouping
+Questioning the problem-solving process
+Questioning the summary statement
+relate vertically and horizontally
+When ideas are not arranged in a clear and logical order
+Organise your reasoning into a clear and logical structure
+Check your ideas carefully
+Review your ideas and understand
+第15课 按检查步骤改一稿
+先做第7课的分组检查 再做第12课的纵向检查 最后做第13课的横向顺序检查
+过去一年周六上午多是九点到十二点连班；大约十点到十一点读者好像更多，但只有八个周末的手写点人数，还不确定能不能代表所有周六。
+上个月试了对班两个周六：有人说交接更清楚，也有人说换班时读者要多等一会儿，还不确定哪种感受更常见。
+试做只覆盖两个周六，约十四个值班位，月均周末班次大约四十个，样本好像还不够代表全体。
+服务台旁消防通道有时会堆捐赠纸箱；周末消防巡查时段还没对接物业，还不确定换班会不会挡住通道。
+有人只能值九十分钟，也有人更想连值三小时；上个月群里有两条消息说若拆班可能退出，条数好像太少，还不代表全体意愿。
+签到平板也许能拆成两个时段，但班表模板还没试过，还不确定同一上午能不能拆开登记。
+<CaseCompare verbose="下周六起必须全面改成两段对班 见解有三个理由 理由二意愿 理由一点人数 花茶" conclusion="${conclusion}" />
+title: '合规与通道：周末消防巡查与通道堆物还没对接，应最先核对，以免尚未核对就安排换班。'
+title: '试点与点人数：两次试做样本好像还不够、感受不一，历史点人数还不确定能否代表全体，还看不清能否支撑全面改班。'
+title: '人力与工具：准班意愿不一、退出消息好像太少，签到拆班还没试过，应排在看清试点之后。'
+compareNotes 两版用词差不多
+花茶
+<MicroExercise correctId="B" explanation="B 先分组再纵向再顺序 A 只改编号 C 旁支" options={[
+  { id: 'B', text: '不宜现在就改；先核对安全时段，再对照试做记录，最后看人力；好像还不够' },
+  { id: 'A', text: '理由三投诉 理由一试做' },
+  { id: 'C', text: '记得修剪冬青' },
+]} />
+one_liner: 搭好金字塔后，把三项检查按顺序串起来：先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚。
+LessonHero oneLiner="搭好金字塔后，把三项检查按顺序串起来：先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚。"
+localeDate="2026-11-30"
+date: 2026-11-30
+`;
+  const errors = validateLesson14Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('compareNotes') || e.includes('三项检查')), errors.join('; '));
+});
+
+test('validateLessonFile accepts lesson 14 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-11-30-lesson-14.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
