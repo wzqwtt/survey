@@ -3039,10 +3039,13 @@ const LESSON14_FACT_SNIPPETS = [
 ];
 
 const LESSON14_CONCLUSION =
-  '总判断：不宜现在就宣布下周六起全面改成两段对班；应先核对周末消防巡查与通道堆物，再看清试做样本与点人数记录，然后才核对准班意愿与签到方式；其后可再考虑一次限定范围的对班试做。「四周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+  '总判断：不宜现在就宣布下周六起全面改成两段对班；应先核对周末消防巡查与通道堆物，再看清试做样本与点人数记录，然后才核对准班意愿与签到方式；其后可再考虑一次限定范围、为期四周的对班试做。「四周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+
+const LESSON14_MICRO_B =
+  '不宜现在就宣布工作日上午全线加开；应先核对屋顶年检与疏散通道是否冲突，再对照试开样本与留言记录（样本好像还不够，还不确定留言能否代表全体），最后看一名讲解员上午能否同时带两组，以及大家对集中参观和分段加开的不同想法；其后可再考虑一次为期三周的限定范围试开。「三周」为原创教学建议观察窗口，不是已确认可立即开工的承诺。';
 
 const LESSON14_REASON_TITLES = [
-  '合规与通道：周末消防巡查与通道堆物还没对接，应最先核对，以免尚未核对就安排换班。',
+  '合规与通道：周末消防巡查还没对接物业，通道有时堆物，应最先核对，以免尚未核对就安排换班。',
   '试点与点人数：两次试做样本好像还不够、感受不一，历史点人数还不确定能否代表全体，还看不清能否支撑全面改班。',
   '人力与工具：准班意愿不一、退出消息好像太少，签到拆班还没试过，应排在看清试点之后。',
 ];
@@ -3157,6 +3160,11 @@ export function validateLesson14Content(text, root = process.cwd()) {
   if (verbose && !/必须全面|下周六起全面|有三个理由/.test(verbose)) {
     errors.push('啰嗦版宜示范分组乱、纵向过强、顺序乱（如「有三个理由」或「下周六起必须全面改」）');
   }
+  const channelFactSnippet =
+    '服务台旁消防通道有时会堆捐赠纸箱；周末消防巡查时段还没对接物业，还不确定换班会不会挡住通道。';
+  if (verbose && !verbose.includes(channelFactSnippet)) {
+    errors.push('啰嗦版通道事实应与结构版、图解逐字相同（纸箱后用分号再接巡查对接）');
+  }
 
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
   for (let i = 0; i < LESSON14_REASON_TITLES.length; i++) {
@@ -3216,6 +3224,15 @@ export function validateLesson14Content(text, root = process.cwd()) {
       errors.push('MicroExercise 解析应点明先分组、再纵向、再顺序');
     }
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && optionB !== LESSON14_MICRO_B) {
+      errors.push('MicroExercise B 应与教学设计规定的正确项全文逐字一致（见 LESSON14_MICRO_B）');
+    }
+    if (optionB && /报名拆分/.test(optionB)) {
+      errors.push('MicroExercise B 不宜偷运题干未给出的「报名拆分」');
+    }
+    if (optionB && !/为期三周的限定范围试开/.test(optionB)) {
+      errors.push('MicroExercise B 宜在行动句中写明「为期三周的限定范围试开」');
+    }
     if (optionB && !/好像|还不确定/.test(optionB)) {
       errors.push('MicroExercise B 应保留题干里的不确定措辞');
     }
