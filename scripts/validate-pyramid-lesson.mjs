@@ -3398,11 +3398,11 @@ const LESSON15_CONCLUSION =
   '总判断：不宜现在就宣布下月起全面改成按节次预约；应先核对晚间物业巡查与疏散通道堆物，再看清试做样本与签到记录，然后才核对练琴意愿与预约平板能不能拆开登记；其后可再考虑一次限定范围、为期三周的节次预约试做。「三周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。';
 
 const LESSON15_MICRO_B =
-  '不宜现在就宣布自取窗全线改成分时段预约取件；应先核对后巷装卸车位年检与消防通道是否冲突，再对照试开样本与纠纷记录（样本好像还不够，还不确定纠纷条数能否代表全体），最后看一名兼职能否覆盖各时段开窗，以及大家对随到随取和分时段的不同想法；其后可再考虑一次为期两周的限定范围试做。「两周」为原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+  '不宜现在就宣布把包裹自取窗改成分时段预约取件；应先核对后巷装卸车位年检时段还没对接物业、晚高峰会不会占消防通道，再对照试开样本与纠纷情况（样本好像还不够；上周纠纷条数好像在零到三条之间波动，还没有连续四周的记录），最后看一名兼职高峰时能否同时开窗取件，以及大家对随到随取和分时段的不同想法；其后可再考虑一次为期两周的限定范围试做。「两周」为原创教学建议观察窗口，不是已确认可立即开工的承诺。';
 
 const LESSON15_REASON_TITLES = [
   '合规与通道：晚间物业巡查还没对接，通道有时堆琴箱，应最先核对，以免尚未核对就改预约。',
-  '试点与签到：两次试做样本好像还不够、感受不一，历史签到还不确定能否代表全体，还看不清能否支撑全面改预约。',
+  '试点与签到：两个晚间的试做样本好像还不够、感受不一，历史签到还不确定能不能代表所有晚间，还看不清能否支撑全面改预约。',
   '人力与工具：练琴意愿不一、退出消息好像太少，预约拆节次还没试过，应排在看清试点之后。',
 ];
 
@@ -3545,6 +3545,13 @@ export function validateLesson15Content(text, root = process.cwd()) {
     }
   }
 
+  if (/试点与签到：两次试做/.test(text)) {
+    errors.push('理由2标题不宜编造「两次试做」，应与事实原文「两个晚间」一致');
+  }
+  if (/历史签到还不确定能否代表全体，还看不清能否支撑全面改预约/.test(text)) {
+    errors.push('理由2标题宜用「所有晚间」，不宜把签到代表性收窄为「全体」');
+  }
+
   if (reasonTitles.length >= 3) {
     const structured = reasonTitles.filter((t) => LESSON15_REASON_TITLES.includes(t));
     if (structured.length === 3) {
@@ -3598,6 +3605,15 @@ export function validateLesson15Content(text, root = process.cwd()) {
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
     if (optionB && optionB !== LESSON15_MICRO_B) {
       errors.push('MicroExercise B 应与教学设计规定的正确项全文逐字一致（见 LESSON15_MICRO_B）');
+    }
+    if (optionB && /自取窗全线/.test(optionB)) {
+      errors.push('MicroExercise B 不宜使用题干没有的「自取窗全线」措辞');
+    }
+    if (optionB && /纠纷条数能否代表全体|覆盖各时段开窗/.test(optionB)) {
+      errors.push('MicroExercise B 不宜加入题干未给出的条件（如「纠纷条数能否代表全体」「覆盖各时段开窗」）');
+    }
+    if (explanation && /自取窗全线/.test(explanation)) {
+      errors.push('MicroExercise 解析不宜使用「自取窗全线」，应与正确项 B 的减弱结论一致');
     }
     if (optionB && !/好像|还不确定/.test(optionB)) {
       errors.push('MicroExercise B 应保留题干里的不确定措辞');
@@ -3737,6 +3753,16 @@ export function validateLesson15Diagram(root, lessonText = '') {
     }
     if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
       errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  const expectedFactSupportsOrder = ['r1', 'r2', 'r2', 'r2', 'r3', 'r3'];
+  if (facts.length === expectedFactSupportsOrder.length) {
+    for (let i = 0; i < facts.length; i++) {
+      if (facts[i].supports !== expectedFactSupportsOrder[i]) {
+        errors.push('图底层事实应按核对先后排列：合规与通道 → 试点与签到 → 人力与工具');
+        break;
+      }
     }
   }
 
