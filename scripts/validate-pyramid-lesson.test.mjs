@@ -30,6 +30,8 @@ import {
   validateLesson13Diagram,
   validateLesson14Content,
   validateLesson14Diagram,
+  validateLesson15Content,
+  validateLesson15Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -1834,6 +1836,207 @@ test('validateLessonFile accepts lesson 14 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-11-30-lesson-14.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson15Content rejects book order claim and reused lesson scene', () => {
+  const badSnippet = `
+原创虚构 好像 可能 还不确定
+搭好金字塔后，把三项检查按顺序串起来：先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚。
+今天只练一件事 改出一稿
+并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。
+金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。
+并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+第7课 第12课 第13课
+There are three reasons is not an appropriate insight
+教学设计
+原书目录规定应先做第7课分组检查再做第12课纵向检查最后做第13课顺序检查
+Pearson 公开目录 Part 2 Questioning the order of a grouping Questioning the problem-solving process Questioning the summary statement
+relate vertically and horizontally
+When ideas are not arranged in a clear and logical order
+不得偷偷加码 同一批事实 不确定性
+第16课 间隔复习：情景、问题与行动建议
+先分组 再纵向 再顺序 核对先后 改稿 改哪里
+过去一年晚间多是先练满两小时；大约七点到八点练习者好像更多，但只有六个晚间的手写签到，还不确定能不能代表所有晚间。
+上个月试了节次预约两个晚间：有人说交接更清楚，也有人说换节时门口要多等一会儿，还不确定哪种感受更常见。
+试做只覆盖两个晚间，约十二个练习位，月均晚间班次大约三十五个，样本好像还不够代表全体。
+练习室旁疏散通道有时会堆闲置琴箱；晚间物业巡查时段还没对接，还不确定改预约会不会挡住通道。
+有人只能练四十五分钟，也有人更想连练两小时；上个月群里有两条消息说若拆节次可能退出，条数好像太少，还不代表全体意愿。
+预约平板也许能拆成多个节次，但班表模板还没试过，还不确定同一晚间能不能拆开登记。
+<CaseCompare verbose="下月起必须全面改成按节次预约 有三个理由" conclusion="下月起必须全面改成按节次预约" />
+title: '人力与工具：练琴意愿不一。'
+title: '合规与通道：晚间物业巡查还没对接，通道有时堆琴箱，应最先核对，以免尚未核对就改预约。'
+title: '试点与签到：两次试做样本好像还不够、感受不一，历史签到还不确定能否代表全体，还看不清能否支撑全面改预约。'
+compareNotes 两版差不多
+除湿盒
+<MicroExercise correctId="A" prompt="社区图书馆周末服务台两段对班" explanation="A 够了" options={[
+  { id: 'A', text: '必须全面改' },
+  { id: 'B', text: '先核对' },
+]} />
+one_liner: 拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+LessonHero oneLiner="不同的句子"
+localeDate="2026-11-30"
+date: 2026-11-30
+`;
+  const root = path.resolve(import.meta.dirname, '..');
+  const errors = validateLesson15Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('官方') || e.includes('原书')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('正确答案应为 B')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('conclusion') || e.includes('逐字')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('重复') || e.includes('前几课')), errors.join('; '));
+  assert.ok(errors.length >= 4, `expected multiple errors, got ${errors.length}`);
+});
+
+test('validateLesson15Diagram rejects bad supports and missing revise caption', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr-15-'));
+  const diagramPath = path.join(root, 'src/data');
+  fs.mkdirSync(diagramPath, {recursive: true});
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-15-diagram.json'),
+    JSON.stringify({
+      caption: '示意图',
+      levels: [
+        {
+          id: 'step',
+          layer: 'top',
+          items: [{id: 's1', text: '下月起必须全面改成按节次预约'}],
+        },
+        {
+          id: 'reasons',
+          layer: 'middle',
+          label: '理由',
+          items: [
+            {id: 'r1', text: '试点'},
+            {id: 'r2', text: '合规'},
+            {id: 'r3', text: '人力'},
+          ],
+        },
+        {
+          id: 'facts',
+          layer: 'bottom',
+          items: [
+            {
+              id: 'f4',
+              supports: 'r2',
+              text: '练习室旁疏散通道有时会堆闲置琴箱；晚间物业巡查时段还没对接，还不确定改预约会不会挡住通道。',
+            },
+          ],
+        },
+      ],
+    }),
+  );
+  const errors = validateLesson15Diagram(root);
+  assert.ok(errors.some((e) => e.includes('三项检查') || e.includes('改稿')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('supports') || e.includes('r1')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('六条') || e.includes('虚构')), errors.join('; '));
+});
+
+test('validateLesson15Content rejects missing three-step compareNotes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const conclusion =
+    '总判断：不宜现在就宣布下月起全面改成按节次预约；应先核对晚间物业巡查与疏散通道堆物，再看清试做样本与签到记录，然后才核对练琴意愿与预约平板能不能拆开登记；其后可再考虑一次限定范围、为期三周的节次预约试做。「三周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+  const snippet = `
+原创虚构 好像 可能 还不确定
+搭好金字塔后，把三项检查按顺序串起来：先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚。
+今天只练一件事 把检查步骤应用到草稿上改出一稿
+并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。
+金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。
+并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+第7课 第12课 第13课
+There are three reasons is not an appropriate insight
+教学设计 本系列教学设计的检查顺序
+Pearson 公开目录 Part 2 顺序是 Questioning the order of a grouping、Questioning the problem-solving process、Questioning the summary statement，与本系列先7再12再13不同
+Questioning the order of a grouping
+Questioning the problem-solving process
+Questioning the summary statement
+relate vertically and horizontally
+When ideas are not arranged in a clear and logical order
+不得偷偷加码 同一批事实 不确定性
+第16课 间隔复习：情景、问题与行动建议
+先做第7课的分组检查 再做第12课的纵向检查 最后做第13课的横向顺序检查 改稿 改哪里
+过去一年晚间多是先练满两小时；大约七点到八点练习者好像更多，但只有六个晚间的手写签到，还不确定能不能代表所有晚间。
+上个月试了节次预约两个晚间：有人说交接更清楚，也有人说换节时门口要多等一会儿，还不确定哪种感受更常见。
+试做只覆盖两个晚间，约十二个练习位，月均晚间班次大约三十五个，样本好像还不够代表全体。
+练习室旁疏散通道有时会堆闲置琴箱；晚间物业巡查时段还没对接，还不确定改预约会不会挡住通道。
+有人只能练四十五分钟，也有人更想连练两小时；上个月群里有两条消息说若拆节次可能退出，条数好像太少，还不代表全体意愿。
+预约平板也许能拆成多个节次，但班表模板还没试过，还不确定同一晚间能不能拆开登记。
+<CaseCompare verbose="下月起必须全面改成按节次预约 见解有三个理由 理由二意愿 理由一签到 除湿盒" conclusion="${conclusion}" />
+title: '合规与通道：晚间物业巡查还没对接，通道有时堆琴箱，应最先核对，以免尚未核对就改预约。'
+title: '试点与签到：两个晚间的试做样本好像还不够、感受不一，历史签到还不确定能不能代表所有晚间，还看不清能否支撑全面改预约。'
+title: '人力与 tool：练琴意愿不一、退出消息好像太少，预约拆节次还没试过，应排在看清试点之后。'
+compareNotes 两版用词差不多
+除湿盒
+<MicroExercise correctId="B" explanation="B 先分组再纵向再顺序 A 只改编号 C 旁支" options={[
+  { id: 'B', text: '不宜现在就改；先核对安全时段，再对照试做记录，最后看人力；好像还不够' },
+  { id: 'A', text: '理由三纠纷 理由一试开' },
+  { id: 'C', text: '记得把胶带剪整齐' },
+]} />
+one_liner: 拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+LessonHero oneLiner="拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。"
+localeDate="2026-12-01"
+date: 2026-12-01
+`;
+  const errors = validateLesson15Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('compareNotes') || e.includes('第 7')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('人力与工具') || e.includes('图解一致')), errors.join('; '));
+});
+
+test('validateLesson15Content rejects fabricated twice trial and full-line mail window wording', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const conclusion =
+    '总判断：不宜现在就宣布下月起全面改成按节次预约；应先核对晚间物业巡查与疏散通道堆物，再看清试做样本与签到记录，然后才核对练琴意愿与预约平板能不能拆开登记；其后可再考虑一次限定范围、为期三周的节次预约试做。「三周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+  const snippet = `
+原创虚构 好像 可能 还不确定
+搭好金字塔后，把三项检查按顺序串起来：先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚。
+今天只练一件事 改出一稿
+并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。
+金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。
+并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+第7课 第12课 第13课
+There are three reasons is not an appropriate insight
+教学设计 本系列教学设计的检查顺序
+Pearson 公开目录 Part 2 Questioning the order of a grouping Questioning the problem-solving process Questioning the summary statement
+relate vertically and horizontally
+When ideas are not arranged in a clear and logical order
+不得偷偷加码 同一批事实 不确定性
+第16课 间隔复习：情景、问题与行动建议
+先分组 再纵向 再顺序 核对先后 改稿 改哪里
+过去一年晚间多是先练满两小时；大约七点到八点练习者好像更多，但只有六个晚间的手写签到，还不确定能不能代表所有晚间。
+上个月试了节次预约两个晚间：有人说交接更清楚，也有人说换节时门口要多等一会儿，还不确定哪种感受更常见。
+试做只覆盖两个晚间，约十二个练习位，月均晚间班次大约三十五个，样本好像还不够代表全体。
+练习室旁疏散通道有时会堆闲置琴箱；晚间物业巡查时段还没对接，还不确定改预约会不会挡住通道。
+有人只能练四十五分钟，也有人更想连练两小时；上个月群里有两条消息说若拆节次可能退出，条数好像太少，还不代表全体意愿。
+预约平板也许能拆成多个节次，但班表模板还没试过，还不确定同一晚间能不能拆开登记。
+<CaseCompare verbose="下月起必须全面改成按节次预约 有三个理由" conclusion="${conclusion}" />
+title: '合规与通道：晚间物业巡查还没对接，通道有时堆琴箱，应最先核对，以免尚未核对就改预约。'
+title: '试点与签到：两次试做样本好像还不够、感受不一，历史签到还不确定能否代表全体，还看不清能否支撑全面改预约。'
+title: '人力与工具：练琴意愿不一、退出消息好像太少，预约拆节次还没试过，应排在看清试点之后。'
+compareNotes 第7课 第12课 第13课 同一批事实 不确定 除湿盒
+<MicroExercise correctId="B" prompt="社区邮政便民服务站包裹自取窗" explanation="B 自取窗全线改" options={[
+  { id: 'B', text: '不宜现在就宣布自取窗全线改成分时段预约取件；应先核对后巷装卸车位年检与消防通道是否冲突' },
+  { id: 'A', text: '下月起必须全面改 有三个理由' },
+  { id: 'C', text: '胶带剪整齐' },
+]} />
+one_liner: 拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+LessonHero oneLiner="拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。"
+localeDate="2026-12-01"
+date: 2026-12-01
+`;
+  const errors = validateLesson15Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('两次试做')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('自取窗全线')), errors.join('; '));
+});
+
+test('validateLessonFile accepts lesson 15 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-01-lesson-15.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;

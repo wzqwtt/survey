@@ -126,6 +126,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson14Content(text, root));
   }
 
+  if (fm?.lesson === '15') {
+    errors.push(...validateLesson15Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -3261,8 +3265,8 @@ export function validateLesson14Content(text, root = process.cwd()) {
       if (l14?.status === '尚未发布') {
         errors.push('路线图第 14 课发布后应去掉 status: 尚未发布');
       }
-      if (!l15 || l15.title !== '应用：按检查步骤改一稿' || l15.status !== '尚未发布') {
-        errors.push('路线图应追加第 15 课「应用：按检查步骤改一稿」且标尚未发布');
+      if (!l15 || l15.title !== '应用：按检查步骤改一稿') {
+        errors.push('路线图应包含第 15 课「应用：按检查步骤改一稿」');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -3379,6 +3383,394 @@ function structuredConclusionMismatch(lessonText, topText) {
     : '';
   const conclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   return conclusion && topText && conclusion !== topText;
+}
+
+const LESSON15_FACT_SNIPPETS = [
+  '过去一年晚间多是先练满两小时；大约七点到八点练习者好像更多，但只有六个晚间的手写签到，还不确定能不能代表所有晚间。',
+  '上个月试了节次预约两个晚间：有人说交接更清楚，也有人说换节时门口要多等一会儿，还不确定哪种感受更常见。',
+  '试做只覆盖两个晚间，约十二个练习位，月均晚间班次大约三十五个，样本好像还不够代表全体。',
+  '练习室旁疏散通道有时会堆闲置琴箱；晚间物业巡查时段还没对接，还不确定改预约会不会挡住通道。',
+  '有人只能练四十五分钟，也有人更想连练两小时；上个月群里有两条消息说若拆节次可能退出，条数好像太少，还不代表全体意愿。',
+  '预约平板也许能拆成多个节次，但班表模板还没试过，还不确定同一晚间能不能拆开登记。',
+];
+
+const LESSON15_CONCLUSION =
+  '总判断：不宜现在就宣布下月起全面改成按节次预约；应先核对晚间物业巡查与疏散通道堆物，再看清试做样本与签到记录，然后才核对练琴意愿与预约平板能不能拆开登记；其后可再考虑一次限定范围、为期三周的节次预约试做。「三周」为限定试做实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+
+const LESSON15_MICRO_B =
+  '不宜现在就宣布把包裹自取窗改成分时段预约取件；应先核对后巷装卸车位年检时段还没对接物业、晚高峰会不会占消防通道，再对照试开样本与纠纷情况（样本好像还不够；上周纠纷条数好像在零到三条之间波动，还没有连续四周的记录），最后看一名兼职高峰时能否同时开窗取件，以及大家对随到随取和分时段的不同想法；其后可再考虑一次为期两周的限定范围试做。「两周」为原创教学建议观察窗口，不是已确认可立即开工的承诺。';
+
+const LESSON15_REASON_TITLES = [
+  '合规与通道：晚间物业巡查还没对接，通道有时堆琴箱，应最先核对，以免尚未核对就改预约。',
+  '试点与签到：两个晚间的试做样本好像还不够、感受不一，历史签到还不确定能不能代表所有晚间，还看不清能否支撑全面改预约。',
+  '人力与工具：练琴意愿不一、退出消息好像太少，预约拆节次还没试过，应排在看清试点之后。',
+];
+
+const LESSON15_ONE_LINER =
+  '拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。';
+
+const LESSON14_ONE_LINER_RECAP =
+  '搭好金字塔后，把三项检查按顺序串起来：先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚。';
+
+const LESSON15_CHECK_7 =
+  '并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。';
+
+const LESSON15_CHECK_12 =
+  '金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。';
+
+const LESSON15_CHECK_13 =
+  '并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。';
+
+/**
+ * Lesson 15 semantics: apply chained checks 7→12→13 to revise a flawed draft.
+ */
+export function validateLesson15Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第15课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON14_ONE_LINER_RECAP)) {
+    errors.push('上节回顾应与第14课 one_liner 一致（串联三项检查）');
+  }
+
+  if (!/今天只练一件事|改出一稿|改一稿/.test(text)) {
+    errors.push('应写明本节只练一件事：把检查步骤应用到草稿上改稿');
+  }
+
+  if (!text.includes(LESSON15_CHECK_7)) {
+    errors.push('三项检查第7课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON15_CHECK_12)) {
+    errors.push('三项检查第12课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON15_CHECK_13)) {
+    errors.push('三项检查第13课表述应与已上线课文逐字一致');
+  }
+
+  if (!/第\s*7\s*课/.test(text) || !/第\s*12\s*课/.test(text) || !/第\s*13\s*课/.test(text)) {
+    errors.push('正文应分别点出第7、12、13课检查');
+  }
+
+  if (!/There are three reasons/i.test(text) || !/not an appropriate insight/i.test(text)) {
+    errors.push(
+      '应引用课程页 How to Look Critically at the Groupings 中 "There are three reasons" is not an appropriate insight',
+    );
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('检查顺序应标明为教学设计，不是原书固定流程');
+  }
+
+  if (!/Pearson.*Part\s*2|公开目录.*Part\s*2/i.test(text)) {
+    errors.push('宜标明 Pearson 公开目录 Part 2 顺序与本系列教学设计不同');
+  }
+
+  if (!/Questioning the order of a grouping/i.test(text) || !/Questioning the problem-solving process/i.test(text)) {
+    errors.push('应引用 Pearson 公开目录 Part 2 前两项 questioning');
+  }
+
+  if (!/Questioning the summary statement/i.test(text)) {
+    errors.push('应引用 Pearson 公开目录 Questioning the summary statement');
+  }
+
+  if (!/relate vertically and horizontally/i.test(text)) {
+    errors.push('应转述课程页 relate vertically and horizontally');
+  }
+
+  if (!/When ideas are not arranged in a clear and logical order/i.test(text)) {
+    errors.push('应转述 Pearson When ideas are not arranged in a clear and logical order');
+  }
+
+  if (
+    /原书目录规定应先|书中规定应先做第\s*7|作者规定.*检查顺序.*先.*7.*12.*13/i.test(text)
+    && !/不是.*原书|不同于.*Part\s*2|不是作者官方/i.test(text)
+  ) {
+    errors.push('勿把「先第 7 课再第 12 课再第 13 课」写成原书或作者官方固定检查顺序');
+  }
+
+  if (!/先.*分组|第\s*7.*分组|分组检查/.test(text) || !/纵向|撑住|第\s*12/.test(text) || !/顺序|第\s*13|核对先后/.test(text)) {
+    errors.push('正文应写明改稿时按教学设计：先分组、再纵向、再顺序');
+  }
+
+  if (!/不得偷偷加码|同一批事实|不确定性/.test(text)) {
+    errors.push('应强调改稿后仍用原事实与不确定性，不得偷偷加码');
+  }
+
+  if (!/第\s*16\s*课|间隔复习：情景、问题与行动建议/.test(text)) {
+    errors.push('应预告第16课「间隔复习：情景、问题与行动建议」');
+  }
+
+  if (!/改哪里|改稿/.test(text)) {
+    errors.push('正文应让读者看见改稿过程（如改哪里、按检查步骤改写）');
+  }
+
+  for (const snippet of LESSON15_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留电子琴练习室案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON15_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON15_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/必须全面|下月起必须全面|有三个理由/.test(verbose)) {
+    errors.push('啰嗦版宜示范分组乱、纵向过强、顺序乱（如「有三个理由」或「下月起必须全面改」）');
+  }
+
+  const channelFactSnippet = LESSON15_FACT_SNIPPETS[3];
+  if (verbose && !verbose.includes(channelFactSnippet)) {
+    errors.push('啰嗦版通道事实应与结构版、图解逐字相同');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON15_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+
+  if (/试点与签到：两次试做/.test(text)) {
+    errors.push('理由2标题不宜编造「两次试做」，应与事实原文「两个晚间」一致');
+  }
+  if (/历史签到还不确定能否代表全体，还看不清能否支撑全面改预约/.test(text)) {
+    errors.push('理由2标题宜用「所有晚间」，不宜把签到代表性收窄为「全体」');
+  }
+
+  if (reasonTitles.length >= 3) {
+    const structured = reasonTitles.filter((t) => LESSON15_REASON_TITLES.includes(t));
+    if (structured.length === 3) {
+      const idx = (title) => reasonTitles.indexOf(title);
+      if (
+        idx(LESSON15_REASON_TITLES[0]) > idx(LESSON15_REASON_TITLES[1])
+        || idx(LESSON15_REASON_TITLES[1]) > idx(LESSON15_REASON_TITLES[2])
+      ) {
+        errors.push('结构版理由应按核对先后：合规与通道 → 试点与签到 → 人力与工具');
+      }
+    }
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/第\s*7|分组/.test(compareNotesBlob) || !/第\s*12|纵向|撑住/.test(compareNotesBlob) || !/第\s*13|顺序/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明三项检查各改了什么（分组、纵向、顺序）');
+  }
+
+  if (!/除湿盒|储物柜/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（如储物柜除湿盒提醒）');
+  }
+
+  errors.push(...validateLesson15Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /社区图书馆|周末服务台|两段对班|光伏电站|参观预约|慢跑道|洒水|下午茶|点单配送|员工书屋|扫码借阅|电子琴练习|节次预约|文化活动中心/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
+  }
+
+  if (microBlock) {
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/分组|纵向|顺序|先后|撑住/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明先分组、再纵向、再顺序');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && optionB !== LESSON15_MICRO_B) {
+      errors.push('MicroExercise B 应与教学设计规定的正确项全文逐字一致（见 LESSON15_MICRO_B）');
+    }
+    if (optionB && /自取窗全线/.test(optionB)) {
+      errors.push('MicroExercise B 不宜使用题干没有的「自取窗全线」措辞');
+    }
+    if (optionB && /纠纷条数能否代表全体|覆盖各时段开窗/.test(optionB)) {
+      errors.push('MicroExercise B 不宜加入题干未给出的条件（如「纠纷条数能否代表全体」「覆盖各时段开窗」）');
+    }
+    if (explanation && /自取窗全线/.test(explanation)) {
+      errors.push('MicroExercise 解析不宜使用「自取窗全线」，应与正确项 B 的减弱结论一致');
+    }
+    if (optionB && !/好像|还不确定/.test(optionB)) {
+      errors.push('MicroExercise B 应保留题干里的不确定措辞');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/必须全面|有三个理由/.test(optionA)) {
+      errors.push('MicroExercise A 宜示范结论仍过强或分组仍乱');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON15_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第15课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-01"/.test(text) || !/^date:\s*2026-12-01$/m.test(text)) {
+    errors.push('日期应为 2026-12-01（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l15 = roadmap.lessons?.find((l) => l.lesson === 15);
+      const l16 = roadmap.lessons?.find((l) => l.lesson === 16);
+      if (l15?.status === '尚未发布') {
+        errors.push('路线图第 15 课发布后应去掉 status: 尚未发布');
+      }
+      if (l15?.title !== '应用：按检查步骤改一稿') {
+        errors.push('路线图第 15 课标题应为「应用：按检查步骤改一稿」');
+      }
+      if (!l16 || l16.title !== '间隔复习：情景、问题与行动建议' || l16.status !== '尚未发布') {
+        errors.push('路线图应追加第 16 课「间隔复习：情景、问题与行动建议」且标尚未发布');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  const bannedMainInMicro = /电子琴|琴练习室/.test(microBlock);
+  if (bannedMainInMicro) {
+    errors.push('微练习不宜复用本课电子琴练习室场景');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 15 diagram: revised draft after applying checks 7, 12, 13.
+ */
+export function validateLesson15Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-15-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-15-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-15-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/三项检查|改稿|检查步骤/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明按教学设计三项检查改稿后的结构');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON15_CONCLUSION) {
+    errors.push('图顶层 s1 应与 CaseCompare conclusion 逐字一致');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (!/并列|核对先后|顺序/.test(middle.label ?? '')) {
+    errors.push('图的中层标签应点出并列理由按核对先后排列');
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应正好三条并列理由');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = reasonItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON15_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含电子琴练习室案例六条事实');
+  }
+
+  for (const snippet of LESSON15_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r2',
+    f2: 'r2',
+    f3: 'r2',
+    f4: 'r1',
+    f5: 'r3',
+    f6: 'r3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  const expectedFactSupportsOrder = ['r1', 'r2', 'r2', 'r2', 'r3', 'r3'];
+  if (facts.length === expectedFactSupportsOrder.length) {
+    for (let i = 0; i < facts.length; i++) {
+      if (facts[i].supports !== expectedFactSupportsOrder[i]) {
+        errors.push('图底层事实应按核对先后排列：合规与通道 → 试点与签到 → 人力与工具');
+        break;
+      }
+    }
+  }
+
+  if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
+    errors.push('课文 conclusion 与图解 s1 应逐字一致');
+  }
+
+  return errors;
 }
 
 function main() {
