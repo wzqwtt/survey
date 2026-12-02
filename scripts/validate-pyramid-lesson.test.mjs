@@ -32,6 +32,8 @@ import {
   validateLesson14Diagram,
   validateLesson15Content,
   validateLesson15Diagram,
+  validateLesson16Content,
+  validateLesson16Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -2037,6 +2039,156 @@ test('validateLessonFile accepts lesson 15 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-01-lesson-15.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson16Content rejects missing fictional claim and wrong roadmap', () => {
+  const badSnippet = `
+今天只练一件事 间隔复习
+拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。
+用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。
+建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。
+第11课 第8课 第9课
+identifying the question in your reader's mind
+identify the reader's question
+how a problem arose how to resolve it
+provoke action lead to change
+organise your thinking before you start writing
+Define complex problems and set the objective
+Questioning the problem-solving process
+教学设计 先做第11课 第8课 SCQ 第9课 可执行
+第17课 应用：用情景引出问题并写出可执行建议
+SCQ Situation Complication Question 情景—变化—问题
+sidebar_position: 18
+date: 2026-12-03
+localeDate="2026-12-03"
+好像 可能 还不确定
+过去一年工作日午后多是随到随取；大约两点到四点领取者好像更多，但只有十二个午后的手写人数，还不确定能不能代表所有工作日午后。
+上个月试了分时段预约两个午后：有人说排队更短，也有人说换时段要多等一会儿，还不确定哪种感受更常见。
+试领只覆盖两个午后，约九个领取位，月均午后班次大约二十八个，样本好像还不够代表全体。
+布料角旁装卸车位年检时段还没对接物业，还不确定改预约会不会占疏散通道。
+有人只能领半小时用量，也有人更想一次领够一周；上个月群里有两条消息说若拆时段可能不再来，条数好像太少，还不代表全体意愿。
+登记小程序报价单已收到，但与社区通知栏小程序的联动好像还没试过，还不确定同一午后能不能拆开登记。
+<CaseCompare verbose="随便写" conclusion="必须全面改" />
+title: '问题界定：先把「现在要不要全面改预约」说清楚，不把「上新登记系统」误当成读者要问的问题。'
+compareNotes 差不多
+<MicroExercise correctId="A" prompt="四季布料角" options={[{id:'A',text:'x'}]} />
+one_liner: 动笔前后按本系列教学设计串成一条顺序：先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；事实与原有不确定性保持原样。
+LessonHero oneLiner="动笔前后按本系列教学设计串成一条顺序：先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；事实与原有不确定性保持原样。"
+`;
+  const root = path.resolve(import.meta.dirname, '..');
+  const errors = validateLesson16Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('原创虚构')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('sidebar_position') || e.includes('17')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('conclusion') || e.includes('逐字')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('正确答案应为 B')), errors.join('; '));
+  assert.ok(errors.length >= 4, `expected multiple errors, got ${errors.length}`);
+});
+
+test('validateLesson16Diagram rejects bad supports and missing interval caption', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr-16-'));
+  const diagramPath = path.join(root, 'src/data');
+  fs.mkdirSync(diagramPath, {recursive: true});
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-16-diagram.json'),
+    JSON.stringify({
+      caption: '示意图',
+      levels: [
+        {
+          id: 'step',
+          layer: 'top',
+          items: [{id: 's1', text: '必须全面改预约'}],
+        },
+        {
+          id: 'reasons',
+          layer: 'middle',
+          label: '理由',
+          items: [
+            {id: 'r1', text: '问题界定'},
+            {id: 'r2', text: 'SCQ'},
+            {id: 'r3', text: '行动'},
+          ],
+        },
+        {
+          id: 'facts',
+          layer: 'bottom',
+          items: [
+            {
+              id: 'f4',
+              supports: 'r2',
+              text: '布料角旁装卸车位年检时段还没对接物业，还不确定改预约会不会占疏散通道。',
+            },
+          ],
+        },
+      ],
+    }),
+  );
+  const errors = validateLesson16Diagram(root);
+  assert.ok(errors.some((e) => e.includes('11') || e.includes('8') || e.includes('教学设计')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('supports') || e.includes('r1')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('六条') || e.includes('虚构')), errors.join('; '));
+});
+
+test('validateLesson16Content rejects missing three-step compareNotes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const conclusion =
+    '本文要回答：在装卸车位年检还没对接物业、试领样本与手写记录还不分清、登记小程序联动还没试前，现在要不要立刻把边角布料领取全面改成分时段在线预约？总判断：不宜现在就宣布全面改成分时段在线预约；建议当班志愿者在两周内（提议期限，非已承诺上线日）书面核对装卸车位年检与疏散通道是否冲突，并排汇总手写记录与试领感受；待核对清单到位后，再启动一次为期两周的限定范围预约试领，并保留工作日午后随到随取兜底。「两周」为试领实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺；不等于已批准采购新登记系统。';
+  const snippet = `
+原创虚构 好像 可能 还不确定
+今天只练一件事 间隔复习
+拿到一稿后，按已学的三项检查去改写——先看并列理由是否站得住，再看结论有没有被理由撑住，最后看排列顺序是否清楚；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。
+用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。
+建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。
+第11课 第8课 第9课
+identifying the question in your reader's mind
+identify the reader's question
+how a problem arose how to resolve it
+provoke action lead to change
+organise your thinking before you start writing
+Define complex problems and set the objective
+Questioning the problem-solving process
+教学设计 先做第11课 第8课 SCQ 第9课 可执行
+第17课 应用：用情景引出问题并写出可执行建议
+SCQ 情景—变化—问题
+sidebar_position: 17
+date: 2026-12-02
+localeDate="2026-12-02"
+过去一年工作日午后多是随到随取；大约两点到四点领取者好像更多，但只有十二个午后的手写人数，还不确定能不能代表所有工作日午后。
+上个月试了分时段预约两个午后：有人说排队更短，也有人说换时段要多等一会儿，还不确定哪种感受更常见。
+试领只覆盖两个午后，约九个领取位，月均午后班次大约二十八个，样本好像还不够代表全体。
+布料角旁装卸车位年检时段还没对接物业，还不确定改预约会不会占疏散通道。
+有人只能领半小时用量，也有人更想一次领够一周；上个月群里有两条消息说若拆时段可能不再来，条数好像太少，还不代表全体意愿。
+登记小程序报价单已收到，但与社区通知栏小程序的联动好像还没试过，还不确定同一午后能不能拆开登记。
+<CaseCompare verbose="下月起必须全面改 建议考虑一下" conclusion="${conclusion}" />
+title: '问题界定：先把「现在要不要全面改预约」说清楚，不把「上新登记系统」误当成读者要问的问题。'
+title: 'SCQ引读：用读者已接受的随到随取惯例与领取记录对不上的变化，把读者带到这个问题前。'
+title: '可执行建议：把总判断写成当班志愿者能核对、能拍板的行动，保留不确定措辞，不宣称必须立刻全面改预约。'
+compareNotes 两版差不多
+樟木丸
+<MicroExercise correctId="B" prompt="单车打气角" explanation="B 界定 SCQ 行动" options={[
+  { id: 'B', text: '本文要回答 不宜现在就宣布 好像 还不确定' },
+  { id: 'A', text: '必须全面 考虑一下' },
+  { id: 'C', text: '旁支' },
+]} />
+one_liner: 动笔前后按本系列教学设计串成一条顺序：先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；事实与原有不确定性保持原样。
+LessonHero oneLiner="动笔前后按本系列教学设计串成一条顺序：先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；事实与原有不确定性保持原样。"
+`;
+  const errors = validateLesson16Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('compareNotes') || e.includes('SCQ')), errors.join('; '));
+});
+
+test('validateLessonFile accepts lesson 16 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-02-lesson-16.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
