@@ -2132,13 +2132,13 @@ test('validateLesson16Diagram rejects bad supports and missing interval caption'
   const errors = validateLesson16Diagram(root);
   assert.ok(errors.some((e) => e.includes('11') || e.includes('8') || e.includes('教学设计')), errors.join('; '));
   assert.ok(errors.some((e) => e.includes('supports') || e.includes('r1')), errors.join('; '));
-  assert.ok(errors.some((e) => e.includes('六条') || e.includes('虚构')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('八条') || e.includes('虚构')), errors.join('; '));
 });
 
 test('validateLesson16Content rejects missing three-step compareNotes', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const conclusion =
-    '本文要回答：在装卸车位年检还没对接物业、试领样本与手写记录还不分清、登记小程序联动还没试前，现在要不要立刻把边角布料领取全面改成分时段在线预约？总判断：不宜现在就宣布全面改成分时段在线预约；建议当班志愿者在两周内（提议期限，非已承诺上线日）书面核对装卸车位年检与疏散通道是否冲突，并排汇总手写记录与试领感受；待核对清单到位后，再启动一次为期两周的限定范围预约试领，并保留工作日午后随到随取兜底。「两周」为试领实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺；不等于已批准采购新登记系统。';
+    '本文要回答：在装卸车位年检还没对接物业、试领感受与手写记录还没对照汇总清楚、登记小程序联动好像还没试过前，现在要不要立刻把边角布料领取全面改成分时段在线预约？总判断：不宜现在就宣布全面改成分时段在线预约；建议当班志愿者在两周内（提议期限，非已承诺上线日）书面核对装卸车位年检与疏散通道是否冲突，并排汇总手写记录与试领感受；待核对清单到位后，再启动一次为期两周的限定范围预约试领，并保留工作日午后随到随取兜底。其中「两周内」是书面核对与汇总的提议完成期限；「为期两周」是试领实际开始后的原创教学建议观察窗口。二者都不是已确认可立即开工的承诺，也不等于已批准采购新登记系统。';
   const snippet = `
 原创虚构 好像 可能 还不确定
 今天只练一件事 间隔复习
@@ -2168,7 +2168,7 @@ localeDate="2026-12-02"
 登记小程序报价单已收到，但与社区通知栏小程序的联动好像还没试过，还不确定同一午后能不能拆开登记。
 <CaseCompare verbose="下月起必须全面改 建议考虑一下" conclusion="${conclusion}" />
 title: '问题界定：先把「现在要不要全面改预约」说清楚，不把「上新登记系统」误当成读者要问的问题。'
-title: 'SCQ引读：用读者已接受的随到随取惯例与领取记录对不上的变化，把读者带到这个问题前。'
+title: 'SCQ引读：用读者已接受的随到随取惯例，以及手写人数与试领感受仍不确定的变化，把读者带到这个问题前。'
 title: '可执行建议：把总判断写成当班志愿者能核对、能拍板的行动，保留不确定措辞，不宣称必须立刻全面改预约。'
 compareNotes 两版差不多
 樟木丸
