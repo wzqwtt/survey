@@ -2221,7 +2221,7 @@ sidebar_position: 17
 date: 2026-12-02
 localeDate="2026-12-02"
 好像 可能 还不确定
-社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉工作日午后随到随换。
+社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉午后随到随换。
 <CaseCompare verbose="随便写" conclusion="必须全面改" />
 compareNotes 差不多
 <MicroExercise correctId="A" prompt="旧书漂流" options={[{id:'A',text:'x'}]} />
@@ -2307,7 +2307,7 @@ Define complex problems and set the objective
 sidebar_position: 18
 date: 2026-12-03
 localeDate="2026-12-03"
-社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉工作日午后随到随换。
+社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉午后随到随换。
 近月换书记录对不上，有人说要立刻上新登记小程序，也有人只是抱怨留言本难翻，还不确定差错究竟怎样出现。
 过去一年工作日午后多是随到随换；大约两点到四点换书者好像更多，但只有十二个午后的手写人数，还不确定能不能代表所有工作日午后。
 上个月试了分时段预约两个午后：有人说找书更清楚，也有人说换时段要多等一会儿，还不确定哪种感受更常见。
@@ -2331,6 +2331,53 @@ LessonHero oneLiner="拿到一稿后，按第16课串好的顺序去改写——
 `;
   const errors = validateLesson17Content(snippet, root);
   assert.ok(errors.some((e) => e.includes('compareNotes') || e.includes('SCQ')), errors.join('; '));
+});
+
+test('validateLesson17Content rejects weekday inserted in first structured fact', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const verboseLead =
+    '社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉午后随到随换——这些读者大概知道。';
+  const snippet = `
+原创虚构 好像 可能 还不确定
+今天只练一件事 改出一稿
+动笔前后按本系列教学设计串成一条顺序：先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；事实与原有不确定性保持原样。
+动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。
+用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。SCQ = Situation—Complication—Question（情景—变化—问题）。Complication 中文也常译「复杂情况」，不必是刚发生的坏事。
+建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。
+第11课 第8课 第9课
+identifying the question in your reader's mind
+identify the reader's question
+how a problem arose how to resolve it
+provoke action lead to change
+organise your thinking before you start writing
+Define complex problems and set the objective
+教学设计 先做第11课 第8课 SCQ 第9课 可执行
+第18课 阶段复习：从问题引入到检查成稿
+第一步（第11课） 第二步（第8课） 第三步（第9课）
+改稿 改哪里 同一批事实 不得偷偷加码
+sidebar_position: 18
+date: 2026-12-03
+localeDate="2026-12-03"
+<CaseCompare verbose="${verboseLead} 下月起必须全面改 建议考虑一下 干燥剂" scq={{ situation: '工作日午后', complication: 'x', question: 'z' }} conclusion="x" reasons={[
+  { title: '问题界定：先把「现在要不要全面改预约换书」说清楚，不把「上新登记系统」误当成读者要问的问题。', facts: [
+    '社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉工作日午后随到随换。',
+  ]},
+]} compareNotes={['第一步（第11课）','第二步（第8课）','第三步（第9课）','同一批事实','干燥剂']} />
+title: '问题界定：先把「现在要不要全面改预约换书」说清楚，不把「上新登记系统」误当成读者要问的问题。'
+title: 'SCQ引读：用读者已接受的随到随换惯例，以及手写人数与试换感受仍不确定的变化，把读者带到这个问题前。'
+title: '可执行建议：把总判断写成当班志愿者能核对、能拍板的行动，保留不确定措辞，不宣称必须立刻全面改预约。'
+<MicroExercise correctId="B" prompt="共享雨具架" explanation="B 界定 SCQ 行动" options={[
+  { id: 'B', text: '本文要回答 不宜现在就宣布 好像 还不确定' },
+  { id: 'A', text: '必须全面 考虑一下' },
+]} />
+one_liner: 拿到一稿后，按第16课串好的顺序去改写——先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+LessonHero oneLiner="拿到一稿后，按第16课串好的顺序去改写——先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。"
+`;
+  const errors = validateLesson17Content(snippet, root);
+  assert.ok(
+    errors.some((e) => e.includes('工作日') && e.includes('午后随到随换')),
+    errors.join('; '),
+  );
 });
 
 test('validateLessonFile accepts lesson 17 fixture when present', () => {

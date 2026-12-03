@@ -4135,7 +4135,7 @@ export function validateLesson16Diagram(root, lessonText = '') {
 }
 
 const LESSON17_FACT_SNIPPETS = [
-  '社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉工作日午后随到随换。',
+  '社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉午后随到随换。',
   '近月换书记录对不上，有人说要立刻上新登记小程序，也有人只是抱怨留言本难翻，还不确定差错究竟怎样出现。',
   '过去一年工作日午后多是随到随换；大约两点到四点换书者好像更多，但只有十二个午后的手写人数，还不确定能不能代表所有工作日午后。',
   '上个月试了分时段预约两个午后：有人说找书更清楚，也有人说换时段要多等一会儿，还不确定哪种感受更常见。',
@@ -4288,6 +4288,17 @@ export function validateLesson17Content(text, root = process.cwd()) {
   const channelFactSnippet = LESSON17_FACT_SNIPPETS[5];
   if (verbose && !verbose.includes(channelFactSnippet)) {
     errors.push('啰嗦版通道事实应与结构版、图解逐字相同');
+  }
+
+  if (verbose && /街坊一般也熟悉午后随到随换/.test(verbose)) {
+    const weekdayInsert =
+      '社区旧书漂流角多年来靠桌面留言本登记，街坊一般也熟悉工作日午后随到随换';
+    const reasonsSection = caseBlock.match(/reasons=\{[\s\S]*?\]\s*\}/)?.[0] ?? '';
+    if (reasonsSection.includes(weekdayInsert)) {
+      errors.push(
+        '结构版首条事实不得在啰嗦版「午后随到随换」前插入啰嗦版没有的「工作日」',
+      );
+    }
   }
 
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
