@@ -138,6 +138,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson17Content(text, root));
   }
 
+  if (fm?.lesson === '18') {
+    errors.push(...validateLesson18Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -4384,8 +4388,12 @@ export function validateLesson17Content(text, root = process.cwd()) {
       if (l17?.title !== '应用：用情景引出问题并写出可执行建议') {
         errors.push('路线图第 17 课标题应为「应用：用情景引出问题并写出可执行建议」');
       }
-      if (!l18 || l18.title !== '阶段复习：从问题引入到检查成稿' || l18.status !== '尚未发布') {
-        errors.push('路线图应追加第 18 课「阶段复习：从问题引入到检查成稿」且标尚未发布');
+      if (!l18 || l18.title !== '阶段复习：从问题引入到检查成稿') {
+        errors.push('路线图应追加第 18 课「阶段复习：从问题引入到检查成稿」');
+      }
+      const l19 = roadmap.lessons?.find((l) => l.lesson === 19);
+      if (!l19 || l19.title !== '应用：从问题引入写到检查成稿' || l19.status !== '尚未发布') {
+        errors.push('路线图应追加第 19 课「应用：从问题引入写到检查成稿」且标尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -4495,6 +4503,432 @@ export function validateLesson17Diagram(root, lessonText = '') {
     }
     if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
       errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
+    errors.push('课文 conclusion 与图解 s1 应逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON17_ONE_LINER_RECAP =
+  '拿到一稿后，按第16课串好的顺序去改写——先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。';
+
+const LESSON18_FACT_SNIPPETS = [
+  '社区邻里共享冷柜靠柜台手写登记，街坊一般也熟悉晚间随到随取。',
+  '近月取用记录对不上，有人说要立刻上新扫码门禁，也有人只是抱怨登记本难翻，还不确定差错究竟怎样出现。',
+  '过去一年晚间多是随到随取；大约八点到九点取用者好像更多，但只有十个晚间的手写人数，还不确定能不能代表所有晚间。',
+  '上个月试了分时段开门两个晚间：有人说找货更清楚，也有人说要多等一次开门，还不确定哪种感受更常见。',
+  '试开只覆盖两个晚间，约六次取用，月均晚间班次大约二十二个，样本好像还不够代表全体。',
+  '冷柜夜间断电检修计划还没对接物业，温度异常自动记录也对不上，还不确定分时段开门会不会错过检修窗口。',
+  '有人只想取一小份食材，也有人更想一次取够一周用量；上个月群里有两条消息说若拆时段可能不再来，条数好像太少，还不代表全体意愿。',
+  '扫码门禁报价单已收到，但与楼栋门禁小程序的联动好像还没试过，还不确定同一晚间能不能拆开登记。',
+];
+
+const LESSON18_CONCLUSION =
+  '本文要回答：在冷柜夜间断电检修还没对接物业、温度异常记录也对不上、试开感受与手写人数还没对照汇总清楚、楼栋门禁联动好像还没试过前，现在要不要立刻把邻里共享冷柜夜间取用全面改成分时段扫码开门？总判断：不宜现在就宣布全面改成分时段扫码开门；建议当班志愿者在两周内（提议期限，非已承诺上线日）书面核对夜间断电检修窗口与温度记录是否允许分时段开门，并排汇总手写人数与试开感受；待核对清单到位后，再启动一次为期两周的限定范围分时段试开，并保留晚间随到随取兜底。其中「两周内」是书面核对与汇总的提议完成期限；「为期两周」是试开实际开始后的原创教学建议观察窗口。二者都不是已确认可立即开工的承诺，也不等于已批准采购扫码门禁。';
+
+const LESSON18_ONE_LINER =
+  '动笔到交稿前，按本系列教学设计走完两条路径：先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿。事实与原有不确定性保持原样。';
+
+const LESSON18_CHECK_7 =
+  '并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。';
+
+const LESSON18_CHECK_12 =
+  '金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。';
+
+const LESSON18_CHECK_13 =
+  '并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。';
+
+const LESSON18_REASON_TITLES = [
+  '检修与温控：夜间断电检修还没对接物业，温度异常记录也对不上，应最先核对，以免尚未核对就安排改开门方式。',
+  '试点与登记：两次试开样本好像还不够、感受不一，历史手写人数还不确定能否代表全体，还看不清能否支撑全面改版。',
+  '意愿与联动：取用意愿不一、退出消息好像太少，扫码拆门还没试过，应排在看清试点之后。',
+];
+
+const LESSON18_DIAGRAM_MIDDLE = [
+  '问题引入（11→8→9）：界定本文要回答的问题，用 SCQ 把读者带到问题前，并把建议写成可执行行动。',
+  '检查成稿（7→12→13）：先核分组与见解、再减弱结论到事实可支撑，最后按核对先后排理由（检修与温控 → 试点与登记 → 意愿与联动）。',
+];
+
+/**
+ * Lesson 18 semantics: stage review — chain problem introduction (11,8,9) then draft checks (7,12,13).
+ */
+export function validateLesson18Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第18课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON17_ONE_LINER_RECAP)) {
+    errors.push('上节回顾应与第17课 one_liner 逐字一致');
+  }
+
+  if (!/今天只练一件事|阶段复习/.test(text)) {
+    errors.push('应写明本节是阶段复习：把两条路径串成从问题引入到检查成稿');
+  }
+
+  if (/改出一稿|改一稿/.test(text) && !/不是第\s*19|不重讲第\s*19|不是应用改稿/.test(text)) {
+    errors.push('阶段复习课不宜把本节写成应用改稿课（第19课）');
+  }
+
+  if (!text.includes(LESSON17_CHECK_11)) {
+    errors.push('路径一第11课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON17_CHECK_8)) {
+    errors.push('路径一第8课表述应与已上线课文逐字一致（含 SCQ 与 Complication 说明）');
+  }
+  if (!text.includes(LESSON17_CHECK_9)) {
+    errors.push('路径一第9课表述应与已上线课文逐字一致');
+  }
+
+  if (!text.includes(LESSON18_CHECK_7)) {
+    errors.push('路径二第7课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON18_CHECK_12)) {
+    errors.push('路径二第12课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON18_CHECK_13)) {
+    errors.push('路径二第13课表述应与已上线课文逐字一致');
+  }
+
+  if (!/先走路径一|路径一.*11|11.*8.*9|问题引入/.test(text)) {
+    errors.push('正文应写明教学设计先走路径一（问题引入 11→8→9）');
+  }
+
+  if (!/再走路径二|路径二.*7|7.*12.*13|检查成稿/.test(text)) {
+    errors.push('正文应写明教学设计再走路径二（检查成稿 7→12→13）');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('端到端顺序应标明为教学设计，不是原书固定流程');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明串联顺序是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/不重讲|不整篇重讲|不代替第\s*14|分项练习/.test(text)) {
+    errors.push('应声明本课不重讲六课分项练习，也不代替第14–17课');
+  }
+
+  if (!/identifying the question in your reader's mind/i.test(text)) {
+    errors.push('应转述官网 SCQ Framework identifying the question in your reader\'s mind');
+  }
+
+  if (!/identify the reader's question/i.test(text)) {
+    errors.push('应转述课程页 identify the reader\'s question');
+  }
+
+  if (!/how a problem arose/i.test(text) || !/how to resolve it/i.test(text)) {
+    errors.push('应转述课程页 How to Define a Problem 中 how a problem arose / how to resolve it');
+  }
+
+  if (!/provoke action/i.test(text) || !/lead to change/i.test(text)) {
+    errors.push('应转述课程页 How to Deal with Action Ideas 中 provoke action and lead to change');
+  }
+
+  if (!/relate vertically and horizontally/i.test(text)) {
+    errors.push('应转述课程页 relate vertically and horizontally');
+  }
+
+  if (!/There are three reasons/i.test(text) || !/not an appropriate insight/i.test(text)) {
+    errors.push(
+      '应引用课程页 How to Look Critically at the Groupings 中 "There are three reasons" is not an appropriate insight',
+    );
+  }
+
+  if (!/organise your thinking before you start writing/i.test(text)) {
+    errors.push('应转述 Pearson organise your thinking before you start writing');
+  }
+
+  if (!/Define complex problems and set the objective/i.test(text)) {
+    errors.push('应转述 Pearson Define complex problems and set the objective');
+  }
+
+  if (!/When ideas are not arranged in a clear and logical order/i.test(text)) {
+    errors.push('应转述 Pearson When ideas are not arranged in a clear and logical order');
+  }
+
+  if (!/Check your ideas carefully/i.test(text)) {
+    errors.push('应转述 Pearson Check your ideas carefully to make sure they are effective before you present them');
+  }
+
+  if (!/Questioning the order of a grouping/i.test(text)) {
+    errors.push('宜标明 Pearson 公开目录 Questioning the order of a grouping 与本系列课序不同');
+  }
+
+  if (!/第\s*19\s*课|应用：从问题引入写到检查成稿/.test(text)) {
+    errors.push('应预告第19课「应用：从问题引入写到检查成稿」');
+  }
+
+  if (!/检修与温控|试点与登记|意愿与联动/.test(text)) {
+    errors.push('正文宜点明本课案例核对先后：检修 → 试点 → 意愿');
+  }
+
+  if (!/不得偷偷加码|同一批事实|不确定性/.test(text)) {
+    errors.push('应强调两版使用原事实与不确定性，不得偷偷加码');
+  }
+
+  if (!/^sidebar_position:\s*19$/m.test(text)) {
+    errors.push('sidebar_position 应为 19');
+  }
+
+  for (const snippet of LESSON18_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留共享冷柜案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/scq=\{\{/.test(caseBlock)) {
+    errors.push('CaseCompare 必须传入 scq（路径一问题引入）');
+  }
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON18_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON18_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/必须全面|建议考虑一下|有三个理由|上新扫码/.test(verbose)) {
+    errors.push('啰嗦版宜同时暴露两条路径的典型毛病（方案当问题、有三个理由、考虑一下等）');
+  }
+
+  const constraintSnippet = LESSON18_FACT_SNIPPETS[5];
+  if (verbose && !verbose.includes(constraintSnippet)) {
+    errors.push('啰嗦版约束事实应与结构版、图解逐字相同');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON18_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与课文一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+
+  const structured = reasonTitles.filter((t) => LESSON18_REASON_TITLES.includes(t));
+  if (structured.length === 3) {
+    const idx = (t) => reasonTitles.indexOf(t);
+    if (
+      idx(LESSON18_REASON_TITLES[0]) > idx(LESSON18_REASON_TITLES[1])
+      || idx(LESSON18_REASON_TITLES[1]) > idx(LESSON18_REASON_TITLES[2])
+    ) {
+      errors.push('结构版三条检查理由应按核对先后排列：检修与温控 → 试点与登记 → 意愿与联动');
+    }
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/路径一|问题引入|界定|SCQ|可执行/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明路径一（问题引入）');
+  }
+  if (!/路径二|检查成稿|分组|纵向|顺序|第\s*7|第\s*12|第\s*13/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明路径二（检查成稿）');
+  }
+  if (!/同一批事实|不确定/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/除味炭包|炭包/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（如除味炭包提醒）');
+  }
+
+  errors.push(...validateLesson18Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  if (microBlock && /邻里共享冷柜|共享冷柜/.test(microBlock)) {
+    errors.push('微练习不宜复用本课共享冷柜场景');
+  }
+  if (microBlock && /旧书漂流|四季布料角|共享雨具架|单车打气角/.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复前几课案例场景');
+  }
+
+  if (microBlock) {
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/路径一|路径二|问题引入|检查成稿|界定|SCQ|分组|纵向/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明先走路径一、再走路径二');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/必须全面|有三个理由|考虑一下/.test(optionA)) {
+      errors.push('MicroExercise A 宜示范只走半条路径或结论仍过强');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/本文要回答|不宜现在就宣布/.test(optionB)) {
+      errors.push('MicroExercise B 宜体现问题引入与减弱结论');
+    }
+    if (optionB && !/好像|还不确定/.test(optionB)) {
+      errors.push('MicroExercise B 应保留题干里的不确定措辞');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON18_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第18课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-04"/.test(text) || !/^date:\s*2026-12-04$/m.test(text)) {
+    errors.push('日期应为 2026-12-04（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l18 = roadmap.lessons?.find((l) => l.lesson === 18);
+      const l19 = roadmap.lessons?.find((l) => l.lesson === 19);
+      if (l18?.status === '尚未发布') {
+        errors.push('路线图第 18 课发布后应去掉 status: 尚未发布');
+      }
+      if (l18?.title !== '阶段复习：从问题引入到检查成稿') {
+        errors.push('路线图第 18 课标题应为「阶段复习：从问题引入到检查成稿」');
+      }
+      if (!l19 || l19.title !== '应用：从问题引入写到检查成稿' || l19.status !== '尚未发布') {
+        errors.push('路线图应追加第 19 课「应用：从问题引入写到检查成稿」且标尚未发布');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  const bannedMainInMicro = /邻里共享冷柜/.test(microBlock);
+  if (bannedMainInMicro) {
+    errors.push('微练习不宜复用本课共享冷柜场景');
+  }
+
+  if (caseBlock && /旧书漂流|四季布料角|共享雨具/.test(caseBlock)) {
+    errors.push('主案例不应复用前几课已用场景');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 18 diagram: two-path stage review structure.
+ */
+export function validateLesson18Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-18-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-18-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-18-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/11|8|9|问题引入|7|12|13|检查成稿|教学设计/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明问题引入与检查成稿两条路径的教学设计');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON18_CONCLUSION) {
+    errors.push('图顶层 s1 应与 CaseCompare conclusion 逐字一致');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (!/问题引入|检查成稿|教学设计/.test(middle.label ?? '')) {
+    errors.push('图的中层标签应点出两条路径的教学设计');
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 2) {
+    errors.push('图的中层应用 2 个并列块概括两条路径');
+  }
+
+  for (let i = 0; i < LESSON18_DIAGRAM_MIDDLE.length; i++) {
+    const item = reasonItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON18_DIAGRAM_MIDDLE[i]) {
+      errors.push(`图解 r${i + 1} 应与教学设计概括块逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 8) {
+    errors.push('图底层应含共享冷柜案例八条事实');
+  }
+
+  for (const snippet of LESSON18_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f7: 'r1',
+    f8: 'r1',
+    f4: 'r2',
+    f1: 'r2',
+    f2: 'r2',
+    f3: 'r2',
+    f5: 'r2',
+    f6: 'r2',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  const expectedFactSupportsOrder = ['r1', 'r1', 'r2', 'r2', 'r2', 'r2', 'r2', 'r2'];
+  if (facts.length === expectedFactSupportsOrder.length) {
+    for (let i = 0; i < facts.length; i++) {
+      if (facts[i].supports !== expectedFactSupportsOrder[i]) {
+        errors.push('图底层事实应按路径排列：问题引入事实 → 检查成稿事实（核对先后）');
+        break;
+      }
     }
   }
 

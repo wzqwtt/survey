@@ -36,6 +36,8 @@ import {
   validateLesson16Diagram,
   validateLesson17Content,
   validateLesson17Diagram,
+  validateLesson18Content,
+  validateLesson18Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -2385,6 +2387,141 @@ test('validateLessonFile accepts lesson 17 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-03-lesson-17.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson18Content rejects missing fictional claim and wrong roadmap', () => {
+  const badSnippet = `
+今天只练一件事 阶段复习
+拿到一稿后，按第16课串好的顺序去改写——先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。
+用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。SCQ = Situation—Complication—Question（情景—变化—问题）。Complication 中文也常译「复杂情况」，不必是刚发生的坏事。
+建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。
+并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。
+金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。
+并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+先走路径一 11 8 9 问题引入 再走路径二 7 12 13 检查成稿
+教学设计 不是原书目录 不是作者官方 不重讲 不代替第14 分项练习
+identifying the question in your reader's mind identify the reader's question
+how a problem arose how to resolve it provoke action lead to change
+relate vertically and horizontally There are three reasons not an appropriate insight
+organise your thinking before you start writing Define complex problems and set the objective
+When ideas are not arranged in a clear and logical order Check your ideas carefully
+Questioning the order of a grouping
+第19课 应用：从问题引入写到检查成稿
+检修与温控 试点与登记 意愿与联动
+sidebar_position: 19
+date: 2026-12-04
+localeDate="2026-12-04"
+好像 可能 还不确定
+<CaseCompare verbose="随便" conclusion="必须全面" />
+compareNotes 差不多
+<MicroExercise correctId="A" prompt="共享冷柜" />
+one_liner: 动笔到交稿前，按本系列教学设计走完两条路径：先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿。事实与原有不确定性保持原样。
+LessonHero oneLiner="动笔到交稿前，按本系列教学设计走完两条路径：先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿。事实与原有不确定性保持原样。"
+`;
+  const root = path.resolve(import.meta.dirname, '..');
+  const errors = validateLesson18Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('原创虚构')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('conclusion') || e.includes('逐字')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('scq') || e.includes('SCQ')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('正确答案应为 B')), errors.join('; '));
+  assert.ok(errors.length >= 4, `expected multiple errors, got ${errors.length}`);
+});
+
+test('validateLesson18Diagram rejects bad supports and missing two-path caption', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr-18-'));
+  const diagramPath = path.join(root, 'src/data');
+  fs.mkdirSync(diagramPath, {recursive: true});
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-18-diagram.json'),
+    JSON.stringify({
+      caption: '示意图',
+      levels: [
+        {id: 'step', layer: 'top', items: [{id: 's1', text: '必须全面改'}]},
+        {
+          id: 'reasons',
+          layer: 'middle',
+          label: '理由',
+          items: [{id: 'r1', text: '问题引入'}],
+        },
+        {
+          id: 'facts',
+          layer: 'bottom',
+          items: [{id: 'f4', supports: 'r1', text: '冷柜夜间断电检修计划还没对接物业，温度异常自动记录也对不上，还不确定分时段开门会不会错过检修窗口。'}],
+        },
+      ],
+    }),
+  );
+  const errors = validateLesson18Diagram(root);
+  assert.ok(errors.some((e) => e.includes('11') || e.includes('检查成稿') || e.includes('教学设计')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('2 个') || e.includes('并列块')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('八条') || e.includes('虚构')), errors.join('; '));
+});
+
+test('validateLesson18Content rejects missing two-path compareNotes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const conclusion =
+    '本文要回答：在冷柜夜间断电检修还没对接物业、温度异常记录也对不上、试开感受与手写人数还没对照汇总清楚、楼栋门禁联动好像还没试过前，现在要不要立刻把邻里共享冷柜夜间取用全面改成分时段扫码开门？总判断：不宜现在就宣布全面改成分时段扫码开门；建议当班志愿者在两周内（提议期限，非已承诺上线日）书面核对夜间断电检修窗口与温度记录是否允许分时段开门，并排汇总手写人数与试开感受；待核对清单到位后，再启动一次为期两周的限定范围分时段试开，并保留晚间随到随取兜底。其中「两周内」是书面核对与汇总的提议完成期限；「为期两周」是试开实际开始后的原创教学建议观察窗口。二者都不是已确认可立即开工的承诺，也不等于已批准采购扫码门禁。';
+  const snippet = `
+原创虚构 好像 可能 还不确定
+今天只练一件事 阶段复习
+拿到一稿后，按第16课串好的顺序去改写——先界定本文要回答的问题，再用情景—变化—问题把读者带到问题前，最后把顶端答案写成能推动行动的建议；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。
+用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。SCQ = Situation—Complication—Question（情景—变化—问题）。Complication 中文也常译「复杂情况」，不必是刚发生的坏事。
+建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。
+并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。
+金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。
+并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+先走路径一 11 8 9 问题引入 再走路径二 7 12 13 检查成稿
+教学设计 不是原书目录 不是作者官方 不重讲 不代替第14 分项练习 不是第19课那种应用改稿课
+identifying the question in your reader's mind identify the reader's question
+how a problem arose how to resolve it provoke action lead to change
+relate vertically and horizontally There are three reasons not an appropriate insight
+organise your thinking before you start writing Define complex problems and set the objective
+When ideas are not arranged in a clear and logical order Check your ideas carefully
+Questioning the order of a grouping
+第19课 应用：从问题引入写到检查成稿
+检修与温控 试点与登记 意愿与联动 不得偷偷加码 同一批事实
+sidebar_position: 19
+date: 2026-12-04
+localeDate="2026-12-04"
+社区邻里共享冷柜靠柜台手写登记，街坊一般也熟悉晚间随到随取。
+近月取用记录对不上，有人说要立刻上新扫码门禁，也有人只是抱怨登记本难翻，还不确定差错究竟怎样出现。
+过去一年晚间多是随到随取；大约八点到九点取用者好像更多，但只有十个晚间的手写人数，还不确定能不能代表所有晚间。
+上个月试了分时段开门两个晚间：有人说找货更清楚，也有人说要多等一次开门，还不确定哪种感受更常见。
+试开只覆盖两个晚间，约六次取用，月均晚间班次大约二十二个，样本好像还不够代表全体。
+冷柜夜间断电检修计划还没对接物业，温度异常自动记录也对不上，还不确定分时段开门会不会错过检修窗口。
+有人只想取一小份食材，也有人更想一次取够一周用量；上个月群里有两条消息说若拆时段可能不再来，条数好像太少，还不代表全体意愿。
+扫码门禁报价单已收到，但与楼栋门禁小程序的联动好像还没试过，还不确定同一晚间能不能拆开登记。
+<CaseCompare verbose="下月起必须全面改 有三个理由 建议考虑一下 上新扫码 除味炭包 冷柜夜间断电检修计划还没对接物业，温度异常自动记录也对不上，还不确定分时段开门会不会错过检修窗口。" scq={{ situation: 'x', complication: 'y', question: 'z' }} conclusion="${conclusion}" />
+title: '检修与温控：夜间断电检修还没对接物业，温度异常记录也对不上，应最先核对，以免尚未核对就安排改开门方式。'
+title: '试点与登记：两次试开样本好像还不够、感受不一，历史手写人数还不确定能否代表全体，还看不清能否支撑全面改版。'
+title: '意愿与联动：取用意愿不一、退出消息好像太少，扫码拆门还没试过，应排在看清试点之后。'
+compareNotes 两版差不多
+除味炭包
+<MicroExercise correctId="B" prompt="针线缝补角" explanation="B 路径一 路径二 问题引入 检查成稿 界定 SCQ 分组 纵向" options={[
+  { id: 'B', text: '本文要回答 不宜现在就宣布 好像 还不确定' },
+  { id: 'A', text: '必须全面 有三个理由 考虑一下' },
+  { id: 'C', text: '旁支' },
+]} />
+one_liner: 动笔到交稿前，按本系列教学设计走完两条路径：先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿。事实与原有不确定性保持原样。
+LessonHero oneLiner="动笔到交稿前，按本系列教学设计走完两条路径：先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿。事实与原有不确定性保持原样。"
+`;
+  const errors = validateLesson18Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('compareNotes') || e.includes('路径一')), errors.join('; '));
+});
+
+test('validateLessonFile accepts lesson 18 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-04-lesson-18.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
