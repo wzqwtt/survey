@@ -38,6 +38,8 @@ import {
   validateLesson17Diagram,
   validateLesson18Content,
   validateLesson18Diagram,
+  validateLesson19Content,
+  validateLesson19Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -2522,6 +2524,150 @@ test('validateLessonFile accepts lesson 18 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-04-lesson-18.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson19Content rejects missing fictional claim and wrong one_liner', () => {
+  const badSnippet = `
+今天只练一件事 改出一稿
+动笔到交稿前，按本系列教学设计走完两条路径：先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿。事实与原有不确定性保持原样。
+动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。
+用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。SCQ = Situation—Complication—Question（情景—变化—问题）。Complication 中文也常译「复杂情况」，不必是刚发生的坏事。
+建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。
+并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。
+金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。
+并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+先走路径一 11 8 9 问题引入 再走路径二 7 12 13 检查成稿
+第18课 教学设计 不是原书目录 不是作者官方 改哪里 改稿
+第11课： 第8课： 第9课： 第7课 第12课 第13课
+identifying the question in your reader's mind identify the reader's question
+how a problem arose how to resolve it provoke action lead to change
+relate vertically and horizontally There are three reasons not an appropriate insight
+organise your thinking before you start writing Define complex problems and set the objective
+When ideas are not arranged in a clear and logical order Check your ideas carefully
+Questioning the order of a grouping
+第20课 间隔复习：先说结论、一个总观点、从上往下讲
+检修与配电 试点与登记 意愿与联动
+sidebar_position: 20
+date: 2026-12-05
+localeDate="2026-12-05"
+好像 可能 还不确定
+<CaseCompare verbose="必须全面 有三个理由 考虑一下 上新预约" conclusion="错" />
+compareNotes 差不多
+<MicroExercise correctId="A" prompt="慢充角" />
+one_liner: 错的
+LessonHero oneLiner="错的"
+`;
+  const root = path.resolve(import.meta.dirname, '..');
+  const errors = validateLesson19Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('原创虚构')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('one_liner') || e.includes('oneLiner')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('scq') || e.includes('SCQ')), errors.join('; '));
+  assert.ok(errors.length >= 4, `expected multiple errors, got ${errors.length}`);
+});
+
+test('validateLesson19Diagram rejects bad supports and missing caption', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr-19-'));
+  const diagramPath = path.join(root, 'src/data');
+  fs.mkdirSync(diagramPath, {recursive: true});
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-19-diagram.json'),
+    JSON.stringify({
+      caption: '示意图',
+      levels: [
+        {id: 'step', layer: 'top', items: [{id: 's1', text: '必须全面改'}]},
+        {
+          id: 'reasons',
+          layer: 'middle',
+          label: '理由',
+          items: [{id: 'r1', text: '检修与配电'}],
+        },
+        {
+          id: 'facts',
+          layer: 'bottom',
+          items: [
+            {
+              id: 'f4',
+              supports: 'r1',
+              text: '棚内配电间夜间计划检修还没对接物业，过载跳闸记录也对不上，还不确定分时段占桩会不会错过检修窗口。',
+            },
+          ],
+        },
+      ],
+    }),
+  );
+  const errors = validateLesson19Diagram(root);
+  assert.ok(errors.some((e) => e.includes('第18') || e.includes('检查成稿') || e.includes('教学设计')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('三条') || e.includes('虚构')), errors.join('; '));
+});
+
+test('validateLesson19Content rejects missing two-path compareNotes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const conclusion =
+    '本文要回答：在近月充电登记与电表读数对不上、差错究竟怎样出现还不确定、棚内配电间夜间计划检修还没对接物业、过载跳闸记录也对不上、试占感受与人次登记还没对照汇总清楚、车棚门禁闸机联动好像还没试过前，现在要不要立刻把慢充角晚间使用全面改成分时段在线预约占桩？总判断：不宜现在就宣布全面改成分时段在线预约占桩；建议棚管志愿者在两周内（提议期限，非已承诺上线日）书面核对配电间检修窗口与跳闸记录是否允许分时段占桩，并排汇总人手登记与试占感受；待核对清单到位后，再启动一次为期两周的限定范围分时段试占，并保留晚间插上就充兜底。其中「两周内」是书面核对与汇总的提议完成期限；「为期两周」是试占实际开始后的原创教学建议观察窗口。二者都不是已确认可立即开工的承诺，也不等于已批准采购预约占桩小程序。';
+  const snippets = [
+    '社区非机动车棚慢充角靠墙上的纸质登记表，骑友一般也熟悉晚间插上就充、充满自停。',
+    '近月充电登记与电表读数对不上，有人说要立刻上新预约占桩小程序，也有人只是抱怨登记表难翻，还不确定差错究竟怎样出现。',
+    '过去一年晚间多是插上就充；大约七点到九点插电好像更多，但只有九个晚间的手写人次，还不确定能不能代表所有晚间。',
+    '上个月试了分时段占桩两个晚间：有人说找桩更清楚，也有人说要多拔插一次，还不确定哪种感受更常见。',
+    '试占只覆盖两个晚间，约七次充电，月均晚间班次大约二十四个，样本好像还不够代表全体。',
+    '棚内配电间夜间计划检修还没对接物业，过载跳闸记录也对不上，还不确定分时段占桩会不会错过检修窗口。',
+    '有人只想充一小时，也有人更想一次充满隔夜；上个月群里有两条消息说若拆时段可能不再来棚里充，条数好像太少，还不代表全体意愿。',
+    '预约占桩小程序报价单已收到，但与车棚门禁闸机的联动好像还没试过，还不确定同一晚间能不能拆开登记。',
+  ];
+  const snippet = `
+原创虚构 好像 可能 还不确定
+今天只练一件事 改出一稿 也不是第18课那种阶段复习
+动笔到交稿前，按本系列教学设计走完两条路径：先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿。事实与原有不确定性保持原样。
+动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。
+用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。SCQ = Situation—Complication—Question（情景—变化—问题）。Complication 中文也常译「复杂情况」，不必是刚发生的坏事。
+建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。
+并列理由列出来后，要检查个数、分组与见解是否相称；仅有「有三个理由」不是恰当见解。
+金字塔外形搭好后，还要回头检查顶端结论是否真能被下面的理由撑住；撑不住就减弱结论或改结构，不要只保留看起来像金字塔的外形。
+并列理由列出来后，还要检查排列顺序是否有清楚原则，避免读者在并列块里迷路。
+先走路径一 11 8 9 问题引入 再走路径二 7 12 13 检查成稿
+第18课 教学设计 不是原书目录 不是作者官方 改哪里 改稿
+第11课： 第8课： 第9课： 第7课 第12课 第13课
+identifying the question in your reader's mind identify the reader's question
+how a problem arose how to resolve it provoke action lead to change
+relate vertically and horizontally There are three reasons not an appropriate insight
+organise your thinking before you start writing Define complex problems and set the objective
+When ideas are not arranged in a clear and logical order Check your ideas carefully
+Questioning the order of a grouping
+第20课 间隔复习：先说结论、一个总观点、从上往下讲
+检修与配电 试点与登记 意愿与联动 不得偷偷加码 同一批事实
+sidebar_position: 20
+date: 2026-12-05
+localeDate="2026-12-05"
+${snippets.join('\n')}
+<CaseCompare verbose="下月起必须全面改 有三个理由 建议考虑一下 上新预约 灭火器压力表 棚内配电间夜间计划检修还没对接物业，过载跳闸记录也对不上，还不确定分时段占桩会不会错过检修窗口。" scq={{ situation: 'x', complication: 'y', question: 'z' }} conclusion="${conclusion}" />
+title: '检修与配电：配电间夜间计划检修还没对接物业，过载跳闸记录也对不上，应最先核对，以免尚未核对就安排改占桩方式。'
+title: '试点与登记：两个晚间的试占样本好像还不够、感受不一，历史手写人次还不确定能不能代表所有晚间，还看不清能否支撑全面改版。'
+title: '意愿与联动：充电意愿不一、退出消息好像太少，车棚门禁闸机联动好像还没试过，应排在看清试点之后。'
+compareNotes 两版差不多
+灭火器压力表
+<MicroExercise correctId="B" prompt="乒乓球拍借用柜" explanation="B 路径一 路径二 问题引入 检查成稿 界定 SCQ 分组 纵向" options={[
+  { id: 'B', text: '本文要回答 不宜现在就宣布 好像 还不确定' },
+  { id: 'A', text: '必须全面 有三个理由 考虑一下' },
+  { id: 'C', text: '旁支' },
+]} />
+one_liner: 拿到一稿后，按第18课串好的端到端顺序去改写——先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+LessonHero oneLiner="拿到一稿后，按第18课串好的端到端顺序去改写——先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。"
+`;
+  const errors = validateLesson19Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('compareNotes') || e.includes('路径一')), errors.join('; '));
+});
+
+test('validateLessonFile accepts lesson 19 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-05-lesson-19.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
