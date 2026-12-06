@@ -146,6 +146,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson19Content(text, root));
   }
 
+  if (fm?.lesson === '20') {
+    errors.push(...validateLesson20Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -4403,12 +4407,18 @@ export function validateLesson17Content(text, root = process.cwd()) {
       if (!l19 || l19.title !== '应用：从问题引入写到检查成稿') {
         errors.push('路线图应有第 19 课「应用：从问题引入写到检查成稿」');
       }
-      if (
-        !l20
-        || l20.title !== '间隔复习：先说结论、一个总观点、从上往下讲'
-        || l20.status !== '尚未发布'
-      ) {
-        errors.push('路线图应追加第 20 课「间隔复习：先说结论、一个总观点、从上往下讲」且标尚未发布');
+      if (l20?.status === '尚未发布') {
+        errors.push('路线图第 20 课发布后应去掉 status: 尚未发布');
+      }
+      if (!l20 || l20.title !== '间隔复习：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图第 20 课标题应为「间隔复习：先说结论、一个总观点、从上往下讲」');
+      }
+      const l21 = roadmap.lessons?.find((l) => l.lesson === 21);
+      if (!l21 || l21.title !== '应用：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图应有第 21 课「应用：先说结论、一个总观点、从上往下讲」');
+      }
+      if (l21?.status !== '尚未发布') {
+        errors.push('路线图第 21 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -4832,12 +4842,18 @@ export function validateLesson18Content(text, root = process.cwd()) {
       if (!l19 || l19.title !== '应用：从问题引入写到检查成稿') {
         errors.push('路线图应有第 19 课「应用：从问题引入写到检查成稿」');
       }
-      if (
-        !l20
-        || l20.title !== '间隔复习：先说结论、一个总观点、从上往下讲'
-        || l20.status !== '尚未发布'
-      ) {
-        errors.push('路线图应追加第 20 课「间隔复习：先说结论、一个总观点、从上往下讲」且标尚未发布');
+      if (l20?.status === '尚未发布') {
+        errors.push('路线图第 20 课发布后应去掉 status: 尚未发布');
+      }
+      if (!l20 || l20.title !== '间隔复习：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图第 20 课标题应为「间隔复习：先说结论、一个总观点、从上往下讲」');
+      }
+      const l21 = roadmap.lessons?.find((l) => l.lesson === 21);
+      if (!l21 || l21.title !== '应用：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图应有第 21 课「应用：先说结论、一个总观点、从上往下讲」');
+      }
+      if (l21?.status !== '尚未发布') {
+        errors.push('路线图第 21 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -5257,12 +5273,18 @@ export function validateLesson19Content(text, root = process.cwd()) {
       if (!l19 || l19.title !== '应用：从问题引入写到检查成稿') {
         errors.push('路线图第 19 课标题应为「应用：从问题引入写到检查成稿」');
       }
-      if (
-        !l20
-        || l20.title !== '间隔复习：先说结论、一个总观点、从上往下讲'
-        || l20.status !== '尚未发布'
-      ) {
-        errors.push('路线图应追加第 20 课「间隔复习：先说结论、一个总观点、从上往下讲」且标尚未发布');
+      if (l20?.status === '尚未发布') {
+        errors.push('路线图第 20 课发布后应去掉 status: 尚未发布');
+      }
+      if (!l20 || l20.title !== '间隔复习：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图第 20 课标题应为「间隔复习：先说结论、一个总观点、从上往下讲」');
+      }
+      const l21 = roadmap.lessons?.find((l) => l.lesson === 21);
+      if (!l21 || l21.title !== '应用：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图应有第 21 课「应用：先说结论、一个总观点、从上往下讲」');
+      }
+      if (l21?.status !== '尚未发布') {
+        errors.push('路线图第 21 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -5362,6 +5384,363 @@ export function validateLesson19Diagram(root, lessonText = '') {
     f1: 'r2',
     f2: 'r2',
     f3: 'r2',
+    f5: 'r3',
+    f6: 'r3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
+    errors.push('课文 conclusion 与图解 s1 应逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON20_FACT_SNIPPETS = [
+  '共享窗台三年来邻居习惯把多出来的小盆栽放上去互换，读者大概知道这一背景。',
+  '物业通知本月下周起要对本栋外墙做局部粉刷，脚手架好像会占到窗台下沿，还不确定具体遮挡几天。',
+  '上个月曾有两盆多肉被粉刷粉尘盖住，据说已清理，还不确定会不会再次发生。',
+  '有邻居希望暂停上架，也有人说只要包一下盆面就能继续，群里两条意见好像还代表不了全体。',
+  '窗台防潮垫去年换过，但边缘胶带好像有点翘，还不确定要不要趁停工一起修。',
+  '联络人本周还要出差两天，可能只有周末能当面收登记表。',
+  '电梯检修通知是物业另一条群公告里的事，与「本月互换台要不要暂停」不是同一个总观点。',
+];
+
+const LESSON20_CONCLUSION =
+  '本月先暂停把新盆栽放上共享窗台互换；等外墙粉刷结束并且窗台干燥后，由联络人在群里通知再恢复互换。';
+
+const LESSON20_ONE_LINER =
+  '表达时按本系列教学设计串成一条顺序：先把结论说清楚，全篇只服务这一个总观点，再从上往下按「结论→理由→对应事实」带读者走下金字塔；事实与原有不确定性保持原样。';
+
+const LESSON20_RECAP_LESSON19 =
+  '拿到一稿后，按第18课串好的端到端顺序去改写——先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。';
+
+const LESSON20_CHECK_1 = '先把结论说清楚，再给出支撑这个结论的理由。';
+
+const LESSON20_CHECK_2 = '一篇表达只立一个总观点，其余句子都要为它服务。';
+
+const LESSON20_CHECK_3 = '表达时从顶端出发，一层一层往下讲，不要让读者自己去爬金字塔。';
+
+const LESSON20_REASON_TITLES = [
+  '先说结论：先把「本月先暂停上架」说清楚，再给支撑它的理由，不要把判断留在段尾含糊带过。',
+  '一个总观点：这篇说明只回答互换台本月要不要暂停，不把电梯检修通知绑进同一轮表达。',
+  '从上往下讲：先给总判断，再列并列理由，每条理由下只放支撑它的事实，不要把细节堆在结论后面让读者自己归类。',
+];
+
+/**
+ * Lesson 20 semantics: interval review chaining lessons 1 → 2 → 3.
+ */
+export function validateLesson20Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第20课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON20_RECAP_LESSON19)) {
+    errors.push('上节回顾应与第19课 one_liner 逐字一致');
+  }
+
+  if (!/今天只练一件事|间隔复习/.test(text)) {
+    errors.push('应写明本节是间隔复习：把第1、2、3课要点串成一条顺序');
+  }
+
+  if (!text.includes(LESSON20_CHECK_1)) {
+    errors.push('三项要点第1课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON20_CHECK_2)) {
+    errors.push('三项要点第2课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON20_CHECK_3)) {
+    errors.push('三项要点第3课表述应与已上线课文逐字一致');
+  }
+
+  if (!/第\s*1\s*课/.test(text) || !/第\s*2\s*课/.test(text) || !/第\s*3\s*课/.test(text)) {
+    errors.push('正文应分别点出第1、2、3课');
+  }
+
+  if (/scq=\{\{/i.test(text)) {
+    errors.push('本课间隔复习不宜使用 CaseCompare 的 scq 属性（非 SCQ 复习）');
+  }
+
+  if (!/under a single point/i.test(text)) {
+    errors.push('应转述官网首页 pyramid under a single point');
+  }
+
+  if (!/guide the reader down the pyramid/i.test(text)) {
+    errors.push('应转述概念页 guide the reader down the pyramid');
+  }
+
+  if (!/organizing your ideas into a pyramid structure/i.test(text)) {
+    errors.push('应转述教材页 organizing your ideas into a pyramid structure');
+  }
+
+  if (!/relate vertically and horizontally/i.test(text)) {
+    errors.push('应转述课程页 relate vertically and horizontally');
+  }
+
+  if (!/organise your thinking before you start writing/i.test(text)) {
+    errors.push('应转述 Pearson organise your thinking before you start writing');
+  }
+
+  if (!/pyramid structure/i.test(text)) {
+    errors.push('应转述 Pearson 公开介绍中的 pyramid structure');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('推荐串联顺序应标明为教学设计，不是原书固定流程');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明串联顺序是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/先做第\s*1|第\s*1\s*课.*结论|先说结论/.test(text)) {
+    errors.push('正文应写明教学设计推荐顺序：先第1课先说结论');
+  }
+  if (!/第\s*2\s*课|总观点/.test(text)) {
+    errors.push('正文应写明教学设计：第2课一个总观点');
+  }
+  if (!/第\s*3\s*课|从上往下/.test(text)) {
+    errors.push('正文应写明教学设计：第3课从上往下讲');
+  }
+
+  if (!/第\s*21\s*课|应用：先说结论、一个总观点、从上往下讲/.test(text)) {
+    errors.push('应预告第21课「应用：先说结论、一个总观点、从上往下讲」');
+  }
+
+  if (/identifying the question in your reader's mind/i.test(text)) {
+    errors.push('本课来源不宜以 SCQ identifying the question 为主依据');
+  }
+
+  if (!/^sidebar_position:\s*21$/m.test(text)) {
+    errors.push('sidebar_position 应为 21');
+  }
+
+  for (const snippet of LESSON20_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留窗沿盆栽互换台案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON20_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON20_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/想到什么说什么|改不改都行|你如果愿意/.test(verbose)) {
+    errors.push('啰嗦版宜示范判断埋在后面或含糊收束');
+  }
+
+  const elevatorFact = LESSON20_FACT_SNIPPETS[6];
+  if (verbose && !verbose.includes(elevatorFact)) {
+    errors.push('啰嗦版宜含电梯检修事实（与互换台不同总观点，与结构版逐字相同）');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON20_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/第\s*1|先说结论/.test(compareNotesBlob) || !/第\s*2|总观点/.test(compareNotesBlob) || !/第\s*3|从上往下/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明三步串联（先说结论、一个总观点、从上往下）');
+  }
+
+  if (!/门铃换电池|门铃/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（如门铃换电池提醒）');
+  }
+
+  errors.push(...validateLesson20Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /窗沿盆栽|互换台|四季布料角|边角布料|布料角|樟木丸|电子琴|节次预约|邮政自取|光伏电站|图书馆周末|两段对班|工具屋|扫码柜|年会抽奖|捐步|消防演练|三楼会议室|工牌|慢充角|单车打气|旧书漂流|共享雨具|乒乓球拍|邻里共享冷柜/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
+  }
+
+  if (microBlock) {
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/先说结论|总观点|从上往下|分层/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明先说结论、一个总观点、从上往下分层');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/看着办|要不|堆|旁支|灭鼠/.test(optionA)) {
+      errors.push('MicroExercise A 宜示范堆细节或含糊收束');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/本周先暂停|先暂停/.test(optionB)) {
+      errors.push('MicroExercise B 宜先给清楚结论');
+    }
+    if (optionB && !/好像|还不确定/.test(optionB)) {
+      errors.push('MicroExercise B 应保留题干里的不确定措辞');
+    }
+    const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionC && !/灭鼠|旁支/.test(optionC) && !/只有/.test(microBlock)) {
+      // C should be side topic only
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON20_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第20课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-06"/.test(text) || !/^date:\s*2026-12-06$/m.test(text)) {
+    errors.push('日期应为 2026-12-06（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l20 = roadmap.lessons?.find((l) => l.lesson === 20);
+      const l21 = roadmap.lessons?.find((l) => l.lesson === 21);
+      if (l20?.status === '尚未发布') {
+        errors.push('路线图第 20 课发布后应去掉 status: 尚未发布');
+      }
+      if (l20?.title !== '间隔复习：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图第 20 课标题应为「间隔复习：先说结论、一个总观点、从上往下讲」');
+      }
+      if (!l21 || l21.title !== '应用：先说结论、一个总观点、从上往下讲') {
+        errors.push('路线图应有第 21 课「应用：先说结论、一个总观点、从上往下讲」');
+      }
+      if (l21?.status !== '尚未发布') {
+        errors.push('路线图第 21 课应标 status: 尚未发布');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  const bannedMainInMicro = /窗沿盆栽|互换台/.test(microBlock);
+  if (bannedMainInMicro) {
+    errors.push('微练习不宜复用本课窗沿盆栽互换台场景');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 20 diagram: chained 1 → 2 → 3 interval review.
+ */
+export function validateLesson20Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-20-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-20-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-20-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/第\s*1|第\s*2|第\s*3|1.*2.*3|教学设计/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明按教学设计把第1、2、3课串起来的结构');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON20_CONCLUSION) {
+    errors.push('图顶层 s1 应与 CaseCompare conclusion 逐字一致');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (!/结论|总观点|从上往下|教学设计/.test(middle.label ?? '')) {
+    errors.push('图的中层标签应点出结论 → 一个总观点 → 从上往下的教学设计');
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应正好三条并列支撑');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = reasonItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON20_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 7) {
+    errors.push('图底层应含窗沿盆栽互换台案例七条事实（三组理由下）');
+  }
+
+  for (const snippet of LESSON20_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f2: 'r1',
+    f3: 'r1',
+    f1: 'r2',
+    f7: 'r2',
+    f4: 'r3',
     f5: 'r3',
     f6: 'r3',
   };

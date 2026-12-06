@@ -40,6 +40,8 @@ import {
   validateLesson18Diagram,
   validateLesson19Content,
   validateLesson19Diagram,
+  validateLesson20Content,
+  validateLesson20Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -2668,6 +2670,137 @@ test('validateLessonFile accepts lesson 19 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-05-lesson-19.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson20Content rejects missing fictional claim and wrong roadmap', () => {
+  const badSnippet = `
+今天只练一件事 间隔复习
+拿到一稿后，按第18课串好的端到端顺序去改写——先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+先把结论说清楚，再给出支撑这个结论的理由。
+一篇表达只立一个总观点，其余句子都要为它服务。
+表达时从顶端出发，一层一层往下讲，不要让读者自己去爬金字塔。
+第1课 第2课 第3课
+under a single point guide the reader down the pyramid
+organizing your ideas into a pyramid structure
+relate vertically and horizontally
+organise your thinking before you start writing pyramid structure
+教学设计 不是原书目录 不是作者官方固定流程
+先做第1课 再说结论 第2课 总观点 第3课 从上往下
+第21课 应用：先说结论、一个总观点、从上往下讲
+sidebar_position: 21
+date: 2026-12-06
+localeDate="2026-12-06"
+好像 可能 还不确定
+<CaseCompare verbose="随便写" conclusion="错误结论" />
+compareNotes 差不多
+门铃
+<MicroExercise correctId="A" prompt="信箱玻璃" options={[{id:'A',text:'x'}]} />
+one_liner: 表达时按本系列教学设计串成一条顺序：先把结论说清楚，全篇只服务这一个总观点，再从上往下按「结论→理由→对应事实」带读者走下金字塔；事实与原有不确定性保持原样。
+LessonHero oneLiner="表达时按本系列教学设计串成一条顺序：先把结论说清楚，全篇只服务这一个总观点，再从上往下按「结论→理由→对应事实」带读者走下金字塔；事实与原有不确定性保持原样。"
+`;
+  const root = path.resolve(import.meta.dirname, '..');
+  const errors = validateLesson20Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('原创虚构')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('conclusion') || e.includes('逐字')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('正确答案应为 B')), errors.join('; '));
+  assert.ok(errors.length >= 4, `expected multiple errors, got ${errors.length}`);
+});
+
+test('validateLesson20Diagram rejects bad supports and missing interval caption', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr-20-'));
+  const diagramPath = path.join(root, 'src/data');
+  fs.mkdirSync(diagramPath, {recursive: true});
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-20-diagram.json'),
+    JSON.stringify({
+      caption: '示意图',
+      levels: [
+        {
+          id: 'step',
+          layer: 'top',
+          items: [{id: 's1', text: '错误结论'}],
+        },
+        {
+          id: 'reasons',
+          layer: 'middle',
+          label: '理由',
+          items: [
+            {id: 'r1', text: '先说结论'},
+            {id: 'r2', text: '总观点'},
+            {id: 'r3', text: '从上往下'},
+          ],
+        },
+        {
+          id: 'facts',
+          layer: 'bottom',
+          items: [{id: 'f2', supports: 'r2', text: '物业通知本月下周起要对本栋外墙做局部粉刷。'}],
+        },
+      ],
+    }),
+  );
+  const errors = validateLesson20Diagram(root);
+  assert.ok(errors.some((e) => e.includes('1') || e.includes('教学设计') || e.includes('虚构')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('supports') || e.includes('r1')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('七条') || e.includes('七')), errors.join('; '));
+});
+
+test('validateLesson20Content rejects missing three-step compareNotes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const conclusion =
+    '本月先暂停把新盆栽放上共享窗台互换；等外墙粉刷结束并且窗台干燥后，由联络人在群里通知再恢复互换。';
+  const snippet = `
+原创虚构 好像 可能 还不确定
+今天只练一件事 间隔复习
+拿到一稿后，按第18课串好的端到端顺序去改写——先界定问题、用情景把读者带到问题前、把建议写成可执行行动；稿子成形后再按分组、纵向、顺序检查成稿；改完的稿必须仍使用原事实与原有不确定性，不得偷偷加码。
+先把结论说清楚，再给出支撑这个结论的理由。
+一篇表达只立一个总观点，其余句子都要为它服务。
+表达时从顶端出发，一层一层往下讲，不要让读者自己去爬金字塔。
+第1课 第2课 第3课
+under a single point guide the reader down the pyramid
+organizing your ideas into a pyramid structure
+relate vertically and horizontally
+organise your thinking before you start writing pyramid structure
+教学设计 不是原书目录 不是作者官方固定流程
+先做第1课 再说结论 第2课 总观点 第3课 从上往下
+第21课 应用：先说结论、一个总观点、从上往下讲
+sidebar_position: 21
+date: 2026-12-06
+localeDate="2026-12-06"
+共享窗台三年来邻居习惯把多出来的小盆栽放上去互换，读者大概知道这一背景。
+物业通知本月下周起要对本栋外墙做局部粉刷，脚手架好像会占到窗台下沿，还不确定具体遮挡几天。
+上个月曾有两盆多肉被粉刷粉尘盖住，据说已清理，还不确定会不会再次发生。
+有邻居希望暂停上架，也有人说只要包一下盆面就能继续，群里两条意见好像还代表不了全体。
+窗台防潮垫去年换过，但边缘胶带好像有点翘，还不确定要不要趁停工一起修。
+联络人本周还要出差两天，可能只有周末能当面收登记表。
+电梯检修通知是物业另一条群公告里的事，与「本月互换台要不要暂停」不是同一个总观点。
+<CaseCompare verbose="想到什么说什么 改不改都行 门铃换电池 电梯检修通知是物业另一条群公告里的事，与「本月互换台要不要暂停」不是同一个总观点。" conclusion="${conclusion}"
+  reasons={[{ title: '先说结论：先把「本月先暂停上架」说清楚，再给支撑它的理由，不要把判断留在段尾含糊带过。', facts: [] }, { title: '一个总观点：这篇说明只回答互换台本月要不要暂停，不把电梯检修通知绑进同一轮表达。', facts: [] }, { title: '从上往下讲：先给总判断，再列并列理由，每条理由下只放支撑它的事实，不要把细节堆在结论后面让读者自己归类。', facts: [] }]}
+  compareNotes={['两版差不多']}
+/>
+门铃
+<MicroExercise correctId="B" prompt="信箱玻璃清灰" explanation="B 先说结论 总观点 从上往下" options={[
+  { id: 'B', text: '本周先暂停 好像 还不确定' },
+  { id: 'A', text: '看着办 灭鼠' },
+  { id: 'C', text: '灭鼠旁支' },
+]} />
+one_liner: 表达时按本系列教学设计串成一条顺序：先把结论说清楚，全篇只服务这一个总观点，再从上往下按「结论→理由→对应事实」带读者走下金字塔；事实与原有不确定性保持原样。
+LessonHero oneLiner="表达时按本系列教学设计串成一条顺序：先把结论说清楚，全篇只服务这一个总观点，再从上往下按「结论→理由→对应事实」带读者走下金字塔；事实与原有不确定性保持原样。"
+`;
+  const errors = validateLesson20Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('compareNotes') || e.includes('三步')), errors.join('; '));
+});
+
+test('validateLessonFile accepts lesson 20 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-06-lesson-20.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
