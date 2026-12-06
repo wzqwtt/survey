@@ -5405,8 +5405,8 @@ export function validateLesson19Diagram(root, lessonText = '') {
 
 const LESSON20_FACT_SNIPPETS = [
   '共享窗台三年来邻居习惯把多出来的小盆栽放上去互换，读者大概知道这一背景。',
-  '物业通知本月下周起要对本栋外墙做局部粉刷，脚手架好像会占到窗台下沿，还不确定具体遮挡几天。',
-  '上个月曾有两盆多肉被粉刷粉尘盖住，据说已清理，还不确定会不会再次发生。',
+  '物业通知下周起（仍在本月内）要对本栋外墙做局部粉刷，脚手架好像会占到窗台下沿，还不确定具体遮挡几天。',
+  '上个月已有两盆多肉被粉刷粉尘盖住，据说已清理，还不确定会不会再次发生。',
   '有邻居希望暂停上架，也有人说只要包一下盆面就能继续，群里两条意见好像还代表不了全体。',
   '窗台防潮垫去年换过，但边缘胶带好像有点翘，还不确定要不要趁停工一起修。',
   '联络人本周还要出差两天，可能只有周末能当面收登记表。',
@@ -5414,7 +5414,7 @@ const LESSON20_FACT_SNIPPETS = [
 ];
 
 const LESSON20_CONCLUSION =
-  '本月先暂停把新盆栽放上共享窗台互换；等外墙粉刷结束并且窗台干燥后，由联络人在群里通知再恢复互换。';
+  '建议先向物业核对脚手架是否占用窗台、以及还不确定的预计遮挡天数，再决定本月是否先暂停把新盆栽放上共享窗台互换；核对完成前，不把「本月暂停」写成已经拍板的承诺。若核对后决定暂停，可等外墙粉刷结束后，由联络人在群里通知再恢复互换。其中「本月」是提议的观察与决定窗口，「粉刷结束后再恢复」是原创教学建议的恢复条件，二者都不是已确认必须执行的承诺。';
 
 const LESSON20_ONE_LINER =
   '表达时按本系列教学设计串成一条顺序：先把结论说清楚，全篇只服务这一个总观点，再从上往下按「结论→理由→对应事实」带读者走下金字塔；事实与原有不确定性保持原样。';
@@ -5429,10 +5429,15 @@ const LESSON20_CHECK_2 = '一篇表达只立一个总观点，其余句子都要
 const LESSON20_CHECK_3 = '表达时从顶端出发，一层一层往下讲，不要让读者自己去爬金字塔。';
 
 const LESSON20_REASON_TITLES = [
-  '先说结论：先把「本月先暂停上架」说清楚，再给支撑它的理由，不要把判断留在段尾含糊带过。',
-  '一个总观点：这篇说明只回答互换台本月要不要暂停，不把电梯检修通知绑进同一轮表达。',
-  '从上往下讲：先给总判断，再列并列理由，每条理由下只放支撑它的事实，不要把细节堆在结论后面让读者自己归类。',
+  '理由一：物业通知下周起（仍在本月内）要对本栋外墙做局部粉刷，脚手架好像会占到窗台下沿，还不确定具体遮挡几天。',
+  '理由二：上个月已有两盆多肉被粉刷粉尘盖住，据说已清理，还不确定会不会再次发生。',
 ];
+
+const LESSON20_NON_SUPPORT_TITLE =
+  '未用来支撑结论（事实仍保留「好像」「还不确定」「可能」等原样措辞）';
+
+const LESSON20_SIDE_TITLE =
+  '旁支：电梯检修公告（与互换台暂停不是同一总观点，本篇不绑进来）';
 
 /**
  * Lesson 20 semantics: interval review chaining lessons 1 → 2 → 3.
@@ -5556,16 +5561,25 @@ export function validateLesson20Content(text, root = process.cwd()) {
     errors.push('啰嗦版宜含电梯检修事实（与互换台不同总观点，与结构版逐字相同）');
   }
 
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
   for (const title of LESSON20_REASON_TITLES) {
     if (!reasonTitles.includes(title)) {
       errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
     }
   }
-
-  const compareNotesBlob = text.includes('compareNotes')
-    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
-    : '';
+  if (!reasonTitles.includes(LESSON20_NON_SUPPORT_TITLE)) {
+    errors.push('结构版应标明未用来支撑结论的事实块');
+  }
+  if (!reasonTitles.includes(LESSON20_SIDE_TITLE)) {
+    errors.push('结构版应标明电梯检修旁支块（不绑进互换台说明）');
+  }
+  if (!/未用来支撑结论/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明哪些事实未用来支撑结论');
+  }
 
   if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
     errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
@@ -5605,8 +5619,14 @@ export function validateLesson20Content(text, root = process.cwd()) {
       errors.push('MicroExercise A 宜示范堆细节或含糊收束');
     }
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/本周先暂停|先暂停/.test(optionB)) {
+    if (optionB && !/本周先暂停|先暂停|建议先向物业核对|核对完成前/.test(optionB)) {
       errors.push('MicroExercise B 宜先给清楚结论');
+    }
+    if (microBlock && /三条意见|三条群意见/.test(microBlock)) {
+      errors.push('MicroExercise 题干与选项应写「两条意见」，不要写三条');
+    }
+    if (microBlock && /\bbait\b/i.test(microBlock)) {
+      errors.push('MicroExercise 学习者正文不宜留未解释的 bait，应写灭鼠饵');
     }
     if (optionB && !/好像|还不确定/.test(optionB)) {
       errors.push('MicroExercise B 应保留题干里的不确定措辞');
@@ -5713,15 +5733,23 @@ export function validateLesson20Diagram(root, lessonText = '') {
 
   const reasonItems = middle.items ?? [];
   const reasonIds = new Set(reasonItems.map((i) => i.id));
-  if (reasonItems.length !== 3) {
-    errors.push('图的中层应正好三条并列支撑');
+  if (reasonItems.length !== 4) {
+    errors.push('图的中层应含两条内容理由、未用来支撑块与电梯旁支块');
   }
 
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < LESSON20_REASON_TITLES.length; i++) {
     const item = reasonItems.find((r) => r.id === `r${i + 1}`);
     if (item && item.text !== LESSON20_REASON_TITLES[i]) {
       errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
     }
+  }
+  const r3 = reasonItems.find((r) => r.id === 'r3');
+  if (r3 && r3.text !== LESSON20_NON_SUPPORT_TITLE) {
+    errors.push('图解 r3 应与未用来支撑结论块标题逐字一致');
+  }
+  const r4 = reasonItems.find((r) => r.id === 'r4');
+  if (r4 && r4.text !== LESSON20_SIDE_TITLE) {
+    errors.push('图解 r4 应与电梯旁支块标题逐字一致');
   }
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
@@ -5737,12 +5765,12 @@ export function validateLesson20Diagram(root, lessonText = '') {
 
   const expectedSupports = {
     f2: 'r1',
-    f3: 'r1',
-    f1: 'r2',
-    f7: 'r2',
+    f3: 'r2',
+    f1: 'r3',
     f4: 'r3',
     f5: 'r3',
     f6: 'r3',
+    f7: 'r4',
   };
   for (const f of facts) {
     if (!f.supports || !reasonIds.has(f.supports)) {
