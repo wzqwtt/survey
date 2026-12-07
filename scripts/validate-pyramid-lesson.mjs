@@ -5828,6 +5828,7 @@ const LESSON21_FACT_SNIPPETS = [
   '备用灭火毯收纳袋去年补过一次，但拉链好像有点涩，还不确定要不要趁粉刷停工一起换。',
   '联络人本周还要出差两天，可能只有周末能当面收表。',
   '地下车库洗地机错峰运行通知是物业另一条群公告里的事，与「本周自查表要不要暂停收」不是同一个总观点。',
+  '对了记得给公告栏磁条除尘，物业还没说具体时间。',
 ];
 
 const LESSON21_CONCLUSION =
@@ -5848,7 +5849,9 @@ const LESSON21_NON_SUPPORT_TITLE =
   '未用来支撑结论（事实仍保留「好像」「还不确定」「可能」等原样措辞）';
 
 const LESSON21_SIDE_TITLE =
-  '旁支：地下车库洗地机错峰公告（与本周收表暂停不是同一总观点，本篇不绑进来）';
+  '旁支：地下车库洗地机错峰公告与公告栏磁条除尘（与本周收表暂停不是同一总观点，本篇不绑进来）';
+
+const LESSON21_MAGNET_SNIPPET = '对了记得给公告栏磁条除尘，物业还没说具体时间。';
 
 /**
  * Lesson 21 semantics: apply chained lessons 1 → 2 → 3 to revise a flawed draft.
@@ -6004,8 +6007,14 @@ export function validateLesson21Content(text, root = process.cwd()) {
     errors.push('compareNotes 应点明三步串联改稿（先说结论、一个总观点、从上往下）');
   }
 
-  if (!/磁条|除尘/.test(text)) {
-    errors.push('啰嗦版宜含不参与成理由的旁支（如公告栏磁条除尘提醒）');
+  if (verbose && !verbose.includes(LESSON21_MAGNET_SNIPPET)) {
+    errors.push('啰嗦版宜含公告栏磁条除尘旁支（与结构版旁支事实逐字相同）');
+  }
+  const sideBlock = caseBlock.includes(LESSON21_SIDE_TITLE)
+    ? caseBlock.slice(caseBlock.indexOf(LESSON21_SIDE_TITLE))
+    : '';
+  if (sideBlock && !sideBlock.includes(LESSON21_MAGNET_SNIPPET)) {
+    errors.push('结构版旁支块应含磁条除尘事实（与啰嗦版逐字相同）');
   }
 
   if (/理由一：先说结论|理由二：一个总观点|理由三：从上往下/.test(text)) {
@@ -6165,8 +6174,8 @@ export function validateLesson21Diagram(root, lessonText = '') {
   }
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
-  if (facts.length !== 7) {
-    errors.push('图底层应含灭火毯登记案例七条事实（三组理由下）');
+  if (facts.length !== 8) {
+    errors.push('图底层应含灭火毯登记案例八条事实（三组理由下）');
   }
 
   for (const snippet of LESSON21_FACT_SNIPPETS) {
@@ -6183,7 +6192,12 @@ export function validateLesson21Diagram(root, lessonText = '') {
     f5: 'r3',
     f6: 'r3',
     f7: 'r4',
+    f8: 'r4',
   };
+  const r4Facts = facts.filter((f) => f.supports === 'r4');
+  if (!r4Facts.some((f) => f.text === LESSON21_MAGNET_SNIPPET)) {
+    errors.push('图底层旁支（r4）应含磁条除尘事实（与结构版旁支逐字相同）');
+  }
   for (const f of facts) {
     if (!f.supports || !reasonIds.has(f.supports)) {
       errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);

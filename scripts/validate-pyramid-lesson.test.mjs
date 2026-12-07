@@ -2880,7 +2880,7 @@ test('validateLesson21Diagram rejects bad supports and missing apply caption', (
   const errors = validateLesson21Diagram(root);
   assert.ok(errors.some((e) => e.includes('1') || e.includes('教学设计') || e.includes('虚构')), errors.join('; '));
   assert.ok(errors.some((e) => e.includes('supports') || e.includes('r1')), errors.join('; '));
-  assert.ok(errors.some((e) => e.includes('七条') || e.includes('七')), errors.join('; '));
+  assert.ok(errors.some((e) => e.includes('八条') || e.includes('八')), errors.join('; '));
 });
 
 test('validateLesson21Content rejects missing three-step compareNotes', () => {
@@ -2913,11 +2913,11 @@ localeDate="2026-12-07"
 备用灭火毯收纳袋去年补过一次，但拉链好像有点涩，还不确定要不要趁粉刷停工一起换。
 联络人本周还要出差两天，可能只有周末能当面收表。
 地下车库洗地机错峰运行通知是物业另一条群公告里的事，与「本周自查表要不要暂停收」不是同一个总观点。
-<CaseCompare verbose="想到什么说什么 改不改都行 全部停收 磁条除尘 地下车库洗地机错峰运行通知是物业另一条群公告里的事，与「本周自查表要不要暂停收」不是同一个总观点。" conclusion="${conclusion}"
-  reasons={[{ title: '理由一：物业安排本周四起对三层楼道墙面粉刷，移动脚手架好像会占到登记表张贴处，还不确定具体占几天。', facts: [] }, { title: '理由二：上个月有两份登记表边角被粉刷飞沫沾湿，据说已晾干，还不确定本周粉刷时会不会再沾湿。', facts: [] }, { title: '未用来支撑结论（事实仍保留「好像」「还不确定」「可能」等原样措辞）', facts: [] }, { title: '旁支：地下车库洗地机错峰公告（与本周收表暂停不是同一总观点，本篇不绑进来）', facts: [] }]}
+对了记得给公告栏磁条除尘，物业还没说具体时间。
+<CaseCompare verbose="想到什么说什么 改不改都行 全部停收 对了记得给公告栏磁条除尘，物业还没说具体时间。 地下车库洗地机错峰运行通知是物业另一条群公告里的事，与「本周自查表要不要暂停收」不是同一个总观点。" conclusion="${conclusion}"
+  reasons={[{ title: '理由一：物业安排本周四起对三层楼道墙面粉刷，移动脚手架好像会占到登记表张贴处，还不确定具体占几天。', facts: [] }, { title: '理由二：上个月有两份登记表边角被粉刷飞沫沾湿，据说已晾干，还不确定本周粉刷时会不会再沾湿。', facts: [] }, { title: '未用来支撑结论（事实仍保留「好像」「还不确定」「可能」等原样措辞）', facts: [] }, { title: '旁支：地下车库洗地机错峰公告与公告栏磁条除尘（与本周收表暂停不是同一总观点，本篇不绑进来）', facts: ['对了记得给公告栏磁条除尘，物业还没说具体时间。'] }]}
   compareNotes={['两版差不多']}
 />
-磁条
 <MicroExercise correctId="B" prompt="轮椅坡道防滑条" explanation="B 先说结论 总观点 从上往下" options={[
   { id: 'B', text: '本周先暂停 好像 还不确定 建议先向物业核对 核对完成前' },
   { id: 'A', text: '看着办 空调滤网' },
