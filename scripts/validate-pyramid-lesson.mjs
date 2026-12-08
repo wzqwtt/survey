@@ -154,6 +154,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson21Content(text, root));
   }
 
+  if (fm?.lesson === '22') {
+    errors.push(...validateLesson22Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -4428,8 +4432,15 @@ export function validateLesson17Content(text, root = process.cwd()) {
       if (!l22 || l22.title !== '间隔复习：归纳和演绎两种常见推理方式') {
         errors.push('路线图应有第 22 课「间隔复习：归纳和演绎两种常见推理方式」');
       }
-      if (l22?.status !== '尚未发布') {
-        errors.push('路线图第 22 课应标 status: 尚未发布');
+      if (l22?.status === '尚未发布') {
+        errors.push('路线图第 22 课发布后应去掉 status: 尚未发布');
+      }
+      const l23 = roadmap.lessons?.find((l) => l.lesson === 23);
+      if (!l23 || l23.title !== '应用：归纳和演绎两种常见推理方式') {
+        errors.push('路线图应有第 23 课「应用：归纳和演绎两种常见推理方式」');
+      }
+      if (l23?.status !== '尚未发布') {
+        errors.push('路线图第 23 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -4870,8 +4881,15 @@ export function validateLesson18Content(text, root = process.cwd()) {
       if (!l22 || l22.title !== '间隔复习：归纳和演绎两种常见推理方式') {
         errors.push('路线图应有第 22 课「间隔复习：归纳和演绎两种常见推理方式」');
       }
-      if (l22?.status !== '尚未发布') {
-        errors.push('路线图第 22 课应标 status: 尚未发布');
+      if (l22?.status === '尚未发布') {
+        errors.push('路线图第 22 课发布后应去掉 status: 尚未发布');
+      }
+      const l23 = roadmap.lessons?.find((l) => l.lesson === 23);
+      if (!l23 || l23.title !== '应用：归纳和演绎两种常见推理方式') {
+        errors.push('路线图应有第 23 课「应用：归纳和演绎两种常见推理方式」');
+      }
+      if (l23?.status !== '尚未发布') {
+        errors.push('路线图第 23 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -5308,8 +5326,15 @@ export function validateLesson19Content(text, root = process.cwd()) {
       if (!l22 || l22.title !== '间隔复习：归纳和演绎两种常见推理方式') {
         errors.push('路线图应有第 22 课「间隔复习：归纳和演绎两种常见推理方式」');
       }
-      if (l22?.status !== '尚未发布') {
-        errors.push('路线图第 22 课应标 status: 尚未发布');
+      if (l22?.status === '尚未发布') {
+        errors.push('路线图第 22 课发布后应去掉 status: 尚未发布');
+      }
+      const l23 = roadmap.lessons?.find((l) => l.lesson === 23);
+      if (!l23 || l23.title !== '应用：归纳和演绎两种常见推理方式') {
+        errors.push('路线图应有第 23 课「应用：归纳和演绎两种常见推理方式」');
+      }
+      if (l23?.status !== '尚未发布') {
+        errors.push('路线图第 23 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -5698,8 +5723,15 @@ export function validateLesson20Content(text, root = process.cwd()) {
       if (!l22 || l22.title !== '间隔复习：归纳和演绎两种常见推理方式') {
         errors.push('路线图应有第 22 课「间隔复习：归纳和演绎两种常见推理方式」');
       }
-      if (l22?.status !== '尚未发布') {
-        errors.push('路线图第 22 课应标 status: 尚未发布');
+      if (l22?.status === '尚未发布') {
+        errors.push('路线图第 22 课发布后应去掉 status: 尚未发布');
+      }
+      const l23 = roadmap.lessons?.find((l) => l.lesson === 23);
+      if (!l23 || l23.title !== '应用：归纳和演绎两种常见推理方式') {
+        errors.push('路线图应有第 23 课「应用：归纳和演绎两种常见推理方式」');
+      }
+      if (l23?.status !== '尚未发布') {
+        errors.push('路线图第 23 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -6087,8 +6119,15 @@ export function validateLesson21Content(text, root = process.cwd()) {
       if (!l22 || l22.title !== '间隔复习：归纳和演绎两种常见推理方式') {
         errors.push('路线图应有第 22 课「间隔复习：归纳和演绎两种常见推理方式」');
       }
-      if (l22?.status !== '尚未发布') {
-        errors.push('路线图第 22 课应标 status: 尚未发布');
+      if (l22?.status === '尚未发布') {
+        errors.push('路线图第 22 课发布后应去掉 status: 尚未发布');
+      }
+      const l23 = roadmap.lessons?.find((l) => l.lesson === 23);
+      if (!l23 || l23.title !== '应用：归纳和演绎两种常见推理方式') {
+        errors.push('路线图应有第 23 课「应用：归纳和演绎两种常见推理方式」');
+      }
+      if (l23?.status !== '尚未发布') {
+        errors.push('路线图第 23 课应标 status: 尚未发布');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -6205,6 +6244,396 @@ export function validateLesson21Diagram(root, lessonText = '') {
     if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
       errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
     }
+  }
+
+  if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
+    errors.push('课文 conclusion 与图解 s1 应逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON22_RECAP_LESSON21 =
+  '第21课把第20课串好的表达顺序（先说结论、一个总观点、从上往下讲）用到一篇毛病草稿上改稿；改完仍用原事实与原有不确定性。';
+
+const LESSON22_ONE_LINER =
+  '间隔回顾第10课：辨认你在用归纳（同类理由并列）还是演绎（前句引出后句成链），别把演绎链伪装成三条并列理由；事实与原有不确定性保持原样。';
+
+const LESSON22_CHECK_1 =
+  '**归纳**：若干同一类、回答同一问题的理由或事实，共同支撑一个总结观点；各点是**并列**关系，不是「因此」引出下一步。';
+
+const LESSON22_CHECK_2 =
+  '**演绎**：前一句引出后一句（因为 A，又因为 B，所以 C）；各点是**推演步骤**，不是同一类的并列项。';
+
+const LESSON22_CHECK_3 =
+  '两种都常见、都合法。本课帮读者辨认自己正在用哪一种，并避免把演绎链条伪装成三条并列「理由」。';
+
+const LESSON22_CONCLUSION =
+  '在门禁签到与内网借阅页联动好像还没打通、群里两条意见还不代表全体、联络人本周出差可能只有周五下午能当面答疑前，不宜现在就宣布全面取消纸本、强制只走电子登记；应先向信息组核对联动能否在资料室门口试点、是否依赖尚未试过的门禁接口；可行后再开始并行试运行，并以两周（原创教学建议期限，自试点实际开始后计）采集漏登与答疑负荷数据，再拍板是否扩大电子登记范围。';
+
+const LESSON22_REASON_TITLES = [
+  '归纳·纸本惯例与系统联动：三年纸本签字惯例与内网借阅页、门禁签到联动好像还没打通并存，试点条件尚待核对。',
+  '归纳·漏登记录与意见样本：上月漏登个案与两条群意见同属尚不足以宣布全面强制上线的依据。',
+  '归纳·现场答疑与设备条件：出差日程、周五答疑窗口与扫描仪接口松动同属试点前尚待核对的现场条件。',
+];
+
+const LESSON22_SIDE_TITLE =
+  '旁支：隔壁档案室温湿度巡检表与资料室门帘除尘（与本学期借阅登记试点不是同一总观点，本篇不绑进来）';
+
+const LESSON22_CURTAIN_SNIPPET = '对了记得给资料室门帘轨道除尘，行政还没说具体时间。';
+
+const LESSON22_FACT_SNIPPETS = [
+  '三年来同事习惯在资料室门口纸本登记簿上签字借阅，读者大概知道这一惯例。',
+  '本学期信息组提到可以试用部门内网上的借阅登记页面，但与门禁签到好像还没打通，还不确定能否自动记名。',
+  '上个月有两本制度汇编借出后忘记在纸本上补登，据说已在月底盘点时发现，还不确定电子登记能否减少遗漏。',
+  '有同事希望尽快全面改线上，也有人说纸本更顺手、先并行试运行就好，群里两条意见好像还代表不了全体。',
+  '资料室扫描仪去年换过线材，但接口好像偶尔松动，还不确定扫描附件要不要绑进电子流程。',
+  '联络人本周还要出差三天，可能只有周五下午能在资料室当面答疑。',
+  '隔壁档案室的温湿度巡检表换新格式是另一条行政通知，与「本学期借阅登记要不要先上线电子登记」不是同一个总观点。',
+  LESSON22_CURTAIN_SNIPPET,
+];
+
+/**
+ * Lesson 22 semantics: interval review of lesson 10 induction vs deduction.
+ */
+export function validateLesson22Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第22课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON22_RECAP_LESSON21)) {
+    errors.push('上节回顾应与规定的第21课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|间隔复习/.test(text)) {
+    errors.push('应写明本节是间隔复习：回顾第10课辨认归纳与演绎');
+  }
+
+  if (!/间隔回顾第\s*10|回顾第\s*10\s*课/.test(text)) {
+    errors.push('应点明间隔回顾第10课');
+  }
+
+  if (!text.includes(LESSON22_CHECK_1)) {
+    errors.push('归纳要点表述应与第10课教学设计逐字一致');
+  }
+  if (!text.includes(LESSON22_CHECK_2)) {
+    errors.push('演绎要点表述应与第10课教学设计逐字一致');
+  }
+  if (!text.includes(LESSON22_CHECK_3)) {
+    errors.push('应写明两种推理都常见、都合法，并帮读者辨认');
+  }
+
+  if (!/第\s*10\s*课/.test(text)) {
+    errors.push('正文应点出第10课');
+  }
+
+  if (/本课已(经)?讲完.*问题想清楚|今天教完.*回头检查|展开讲授.*界定问题/.test(text)) {
+    errors.push('不要把第11–12课主题写成本课已教完或展开讲授');
+  }
+
+  if (!/deduction and induction|Deduction and induction/i.test(text)) {
+    errors.push('应引用 Pearson 公开介绍或目录中 deduction and induction 表述');
+  }
+
+  if (!/explains the difference between deduction and induction/i.test(text)) {
+    errors.push('应转述 Pearson 公开介绍 explains the difference between deduction and induction');
+  }
+
+  if (!/相似的低层事实收成一组|相似低层事实|相似.*事实收成一组/.test(text)) {
+    errors.push('应点明官网概念页与归纳思路的衔接');
+  }
+
+  if (!/课程页.*并未|未单独列出.*归纳/.test(text)) {
+    errors.push('应说明课程页未单独列出归纳与演绎条目，不宜据课程页下定义');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('展开辨认说明时应标明为教学设计');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明间隔复习顺序是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/第\s*23\s*课|应用：归纳和演绎两种常见推理方式/.test(text)) {
+    errors.push('应预告第23课「应用：归纳和演绎两种常见推理方式」');
+  }
+
+  if (/改出一稿|改哪里.*改稿|三步串联改稿/.test(text) && !/不展开应用课|不写第\s*23\s*课步骤/.test(text)) {
+    errors.push('间隔复习课不宜展开应用课改稿步骤');
+  }
+
+  if (!/^sidebar_position:\s*23$/m.test(text)) {
+    errors.push('sidebar_position 应为 23');
+  }
+
+  for (const snippet of LESSON22_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留资料室登记案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON22_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON22_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
+    errors.push('啰嗦版宜把演绎链伪装成理由一、二、三');
+  }
+  if (verbose && !/所以|因此/.test(verbose)) {
+    errors.push('啰嗦版宜用所以/因此串联伪装并列的推演');
+  }
+  if (verbose && !/立即全面上线|必须全面上线/.test(verbose)) {
+    errors.push('啰嗦版宜示范把尚未核实前提推成过强结论');
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/推理关系|归纳.*演绎|演绎.*归纳/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 或正文应点明差别在推理关系（归纳并列 vs 演绎成链）');
+  }
+
+  if (!/伪装|推演步骤|理由一/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明啰嗦版把演绎步骤伪装成并列理由');
+  }
+
+  if (!/演绎链|若改写成.*演绎|改写成.*演绎/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明同一批事实可改写成演绎链的对照');
+  }
+
+  if (!/温湿度|巡检/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（如温湿度巡检提醒）');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON22_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  if (!reasonTitles.includes(LESSON22_SIDE_TITLE)) {
+    errors.push('结构版应标明温湿度与门帘除尘旁支块');
+  }
+  if (reasonTitles.some((t) => /^理由\s*[一二三123]/.test(t.trim()))) {
+    errors.push('结构版不宜用「理由一、二、三」式标题（留给啰嗦版作错例）');
+  }
+
+  const inductionReasons = reasonTitles.filter((t) => /^归纳·/.test(t));
+  if (inductionReasons.length !== 3) {
+    errors.push('CaseCompare 结构版应有三条归纳式并列理由');
+  }
+
+  if (verbose && !verbose.includes(LESSON22_CURTAIN_SNIPPET)) {
+    errors.push('啰嗦版宜含门帘除尘旁支（与结构版旁支事实逐字相同）');
+  }
+
+  if (
+    structuredConclusion
+    && /两周/.test(structuredConclusion)
+    && !/原创教学|实际开始后/.test(structuredConclusion)
+  ) {
+    errors.push('顶端「两周」等试点期限应标明为原创教学建议（且宜说明自试点实际开始后计）');
+  }
+
+  if (/晨间短讯|六点半|灭火毯|窗沿盆栽|轮椅坡道/.test(text)) {
+    errors.push('本课案例不宜重复第10课或近几课已用场景');
+  }
+
+  errors.push(...validateLesson22Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /资料室借阅|内网借阅登记|晨间短讯|六点半|灭火毯|窗沿盆栽|轮椅坡道|共享表格跟客户/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
+  }
+
+  if (microBlock) {
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/归纳|演绎|并列/.test(optionB)) {
+      errors.push('MicroExercise B 应辨认归纳并列或点出演绎对照');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/理由一|理由二|因此/.test(optionA)) {
+      errors.push('MicroExercise A 宜体现假并列的演绎链');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/归纳|演绎|并列/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明归纳与演绎差别');
+    }
+    if (explanation && !/过强|写得过强|A/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明 A 把演绎链假装成并列且结论过强');
+    }
+    if (microBlock && /三条意见|三条群意见/.test(microBlock)) {
+      errors.push('MicroExercise 题干与选项应写「两条意见」，不要写三条');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON22_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第22课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-08"/.test(text) || !/^date:\s*2026-12-08$/m.test(text)) {
+    errors.push('日期应为 2026-12-08（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l22 = roadmap.lessons?.find((l) => l.lesson === 22);
+      const l23 = roadmap.lessons?.find((l) => l.lesson === 23);
+      if (l22?.status === '尚未发布') {
+        errors.push('路线图第 22 课发布后应去掉 status: 尚未发布');
+      }
+      if (l22?.title !== '间隔复习：归纳和演绎两种常见推理方式') {
+        errors.push('路线图第 22 课标题应为「间隔复习：归纳和演绎两种常见推理方式」');
+      }
+      if (!l23 || l23.title !== '应用：归纳和演绎两种常见推理方式') {
+        errors.push('路线图应有第 23 课「应用：归纳和演绎两种常见推理方式」');
+      }
+      if (l23?.status !== '尚未发布') {
+        errors.push('路线图第 23 课应标 status: 尚未发布');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  const bannedMainInMicro = /资料室借阅登记|部门内部资料室/.test(microBlock);
+  if (bannedMainInMicro) {
+    errors.push('微练习不宜复用本课资料室登记场景');
+  }
+
+  if (!/第\s*11\s*课|不适用|不代替/.test(text)) {
+    errors.push('适用边界应提及本课不代替第10课及第11课以后步骤');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 22 diagram: interval review — parallel induction reasons; facts align.
+ */
+export function validateLesson22Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-22-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-22-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-22-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/归纳|演绎|间隔复习/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明间隔复习辨认归纳与演绎');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON22_CONCLUSION) {
+    errors.push('图顶层 s1 应与 CaseCompare conclusion 逐字一致');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (!/归纳|并列/.test(middle.label ?? '')) {
+    errors.push('图的中层标签应点明归纳并列理由');
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应含三条归纳式并列理由');
+  }
+
+  for (let i = 0; i < LESSON22_REASON_TITLES.length; i++) {
+    const item = reasonItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON22_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含资料室登记案例六条事实（三组理由下）');
+  }
+
+  for (const snippet of LESSON22_FACT_SNIPPETS.slice(0, 6)) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {f1: 'r1', f2: 'r1', f3: 'r2', f4: 'r2', f5: 'r3', f6: 'r3'};
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  const r1Facts = facts.filter((f) => f.supports === 'r1');
+  const r2Facts = facts.filter((f) => f.supports === 'r2');
+  const r3Facts = facts.filter((f) => f.supports === 'r3');
+  if (r1Facts.length !== 2 || r2Facts.length !== 2 || r3Facts.length !== 2) {
+    errors.push('每组归纳理由下应各挂两条事实，且 facts 顺序与理由层一致');
   }
 
   if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
