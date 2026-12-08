@@ -6269,7 +6269,7 @@ const LESSON22_CHECK_3 =
   '两种都常见、都合法。本课帮读者辨认自己正在用哪一种，并避免把演绎链条伪装成三条并列「理由」。';
 
 const LESSON22_CONCLUSION =
-  '在门禁签到与内网借阅页联动好像还没打通、群里两条意见还不代表全体、联络人本周出差可能只有周五下午能当面答疑前，不宜现在就宣布全面取消纸本、强制只走电子登记；应先向信息组核对联动能否在资料室门口试点、是否依赖尚未试过的门禁接口；可行后再开始并行试运行，并以两周（原创教学建议期限，自试点实际开始后计）采集漏登与答疑负荷数据，再拍板是否扩大电子登记范围。';
+  '在门禁签到与内网借阅页联动好像还没打通、群里两条意见好像还代表不了全体、联络人本周出差可能只有周五下午能当面答疑前，不宜现在就宣布全面取消纸本、强制只走电子登记；应先向信息组核对内网借阅登记页面能否先并行试运行、与门禁签到好像还没打通的联动情况；可行后再开始并行试运行，并以两周（原创教学建议期限，自试点实际开始后计）采集漏登与答疑负荷数据，再拍板是否扩大电子登记范围。';
 
 const LESSON22_REASON_TITLES = [
   '归纳·纸本惯例与系统联动：三年纸本签字惯例与内网借阅页、门禁签到联动好像还没打通并存，试点条件尚待核对。',
@@ -6597,8 +6597,8 @@ export function validateLesson22Diagram(root, lessonText = '') {
 
   const reasonItems = middle.items ?? [];
   const reasonIds = new Set(reasonItems.map((i) => i.id));
-  if (reasonItems.length !== 3) {
-    errors.push('图的中层应含三条归纳式并列理由');
+  if (reasonItems.length !== 4) {
+    errors.push('图的中层应含三条归纳式并列理由与一条旁支块');
   }
 
   for (let i = 0; i < LESSON22_REASON_TITLES.length; i++) {
@@ -6607,19 +6607,32 @@ export function validateLesson22Diagram(root, lessonText = '') {
       errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
     }
   }
-
-  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
-  if (facts.length !== 6) {
-    errors.push('图底层应含资料室登记案例六条事实（三组理由下）');
+  const r4 = reasonItems.find((r) => r.id === 'r4');
+  if (r4 && r4.text !== LESSON22_SIDE_TITLE) {
+    errors.push('图解 r4 应与旁支块标题逐字一致');
   }
 
-  for (const snippet of LESSON22_FACT_SNIPPETS.slice(0, 6)) {
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 8) {
+    errors.push('图底层应含资料室登记案例八条事实（含旁支两条）');
+  }
+
+  for (const snippet of LESSON22_FACT_SNIPPETS) {
     if (!facts.some((f) => f.text === snippet)) {
       errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
     }
   }
 
-  const expectedSupports = {f1: 'r1', f2: 'r1', f3: 'r2', f4: 'r2', f5: 'r3', f6: 'r3'};
+  const expectedSupports = {
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r2',
+    f5: 'r3',
+    f6: 'r3',
+    f7: 'r4',
+    f8: 'r4',
+  };
   for (const f of facts) {
     if (!f.supports || !reasonIds.has(f.supports)) {
       errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
@@ -6632,8 +6645,15 @@ export function validateLesson22Diagram(root, lessonText = '') {
   const r1Facts = facts.filter((f) => f.supports === 'r1');
   const r2Facts = facts.filter((f) => f.supports === 'r2');
   const r3Facts = facts.filter((f) => f.supports === 'r3');
+  const r4Facts = facts.filter((f) => f.supports === 'r4');
   if (r1Facts.length !== 2 || r2Facts.length !== 2 || r3Facts.length !== 2) {
     errors.push('每组归纳理由下应各挂两条事实，且 facts 顺序与理由层一致');
+  }
+  if (r4Facts.length !== 2) {
+    errors.push('旁支块 r4 下应挂两条旁支事实');
+  }
+  if (!r4Facts.some((f) => f.text === LESSON22_CURTAIN_SNIPPET)) {
+    errors.push('图底层旁支（r4）应含门帘除尘事实（与结构版旁支逐字相同）');
   }
 
   if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
