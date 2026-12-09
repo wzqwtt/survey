@@ -46,6 +46,8 @@ import {
   validateLesson21Diagram,
   validateLesson22Content,
   validateLesson22Diagram,
+  validateLesson23Content,
+  validateLesson23Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -2983,6 +2985,52 @@ test('validateLessonFile accepts lesson 22 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-08-lesson-22.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson23Content rejects missing fictional claim and wrong roadmap status', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 23
+sidebar_position: 24
+date: 2026-12-09
+one_liner: x
+---
+<PyramidSeriesRoot></PyramidSeriesRoot>`;
+  const errors = validateLesson23Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创') || e.includes('路线图')));
+});
+
+test('validateLesson23Diagram rejects bad supports and missing application caption', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-23-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-23-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-23-diagram.json'),
+    JSON.stringify({caption: 'bad', levels: []}),
+  );
+  const errors = validateLesson23Diagram(root);
+  assert.ok(errors.length > 0);
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-23-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 23 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-09-lesson-23.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
