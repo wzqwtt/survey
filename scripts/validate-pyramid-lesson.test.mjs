@@ -3056,6 +3056,20 @@ one_liner: x
   assert.ok(errors.some((e) => e.includes('原创') || e.includes('Pearson')));
 });
 
+test('validateLesson24Content rejects previewing lesson 25 title in body', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 24
+sidebar_position: 25
+date: 2026-12-10
+one_liner: x
+---
+<PyramidSeriesRoot>应用：把相似的事实收成一组，再抽出见解</PyramidSeriesRoot>`;
+  const errors = validateLesson24Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('第25课') && e.includes('应用')));
+});
+
 test('validateLesson24Diagram rejects bad supports', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const diagramPath = path.join(root, 'src/data');
