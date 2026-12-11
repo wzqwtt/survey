@@ -166,6 +166,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson24Content(text, root));
   }
 
+  if (fm?.lesson === '25') {
+    errors.push(...validateLesson25Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -7338,8 +7342,8 @@ export function validateLesson24Content(text, root = process.cwd()) {
         errors.push('路线图第 24 课不应带 status: 尚未发布');
       }
       const l25 = roadmap.lessons?.find((l) => l.lesson === 25);
-      if (l25) {
-        errors.push('路线图不宜提前新增第 25 课条目');
+      if (l25 && l25.title !== '应用：把相似的事实收成一组，再抽出见解') {
+        errors.push('路线图第 25 课标题应为「应用：把相似的事实收成一组，再抽出见解」');
       }
     } catch {
       errors.push('无法解析 pyramid-roadmap.json');
@@ -7461,6 +7465,411 @@ export function validateLesson24Diagram(root, lessonText = '') {
   }
   if (!i4Facts.some((f) => f.text === LESSON24_ELECTRIC_SNIPPET)) {
     errors.push('图底层旁支（i4）应含公摊电费事实（与结构版旁支逐字相同）');
+  }
+
+  if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
+    errors.push('课文 conclusion 与图解 s1 应逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON25_RECAP_LESSON24 =
+  '第24课间隔回顾第5、6课，先把相似的低层事实收成一组，再从每组抽出与事实强度相称的见解；别把组别或个数当成见解，事实与原有不确定性保持原样。';
+
+const LESSON25_ONE_LINER =
+  '拿到一稿后，先辨认草稿里混在一起的不同种类事实、把个数或组别当成见解的写法、以及被升格的旁支；再按相似点重新分组并为每组写出与事实强度相称的见解；最后把过强的顶端判断减弱到与事实相称；改完仍用原事实与原有不确定性。';
+
+const LESSON25_CHECK_5 = '先把同类的事实收在一起，不要把不同种类的事实混成一堆。';
+
+const LESSON25_CHECK_6 =
+  '看到一组事实的相似点之后，再抽出它们共同说明的见解；不要只把事实罗列完就停住，也不要把见解说得比事实更满。';
+
+const LESSON25_CONCLUSION =
+  '近两次课墨条申领好像偏紧、台账摆放与工会签领规章还不确定、班里两句留言好像还代表不了全体、管理员本周只有周三晚上能集中回复；在这些情况核对清楚之前，不宜现在就宣布全面改成台账逐件登记、取消口头报数；可先向工会核对共享办公用品是否必须留签领记录、抽屉能否放下台账本而不挡备纸，再观察两三次课外课（原创教学建议观察期）的申领与补货情况，再一起定是否改用台账登记。';
+
+const LESSON25_INSIGHT_TITLES = [
+  '使用与消耗：近两次课墨条领得好像偏快，还不确定是否说明必须改成台账登记。',
+  '台账摆放与签领规章：抽屉空间与工会签领要求都还不确定，改成台账的条件尚待核对。',
+  '学员意见与回复窗口：两句群留言好像还代表不了全体，且本周集中回复窗口有限，尚不足以直接拍板全面改台账。',
+];
+
+const LESSON25_SIDE_TITLE =
+  '旁支：空调滤网清洗通知与自带改字垫板提醒（与笔墨台账登记不是同一判断，本篇不绑进来）';
+
+const LESSON25_PAD_SNIPPET = '对了记得自带改字垫板，后勤还没说是否统一配发。';
+
+const LESSON25_FACT_SNIPPETS = [
+  '三年来课外活动都在申领台口头报数领笔墨，学员大概熟悉这一方式。',
+  '上上次课和上次课结束前，松烟墨条好像领得较快，还不确定是不是每次课外课都会这样。',
+  '申领台抽屉里好像能塞进一本台账本，还不确定簿本会不会挡到备纸。',
+  '工会上次说共享办公用品领用要留签领记录，据说包括笔墨申领，还不确定口头报数算不算留痕。',
+  '有学员希望改成台账登记，也有人说口头报数更快、先维持现状，班级群里两句留言好像还代表不了全体。',
+  '管理员本周只有周三晚上能在群里集中回复提问。',
+  '物业发布了二楼空调滤网清洗时间通知，与「课外活动要不要把笔墨申领改成台账登记」不是同一判断。',
+  LESSON25_PAD_SNIPPET,
+];
+
+/**
+ * Lesson 25 semantics: apply grouping + insight extraction to a flawed draft.
+ */
+export function validateLesson25Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第25课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON25_RECAP_LESSON24) || !/上一课我们练过：/.test(text)) {
+    errors.push('上节回顾应与规定的第24课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|改出一稿|改一稿/.test(text)) {
+    errors.push('应写明本节是应用练习：把第24课分组与抽见解用到草稿上改稿');
+  }
+
+  if (!/应用练习|不是新原理课/.test(text)) {
+    errors.push('应写明本课是应用练习，不是新原理课');
+  }
+
+  if (!/不整篇重讲第\s*5、6\s*课和第\s*24\s*课/.test(text)) {
+    errors.push('应写明不整篇重讲第5、6课和第24课');
+  }
+
+  if (!text.includes(LESSON25_CHECK_5)) {
+    errors.push('两项要点第5课表述应与已上线课文逐字一致');
+  }
+  if (!text.includes(LESSON25_CHECK_6)) {
+    errors.push('两项要点第6课表述应与已上线课文逐字一致');
+  }
+
+  if (!/第\s*5\s*课/.test(text) || !/第\s*6\s*课/.test(text) || !/第\s*24\s*课/.test(text)) {
+    errors.push('正文应点出第5、6课与第24课');
+  }
+
+  if (!/Grouping together low-level facts they see as similar/i.test(text)) {
+    errors.push('应短引概念页 Grouping together low-level facts they see as similar');
+  }
+
+  if (!/Drawing an insight from having seen the similarity/i.test(text)) {
+    errors.push('应短引概念页 Drawing an insight from having seen the similarity');
+  }
+
+  if (!/There are three reasons/i.test(text)) {
+    errors.push('应提醒课程页 “There are three reasons” 不宜当作恰当见解（不重讲第7课）');
+  }
+
+  if (/pearson\.com.*pyramid-principle/i.test(text)) {
+    errors.push('本课不应把 Pearson 书目页当作本轮已核实来源引用');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('应用三步应标明为教学设计');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明应用三步是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/第一步.*辨认|辨认.*混/.test(text)) {
+    errors.push('正文应写明教学设计第一步：辨认混种事实与假见解');
+  }
+  if (!/第二步|重新分组|抽见解/.test(text)) {
+    errors.push('正文应写明教学设计第二步：重新分组并为每组写出见解');
+  }
+  if (!/第三步|核对见解|顶端强度|过强/.test(text)) {
+    errors.push('正文应写明教学设计第三步：核对见解与顶端强度');
+  }
+
+  if (!/逐句改稿对照/.test(text)) {
+    errors.push('应有「逐句改稿对照（啰嗦版 → 结构版）」折叠块');
+  }
+
+  if (!/不得偷偷加码|同一批事实|不确定性/.test(text)) {
+    errors.push('应强调改稿后仍用原事实与不确定性，不得偷偷加码');
+  }
+
+  if (!/^sidebar_position:\s*26$/m.test(text)) {
+    errors.push('sidebar_position 应为 26');
+  }
+
+  for (const snippet of LESSON25_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留书法班笔墨案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON25_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON25_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/必须立刻|全面改成台账|有三个|三个理由/i.test(verbose)) {
+    errors.push('啰嗦版宜示范报个数或过强命令（如必须立刻全面改台账）');
+  }
+  if (verbose && !/混|别忘|顺便/.test(verbose)) {
+    errors.push('啰嗦版宜把不同种类事实与旁支混在一起');
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/第一步.*辨认|辨认/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第一步（辨认）改了什么');
+  }
+  if (!/第二步|分组|抽见解|见解/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第二步（重新分组并抽见解）改了什么');
+  }
+  if (!/第三步|过强|旁支/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第三步（核对见解与顶端强度）改了什么');
+  }
+
+  if (!/滤网|空调/.test(text)) {
+    errors.push('啰嗦版宜含不参与成见解的旁支（如空调滤网通知）');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON25_INSIGHT_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版见解标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  if (!reasonTitles.includes(LESSON25_SIDE_TITLE)) {
+    errors.push('结构版应标明空调滤网与垫板旁支块');
+  }
+  if (reasonTitles.some((t) => /^组别\s*\d/.test(t.trim()))) {
+    errors.push('结构版应为每组写出见解，不宜只贴组别标签');
+  }
+
+  if (verbose && !verbose.includes(LESSON25_PAD_SNIPPET)) {
+    errors.push('啰嗦版宜含垫板旁支（与结构版旁支事实逐字相同）');
+  }
+
+  if (
+    structuredConclusion
+    && /观察/.test(structuredConclusion)
+    && !/原创教学/.test(structuredConclusion)
+  ) {
+    errors.push('顶端观察期应标明为原创教学建议');
+  }
+
+  if (
+    /共享雨伞|耳机柜|语音实验室|茶水间微波炉|野餐垫|季度复盘|灭火毯|晾晒区|轮椅坡道|老家房子出租|资料室借阅/.test(
+      text,
+    )
+  ) {
+    errors.push('本课案例不宜重复前几课已用场景');
+  }
+
+  errors.push(...validateLesson25Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /职工书法班|笔墨申领台|共享雨伞|耳机柜|语音实验室|茶水间微波炉|护目镜消毒柜|野餐|季度复盘|灭火毯|晾晒区|轮椅坡道|老家房子出租|资料室借阅/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
+  }
+
+  if (microBlock && !/手作集市|用电分线|用电时段/.test(microBlock)) {
+    errors.push('MicroExercise 宜用周末手作集市用电分线场景');
+  }
+
+  if (microBlock) {
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/见解|收成|分组|辨认/.test(optionB)) {
+      errors.push('MicroExercise B 应辨认混种事实并分组写出相称见解');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/和.*有关|综上|必须/.test(optionA)) {
+      errors.push('MicroExercise A 宜只贴组别标签却给出过强结论');
+    }
+    const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionC && !/检修|断电/.test(optionC)) {
+      errors.push('MicroExercise C 宜只有旁支提醒');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/见解|分组|辨认/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明分组、抽见解与辨认');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON25_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第25课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-11"/.test(text) || !/^date:\s*2026-12-11$/m.test(text)) {
+    errors.push('日期应为 2026-12-11（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l25 = roadmap.lessons?.find((l) => l.lesson === 25);
+      if (!l25 || l25.title !== '应用：把相似的事实收成一组，再抽出见解') {
+        errors.push('路线图应有第 25 课「应用：把相似的事实收成一组，再抽出见解」');
+      }
+      if (l25?.status === '尚未发布') {
+        errors.push('路线图第 25 课不应带 status: 尚未发布');
+      }
+      const l24 = roadmap.lessons?.find((l) => l.lesson === 24);
+      if (l24?.status === '尚未发布') {
+        errors.push('路线图第 24 课发布后应去掉 status: 尚未发布');
+      }
+      const l26 = roadmap.lessons?.find((l) => l.lesson === 26);
+      if (l26) {
+        errors.push('路线图不宜提前新增第 26 课条目');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  if (!/不代替第\s*5\s*课|不代替第\s*6\s*课|不整篇重讲/.test(text)) {
+    errors.push('适用边界应提及本课不代替第5、6课分项练习');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 25 diagram: apply grouping + insights; facts align.
+ */
+export function validateLesson25Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-25-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-25-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-25-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/应用|分组|见解/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明应用课分组与抽见解');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON25_CONCLUSION) {
+    errors.push('图顶层 s1 应与 CaseCompare conclusion 逐字一致');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (!/见解/.test(middle.label ?? '')) {
+    errors.push('图的中层标签应点明从相似中抽出的见解');
+  }
+
+  const insightItems = middle.items ?? [];
+  const insightIds = new Set(insightItems.map((i) => i.id));
+  if (insightItems.length !== 4) {
+    errors.push('图的中层应含三组见解与一条旁支块');
+  }
+
+  for (let i = 0; i < LESSON25_INSIGHT_TITLES.length; i++) {
+    const item = insightItems.find((r) => r.id === `i${i + 1}`);
+    if (item && item.text !== LESSON25_INSIGHT_TITLES[i]) {
+      errors.push(`图解 i${i + 1} 应与见解标题逐字一致`);
+    }
+  }
+  const i4 = insightItems.find((r) => r.id === 'i4');
+  if (i4 && i4.text !== LESSON25_SIDE_TITLE) {
+    errors.push('图解 i4 应与旁支块标题逐字一致');
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 8) {
+    errors.push('图底层应含书法班笔墨案例八条事实（含旁支两条）');
+  }
+
+  for (const snippet of LESSON25_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'i1',
+    f2: 'i1',
+    f3: 'i2',
+    f4: 'i2',
+    f5: 'i3',
+    f6: 'i3',
+    f7: 'i4',
+    f8: 'i4',
+  };
+  for (const f of facts) {
+    if (!f.supports || !insightIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效见解 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他见解下`);
+    }
+  }
+
+  const i1Facts = facts.filter((f) => f.supports === 'i1');
+  const i2Facts = facts.filter((f) => f.supports === 'i2');
+  const i3Facts = facts.filter((f) => f.supports === 'i3');
+  const i4Facts = facts.filter((f) => f.supports === 'i4');
+  if (i1Facts.length !== 2 || i2Facts.length !== 2 || i3Facts.length !== 2) {
+    errors.push('每组见解下应各挂两条事实，且 facts 顺序与见解层一致');
+  }
+  if (i4Facts.length !== 2) {
+    errors.push('旁支块 i4 下应挂两条旁支事实');
+  }
+  if (!i4Facts.some((f) => f.text === LESSON25_PAD_SNIPPET)) {
+    errors.push('图底层旁支（i4）应含垫板事实（与结构版旁支逐字相同）');
   }
 
   if (lessonText && structuredConclusionMismatch(lessonText, topText)) {
