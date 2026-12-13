@@ -8490,9 +8490,13 @@ export function validateLesson27Content(text, root = process.cwd()) {
   }
 
   if (microBlock) {
+    const promptLine = microBlock.match(/prompt="([^"]+)"/)?.[1] ?? '';
+    if (promptLine && !/按本课三步|辨认毛病/.test(promptLine)) {
+      errors.push('MicroExercise 题干应点明本课三步改稿');
+    }
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/个数|分组|见解|三条|并列|三项检查/.test(optionB)) {
-      errors.push('MicroExercise B 应体现三项检查后的并列理由与相称见解');
+    if (optionB && !/辨认|个数|分组|见解|三条|并列|三项检查|核对顶端/.test(optionB)) {
+      errors.push('MicroExercise B 应按三步展示辨认、三项检查后并列理由与核对顶端');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
     if (optionA && !/一共有三条|三条|必须全面/.test(optionA)) {
@@ -8503,9 +8507,19 @@ export function validateLesson27Content(text, root = process.cwd()) {
       errors.push('MicroExercise C 宜只有钢琴调律旁支');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
-    if (explanation && !/个数|分组|见解|恰当|三项/.test(explanation)) {
-      errors.push('MicroExercise 解析应点明三项检查');
+    if (explanation && !/个数|分组|见解|恰当|三项|辨认|三步/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明辨认、三项检查或三步改稿');
     }
+  }
+
+  if (text.includes('改屏预约炉灶')) {
+    errors.push('逐句改稿对照旁支句不宜使用不通顺的「改屏预约炉灶」表述');
+  }
+  if (
+    text.includes('逐句改稿对照') &&
+    !/与「周末要不要把炉灶使用改成屏预约」不是同一判断/.test(text)
+  ) {
+    errors.push('逐句改稿对照末条改后句应使用「周末要不要把炉灶使用改成屏预约」');
   }
 
   const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
