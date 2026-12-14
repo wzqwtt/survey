@@ -8834,8 +8834,8 @@ export function validateLesson28Content(text, root = process.cwd()) {
     errors.push('应写明不提前写尚未定稿的下一课内容');
   }
 
-  if (/第\s*29\s*课：|第29课：/.test(text)) {
-    errors.push('不宜提前写出第29课标题（宜只在适用边界作衔接预告）');
+  if (/下一课拟练|第\s*29\s*课[：:]|应用：回头检查：结论有没有被理由撑住/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题（勿写「下一课拟练」或「第N课：」式标题）');
   }
 
   if (!/^sidebar_position:\s*29$/m.test(text)) {
