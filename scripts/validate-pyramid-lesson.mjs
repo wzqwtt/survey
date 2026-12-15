@@ -9373,6 +9373,10 @@ export function validateLesson29Content(text, root = process.cwd()) {
     errors.push('MicroExercise 宜用高校社团活动室投影幕布借用场景');
   }
 
+  if (/等同幕布/.test(text.replace(/^import[^\n]+\n/gm, ''))) {
+    errors.push('读者可见正文不宜使用不通顺的「等同幕布」缩写（宜用「等同一块幕布」等与题干一致的表述）');
+  }
+
   if (microBlock) {
     const promptLine = microBlock.match(/prompt="([^"]+)"/)?.[1] ?? '';
     if (promptLine && !/按本课三步|辨认毛病/.test(promptLine)) {

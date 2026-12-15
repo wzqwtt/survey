@@ -3310,6 +3310,23 @@ one_liner: x
   assert.ok(errors.some((e) => e.includes('原创')));
 });
 
+test('validateLesson29Content rejects reader-visible 等同幕布 phrasing', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 29
+sidebar_position: 30
+title: 第29课
+date: 2026-12-15
+one_liner: ${'x'.repeat(20)}
+---
+<PyramidSeriesRoot>
+<MicroExercise prompt="x" options={[{id:'A',text:'领用牌登记后等同幕布不会再有。'}]} correctId="B" explanation="纵向" />
+</PyramidSeriesRoot>`;
+  const errors = validateLesson29Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('等同幕布')));
+});
+
 test('validateLesson29Diagram rejects bad supports', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const diagramPath = path.join(root, 'src/data');
