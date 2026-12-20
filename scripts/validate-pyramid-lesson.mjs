@@ -11073,16 +11073,33 @@ export function validateLesson34Diagram(root, lessonText = '') {
     errors.push('图注应标明虚构教学案例');
   }
 
+  const top = diagram.levels?.find((l) => l.layer === 'top');
   const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!top) {
+    errors.push('图缺少顶层');
+  }
   if (!middle) {
     errors.push('图缺少中间层');
     return errors;
   }
 
-  const reasonIds = new Set((middle.items ?? []).map((i) => i.id));
+  const topItems = top?.items ?? [];
+  const topIds = new Set(topItems.map((i) => i.id));
+  for (const id of ['s1', 'd1', 'd2', 'd3', 'd4']) {
+    if (!topIds.has(id)) {
+      errors.push(`图顶层应含判断方法 s1 与诊断症状 ${id}`);
+    }
+  }
+  const dOnMiddle = (middle.items ?? []).filter((i) => /^d\d$/.test(i.id ?? ''));
+  if (dOnMiddle.length > 0) {
+    errors.push('图中间层不得混入诊断症状 d1–d4（应放在顶层）');
+  }
+
+  const middleIds = (middle.items ?? []).map((i) => i.id);
+  const reasonIds = new Set(middleIds);
   const gItems = (middle.items ?? []).filter((i) => i.id?.startsWith('g'));
-  if (gItems.length !== 3) {
-    errors.push('图中间层应含三条重排后的理由 g1–g3');
+  if (gItems.length !== 3 || middleIds.length !== 3) {
+    errors.push('图中间层应正好三条重排后的理由 g1–g3');
   }
 
   for (let i = 0; i < 3; i++) {
@@ -11092,8 +11109,12 @@ export function validateLesson34Diagram(root, lessonText = '') {
     }
   }
 
-  if (!/d3|顺序/.test(JSON.stringify(middle.items ?? ''))) {
-    errors.push('图中间层应点出主要缺顺序的症状条目');
+  if (!/并列理由/.test(middle.label ?? '')) {
+    errors.push('图中间层标签应标明并列理由（不宜再用「症状」）');
+  }
+
+  if (!/d3|顺序/.test(JSON.stringify(topItems))) {
+    errors.push('图顶层应点出主要缺顺序的症状条目（d3）');
   }
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
