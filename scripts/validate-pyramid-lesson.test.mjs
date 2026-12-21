@@ -68,6 +68,8 @@ import {
   validateLesson32Diagram,
   validateLesson34Content,
   validateLesson34Diagram,
+  validateLesson35Content,
+  validateLesson35Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -3542,6 +3544,52 @@ test('validateLessonFile accepts lesson 34 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-20-lesson-34.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson35Content rejects missing fictional claim', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 35
+sidebar_position: 36
+date: 2026-12-21
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson35Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson35Diagram rejects bad supports', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-35-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-35-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-35-diagram.json'),
+    JSON.stringify({caption: 'bad', levels: []}),
+  );
+  const errors = validateLesson35Diagram(root);
+  assert.ok(errors.length > 0);
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-35-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 35 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-21-lesson-35.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
