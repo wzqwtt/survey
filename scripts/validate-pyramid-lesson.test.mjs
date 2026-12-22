@@ -3615,6 +3615,24 @@ one_liner: x
   assert.ok(errors.some((e) => e.includes('原创')));
 });
 
+test('validateLesson36Content rejects banned timeline in reader conclusion', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-22-lesson-36.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const text = fs.readFileSync(lesson, 'utf8');
+  const bad = text.replace(
+    /conclusion="[^"]+"/,
+    'conclusion="我建议你今晚先尝试改签到明晚那班城际快线。"',
+  );
+  const errors = validateLesson36Content(bad, root);
+  assert.ok(errors.some((e) => e.includes('明晚')));
+});
+
 test('validateLesson36Diagram rejects mixed layers on top', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const diagramPath = path.join(root, 'src/data');

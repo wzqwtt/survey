@@ -11482,7 +11482,19 @@ const LESSON36_POINT_4 =
   '事实与不确定性：答对问题之后，仍只使用与啰嗦版**同一批**事实；「好像」「有人说」「还不确定」保持原样，不能借「对准问题」偷偷加码。';
 
 const LESSON36_CONCLUSION =
-  '我建议你今晚先尝试改签到明晚那班城际快线；若改签不成，再请房东确认能否把检修改到周日下午。两路都走不通时，明早由我留在租房配合九点到十一点的排污阀检修，你再出门赶邻市答辩。';
+  '我建议你今晚先尝试改签到晚上那班城际快线；若改签不成，再请房东确认能否把检修改到周日。两路都走不通时，明早由我留在租房配合九点到十一点的排污阀检修，你再出门赶邻市答辩。';
+
+const LESSON36_CONCLUSION_BANNED = ['明晚', '周日下午'];
+
+function lesson36ConclusionBannedErrors(conclusionText, contextLabel) {
+  const errors = [];
+  for (const banned of LESSON36_CONCLUSION_BANNED) {
+    if (conclusionText.includes(banned)) {
+      errors.push(`${contextLabel}不得出现「${banned}」`);
+    }
+  }
+  return errors;
+}
 
 const LESSON36_REASON_TITLES = [
   '行程冲突：明早八点半要坐城际快线出发，与九点到十一点检修窗直接撞上。',
@@ -11642,6 +11654,9 @@ export function validateLesson36Content(text, root = process.cwd()) {
   if (structuredConclusion !== LESSON36_CONCLUSION) {
     errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON36_CONCLUSION）');
   }
+  errors.push(
+    ...lesson36ConclusionBannedErrors(structuredConclusion, '第36课读者可见结论（CaseCompare）'),
+  );
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
   if (verbose && !/值得配合|照顾好/.test(verbose)) {
@@ -11800,6 +11815,7 @@ export function validateLesson36Diagram(root, lessonText = '') {
   if (topText !== LESSON36_CONCLUSION) {
     errors.push('图顶层总判断应与 LESSON36_CONCLUSION 逐字一致');
   }
+  errors.push(...lesson36ConclusionBannedErrors(topText, '第36课读者可见结论（图解顶层）'));
 
   if (!/回答读者心里的问题/.test(top.label ?? '')) {
     errors.push('图顶层标签应标明回答读者心里的问题');
