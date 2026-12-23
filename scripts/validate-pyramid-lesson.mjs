@@ -11896,7 +11896,10 @@ const LESSON37_POINT_4 =
   '事实与不确定性：答对问题之后，仍只使用与啰嗦版**同一批**事实；「好像」「有人说」「还不确定」保持原样，不能借「对准问题」偷偷加码。';
 
 const LESSON37_CONCLUSION =
-  '我建议先请保养组确认能否把侧护栏螺栓扭矩抽检改到周四下午；若改期不成，再核对周二下午停线是否会挤占周三参观前的开机与点位准备时间。两路都不顺时，周二下午安排另一位有签字资格的同事顶班到场，你周三上午专注客户参观前的点位核对。';
+  '我建议先请保养组确认能否把侧护栏螺栓扭矩抽检改到周四下午；若改期不成，再核对周二下午停线是否会挤占周三参观前的开机与点位准备时间。';
+
+/** 啰嗦版未引入的人选/顶班/资格表述，不得出现在第37课读者可见正文 */
+const LESSON37_FORBIDDEN_PHRASES = ['顶班', '另一位', '签字资格'];
 
 const LESSON37_VERBOSE_TOP = '总体来说做好侧护栏螺栓扭矩抽检对班组安全文化挺重要，我建议积极配合这次抽检。';
 
@@ -12061,6 +12064,12 @@ export function validateLesson37Content(text, root = process.cwd()) {
   const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (structuredConclusion !== LESSON37_CONCLUSION) {
     errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON37_CONCLUSION）');
+  }
+
+  for (const phrase of LESSON37_FORBIDDEN_PHRASES) {
+    if (text.includes(phrase)) {
+      errors.push(`第37课读者可见正文不应出现啰嗦版没有的「${phrase}」`);
+    }
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';

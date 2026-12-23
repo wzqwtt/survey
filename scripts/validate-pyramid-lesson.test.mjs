@@ -3688,6 +3688,21 @@ one_liner: x
   assert.ok(errors.some((e) => e.includes('原创')));
 });
 
+test('validateLesson37Content rejects forbidden standby phrases', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lessonPath = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-23-lesson-37.mdx',
+  );
+  if (!fs.existsSync(lessonPath)) {
+    return;
+  }
+  const base = fs.readFileSync(lessonPath, 'utf8');
+  const polluted = base.replace('</PyramidSeriesRoot>', '顶班</PyramidSeriesRoot>');
+  const errors = validateLesson37Content(polluted, root);
+  assert.ok(errors.some((e) => e.includes('顶班')));
+});
+
 test('validateLesson37Diagram rejects mixed layers on top', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const diagramPath = path.join(root, 'src/data');
