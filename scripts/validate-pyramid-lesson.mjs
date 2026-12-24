@@ -12322,23 +12322,23 @@ const LESSON38_POINT_4 =
   '事实与不确定性：界定问题之后，仍只使用与啰嗦版**同一批**事实；「好像」「可能」「还不确定」保持原样，不能借「写清问题」偷偷加码。';
 
 const LESSON38_CONCLUSION =
-  '本文要回答：在防火门联动尚未试、型号差错成因还不分清、志愿者清点节奏未定前，现在要不要立刻全线换带门禁的智能存取柜？总判断：不宜现在就宣布全线换智能存取柜；先在现有志愿者能做的范围内安排限量清点并复盘登记薄弱点（不取决于新人培训已结束；若仍缺人手须先核对谁能做）；「两周」为限量清点实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺；再据清点结果核对联动试用能否排期；不等于已批准采购。';
+  '本文要回答：在电子公章流转接口尚未试、形式审查退回成因还不分清、周末材料辅导排班未定前，现在要不要立刻全线停止 Word 电邮申报、只接受商业在线表单 SaaS？总判断：不宜现在就宣布全线停收 Word 附件；先在现有承办志愿者能做的范围内安排限量材料清单辅导并复盘常见漏项（不取决于新人熟记章则已结束；若仍缺人手须先核对谁能到场）；「两周」为限量辅导实际开始后的原创教学建议观察窗口，不是已确认可立即停收 Word 的承诺；再据辅导记录核对 SaaS 联调试用能否排期；不等于已批准采购。';
 
 const LESSON38_REASON_TITLES = [
-  '成因与问题类型：新租客习惯、登记偏大与贴错标签可能并存或尚未分清，本文主要答「现在要不要换柜」；「如何出现」可作支撑层（成因尚未分清，不冒充成因故事）。',
-  '换柜条件：报价已到但防火门联动未试，方案不能冒充已界定的问题。',
-  '人力与感受样本：清点培训与社媒样本都还不支撑立刻全线换柜。',
+  '成因与问题类型：新分赛场承办习惯、漏附表与移动端 PDF 叠页可能并存或尚未分清，本文主要答「现在要不要全线 SaaS」；「如何出现」可作支撑层（成因尚未分清，不冒充成因故事）。',
+  '上线条件：SaaS 报价已到但电子公章流转接口未试，方案不能冒充已界定的问题。',
+  '人力与感受样本：周末辅导培训与坊间留言样本都还不支撑立刻全线停收 Word。',
 ];
 
-const LESSON38_GLASS_SNIPPET = '公告栏玻璃本周五别忘了擦拭。';
+const LESSON38_SIDE_SNIPPET = '仓库门口元旦灯笼彩排线记得收回，别挡消防通道。';
 
 const LESSON38_FACT_SNIPPETS = [
-  '社区楼道应急灯电池替换角两年来靠纸质领用簿登记，邻居一般熟悉手写签字流程。',
-  '入秋后又搬来二十多户新租客，字迹与缩写习惯更杂，人工对账可能更费事，但还不确定这与实物对不上是否直接相关。',
-  '街道上月抽检发现五节五号电池型号与登记栏不符，可能有人登记数量偏大，也可能贴错型号标签，还不确定哪一种更常见。',
-  '厂商推的智能存取柜报价单已收到，但与楼道防火门刷卡系统的联动好像还没试过，还不确定能否本季安装。',
-  '有志愿者愿意周末加一轮清点，但培训新人熟记应急灯点位表好像还要三周。',
-  '有邻居希望保持当面领换，也有人觉得刷卡可能更省事；社媒群里吐槽「领错型号」的帖子好像只有十来条，还不代表全体感受。',
+  '邻里文化节摊位许可两年来惯用 Word 模板打包电邮申报，承办同事一般熟悉附件清单。',
+  '入秋后新增三个街镇分赛场，对接志愿者更替更勤，材料命名与缺页备注习惯更杂，人工初筛可能更费事，但还不确定这与形式审查不通过率抬头是否直接相关。',
+  '上周区级抽检七份退回卷宗，附录 B 签章页缺失或与模板页码对不上，可能申请人漏传，也可能手机端打开 PDF 时叠页，还不确定哪一种更常见。',
+  '某云表单 SaaS 报价单已收到，但与政务电子公章流转接口的联调好像还没试过，还不确定能否赶上本季终审排期。',
+  '有老承办愿周末加一轮「材料清单面对面纠错」，但培训新志愿者熟记二十多类材料表单好像还要三周。',
+  '有人希望保留 Word 方便本地修改，也有人觉得在线表可能少丢附件；坊间互助帖吐槽「退回原因看不懂」的留言好像只有六七条，还不代表全体感受。',
 ];
 
 /**
@@ -12447,7 +12447,7 @@ export function validateLesson38Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON38_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留电池角案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留文化节申报案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
@@ -12472,16 +12472,16 @@ export function validateLesson38Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/必须换智能|换智能存取柜/.test(verbose)) {
-    errors.push('啰嗦版宜把方案误当成问题或过早宣布换柜');
+  if (verbose && !/必须全面启用|一律停止受理 Word|全面 SaaS/.test(verbose)) {
+    errors.push('啰嗦版宜把 SaaS 方案误当成问题或过早宣布停收 Word');
   }
 
-  if (verbose && !/肯定是有人故意多领|故意多领/.test(verbose)) {
-    errors.push('啰嗦版宜把抽检结果升格为过强因果（如肯定是故意多领）');
+  if (verbose && !/肯定是申请人故意|故意漏附糊弄/.test(verbose)) {
+    errors.push('啰嗦版宜把抽检卷宗升格为过强因果（如肯定是故意糊弄）');
   }
 
-  if (verbose && !verbose.includes(LESSON38_GLASS_SNIPPET)) {
-    errors.push('啰嗦版宜含公告栏玻璃旁支');
+  if (verbose && !verbose.includes(LESSON38_SIDE_SNIPPET)) {
+    errors.push('啰嗦版宜含仓库门口灯笼彩排旁支');
   }
 
   const compareNotesBlob = text.includes('compareNotes')
@@ -12506,20 +12506,20 @@ export function validateLesson38Content(text, root = process.cwd()) {
     errors.push('CaseCompare 结构版应正好三条并列理由');
   }
 
-  if (caseBlock && /title:\s*'[^']*玻璃|公告栏/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
-    errors.push('结构版不得把公告栏玻璃旁支升格为一条理由');
+  if (caseBlock && /title:\s*'[^']*灯笼|元旦灯笼彩排/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
+    errors.push('结构版不得把仓库门口灯笼旁支升格为一条理由');
   }
 
   if (
-    /工具屋|扫码自助柜|纸质登记簿借还|包装线|螺栓扭矩|合租房|热水器|城际快线|布料角|四季布料/.test(
+    /工具屋|扫码自助柜|纸质登记簿借还|包装线|螺栓扭矩|合租房|热水器|城际快线|布料角|四季布料|应急灯电池|智能存取柜|辅具轮椅/.test(
       caseBlock,
     )
   ) {
     errors.push('本课主案例不宜重复第11课或第36–37课已用场景');
   }
 
-  if (!/应急灯|电池替换角|智能存取柜/.test(caseBlock)) {
-    errors.push('主案例宜使用楼道应急灯电池角与智能存取柜场景');
+  if (!/邻里文化节|摊位许可|云表单 SaaS|Word 模板打包电邮/.test(caseBlock)) {
+    errors.push('主案例宜使用邻里文化节摊位许可与 Word/SaaS 申报场景');
   }
 
   errors.push(...validateLesson38Diagram(root, text));
@@ -12533,21 +12533,21 @@ export function validateLesson38Content(text, root = process.cwd()) {
     : '';
 
   const bannedMicroScenes =
-    /工具屋|扫码柜|包装线|螺栓|合租房|热水器|应急灯电池替换角|智能存取柜|体检预约|卫生院/;
+    /工具屋|扫码柜|包装线|螺栓|合租房|热水器|应急灯电池|智能存取柜|体检预约|卫生院|邻里文化节|摊位许可|Word 模板打包电邮/;
   if (microBlock && bannedMicroScenes.test(microBlock)) {
     errors.push('MicroExercise 题干不应重复本课或第11课主案例场景');
   }
-  if (microBlock && !/辅具轮椅|扫码开锁柜|短租角/.test(microBlock)) {
-    errors.push('MicroExercise 宜用辅具轮椅短租角与扫码开锁柜场景');
+  if (microBlock && !/银龄研学巴士|微信群接龙|市级统一报名小程序/.test(microBlock)) {
+    errors.push('MicroExercise 宜用银龄研学巴士报名与群接龙/市级小程序场景');
   }
 
   if (microBlock) {
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/本文要回答|界定/.test(optionB)) {
+    if (optionB && !/本文要回答|界定|写作目标/.test(optionB)) {
       errors.push('MicroExercise B 应先界定本文要回答的问题');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionA && !/必须|因此|理由一/.test(optionA)) {
+    if (optionA && !/必须|因此|理由一|别犹豫了|不再维护|只认市级/.test(optionA)) {
       errors.push('MicroExercise A 宜体现把方案误当成问题或过早行动');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
@@ -12646,7 +12646,7 @@ export function validateLesson38Diagram(root, lessonText = '') {
   const reasonIds = new Set(middleItems.map((i) => i.id));
   const facts = bottom.items ?? [];
   if (facts.length !== 6) {
-    errors.push('图底层应含电池角案例六条事实');
+    errors.push('图底层应含文化节申报案例六条事实');
   }
 
   for (const snippet of LESSON38_FACT_SNIPPETS) {
