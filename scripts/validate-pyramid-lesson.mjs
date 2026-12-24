@@ -214,6 +214,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson37Content(text, root));
   }
 
+  if (fm?.lesson === '38') {
+    errors.push(...validateLesson38Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -12294,6 +12298,383 @@ export function validateLesson37Diagram(root, lessonText = '') {
 
   if (middleItems.some((i) => /下周二停线配合抽检还是/.test(i.text ?? ''))) {
     errors.push('图中间层不宜把读者问题句式放进并列理由');
+  }
+
+  return errors;
+}
+
+const LESSON38_RECAP_LESSON37 =
+  '回顾第 37 课——拿到一篇答非所问的毛病草稿后，先复述读者心里的具体问题，再把顶端改成直接回答这个问题，理由和事实只收能支撑这个回答的；改完仍用原事实与原有不确定性。';
+
+const LESSON38_ONE_LINER =
+  '间隔回顾第 11 课：动笔前先用一句话说清「本文要回答的问题」，复杂情境里分清「问题怎样出现」与「现在怎样解决」，别把现成方案误当成问题。';
+
+const LESSON38_POINT_1 =
+  '先能用一句话把「本文要回答的问题」说清楚，再组织金字塔和动笔；不要还没界定问题就开始写方案。';
+
+const LESSON38_POINT_2 =
+  '「问题」不是解决方案。把「我们应该上新系统 / 应该扩容 / 应该换智能存取柜」当成已经成立的问题，往往跳过了真正要先弄清的问题（例如：差错究竟怎样出现？现在要不要换柜？）。';
+
+const LESSON38_POINT_3 =
+  '在复杂情境里，要分清：问题是怎样出现的，与现在该如何解决。两者都可以写，但必须先想清楚本文到底回答哪一个，或如何有层次地分开写；不要把症状、原因、现成方案和旁枝抱怨搅成一堆。';
+
+const LESSON38_POINT_4 =
+  '事实与不确定性：界定问题之后，仍只使用与啰嗦版**同一批**事实；「好像」「可能」「还不确定」保持原样，不能借「写清问题」偷偷加码。';
+
+const LESSON38_CONCLUSION =
+  '本文要回答：在防火门联动尚未试、型号差错成因还不分清、志愿者清点节奏未定前，现在要不要立刻全线换带门禁的智能存取柜？总判断：不宜现在就宣布全线换智能存取柜；先在现有志愿者能做的范围内安排限量清点并复盘登记薄弱点（不取决于新人培训已结束；若仍缺人手须先核对谁能做）；「两周」为限量清点实际开始后的原创教学建议观察窗口，不是已确认可立即开工的承诺；再据清点结果核对联动试用能否排期；不等于已批准采购。';
+
+const LESSON38_REASON_TITLES = [
+  '成因与问题类型：新租客习惯、登记偏大与贴错标签可能并存或尚未分清，本文主要答「现在要不要换柜」；「如何出现」可作支撑层（成因尚未分清，不冒充成因故事）。',
+  '换柜条件：报价已到但防火门联动未试，方案不能冒充已界定的问题。',
+  '人力与感受样本：清点培训与社媒样本都还不支撑立刻全线换柜。',
+];
+
+const LESSON38_GLASS_SNIPPET = '公告栏玻璃本周五别忘了擦拭。';
+
+const LESSON38_FACT_SNIPPETS = [
+  '社区楼道应急灯电池替换角两年来靠纸质领用簿登记，邻居一般熟悉手写签字流程。',
+  '入秋后又搬来二十多户新租客，字迹与缩写习惯更杂，人工对账可能更费事，但还不确定这与实物对不上是否直接相关。',
+  '街道上月抽检发现五节五号电池型号与登记栏不符，可能有人登记数量偏大，也可能贴错型号标签，还不确定哪一种更常见。',
+  '厂商推的智能存取柜报价单已收到，但与楼道防火门刷卡系统的联动好像还没试过，还不确定能否本季安装。',
+  '有志愿者愿意周末加一轮清点，但培训新人熟记应急灯点位表好像还要三周。',
+  '有邻居希望保持当面领换，也有人觉得刷卡可能更省事；社媒群里吐槽「领错型号」的帖子好像只有十来条，还不代表全体感受。',
+];
+
+/**
+ * Lesson 38 semantics: interval review — define problem before writing (lesson 11).
+ */
+export function validateLesson38Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第38课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON38_RECAP_LESSON37) || !/上一课我们练过：/.test(text)) {
+    errors.push('上节回顾应与规定的第37课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|间隔回顾第\s*11\s*课|间隔复习/.test(text)) {
+    errors.push('应写明本节是间隔复习：回顾第11课写之前先把问题想清楚');
+  }
+
+  if (!/间隔复习|不是新原理课/.test(text)) {
+    errors.push('应写明本课是间隔复习，不是新原理课');
+  }
+
+  if (!/不是应用改稿课/.test(text)) {
+    errors.push('应写明本课不是应用改稿课');
+  }
+
+  if (!/不整篇重讲第\s*11\s*课/.test(text)) {
+    errors.push('应写明不整篇重讲第11课');
+  }
+
+  if (!/第\s*37\s*课/.test(text) || !/往前退一步|界定本文/.test(text)) {
+    errors.push('应衔接第37课：顶端对准读者问题之后，动笔前界定本文要回答的问题');
+  }
+
+  if (!/第\s*8\s*课/.test(text) || !/第\s*4\s*课|第\s*36/.test(text)) {
+    errors.push('应区分第8课情景、第4/36–37课读者问题，不把二者当作本课核心');
+  }
+
+  if (!/不把第\s*7、12、13\s*课|不把第\s*7\s*、\s*12\s*、\s*13\s*课/.test(text)) {
+    errors.push('应写明不把第7、12、13课及第34、35课三项检查串起来整篇重讲');
+  }
+
+  if (!/How to Define a Problem/i.test(text)) {
+    errors.push('应引用课程页 How to Define a Problem');
+  }
+
+  if (
+    !/how a problem arose|问题如何出现|怎样出现/.test(text)
+    || !/how to resolve|如何解决|怎样解决/.test(text)
+  ) {
+    errors.push('应转述课程页复杂情境下「问题如何出现」与「如何解决」并存的表述');
+  }
+
+  if (!/organise your thinking before you start writing/i.test(text)) {
+    errors.push('应转述 Pearson organise your thinking before you start writing');
+  }
+
+  if (!/Define complex problems/i.test(text)) {
+    errors.push('应转述 Pearson Define complex problems and set the objective');
+  }
+
+  if (!text.includes(LESSON38_POINT_1)) {
+    errors.push('教学设计第1条应与课文逐字一致');
+  }
+  if (!text.includes(LESSON38_POINT_2)) {
+    errors.push('教学设计第2条应与课文逐字一致');
+  }
+  if (!text.includes(LESSON38_POINT_3)) {
+    errors.push('教学设计第3条应与课文逐字一致');
+  }
+  if (!text.includes(LESSON38_POINT_4)) {
+    errors.push('教学设计第4条应与课文逐字一致');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('四条说明与三步应标明为教学设计');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明三步是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/先口头写出「本文要回答的问题」/.test(text)) {
+    errors.push('正文应写明教学设计第一步：先口头写出本文要回答的问题');
+  }
+  if (!/再分清「问题怎样出现」与「现在怎样解决」/.test(text)) {
+    errors.push('正文应写明教学设计第二步：再分清如何出现与如何解决');
+  }
+  if (!/最后才选理由与事实/.test(text)) {
+    errors.push('正文应写明教学设计第三步：最后才选理由与事实');
+  }
+
+  if (!/不提前写尚未定稿/.test(text)) {
+    errors.push('应写明不提前写尚未定稿的下一课内容');
+  }
+
+  if (/下一课拟练|第\s*39\s*课[：:]/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
+  }
+
+  if (!/^sidebar_position:\s*39$/m.test(text)) {
+    errors.push('sidebar_position 应为 39');
+  }
+
+  for (const snippet of LESSON38_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留电池角案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON38_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON38_CONCLUSION）');
+  }
+
+  if (!structuredConclusion.includes('本文要回答')) {
+    errors.push('结构版结论应先写清本文要回答的问题');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/必须换智能|换智能存取柜/.test(verbose)) {
+    errors.push('啰嗦版宜把方案误当成问题或过早宣布换柜');
+  }
+
+  if (verbose && !/肯定是有人故意多领|故意多领/.test(verbose)) {
+    errors.push('啰嗦版宜把抽检结果升格为过强因果（如肯定是故意多领）');
+  }
+
+  if (verbose && !verbose.includes(LESSON38_GLASS_SNIPPET)) {
+    errors.push('啰嗦版宜含公告栏玻璃旁支');
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/界定|本文要回答|搅|方案/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明啰嗦版未界定问题或把方案误当成问题');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON38_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  if (reasonTitles.length !== 3) {
+    errors.push('CaseCompare 结构版应正好三条并列理由');
+  }
+
+  if (caseBlock && /title:\s*'[^']*玻璃|公告栏/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
+    errors.push('结构版不得把公告栏玻璃旁支升格为一条理由');
+  }
+
+  if (
+    /工具屋|扫码自助柜|纸质登记簿借还|包装线|螺栓扭矩|合租房|热水器|城际快线|布料角|四季布料/.test(
+      caseBlock,
+    )
+  ) {
+    errors.push('本课主案例不宜重复第11课或第36–37课已用场景');
+  }
+
+  if (!/应急灯|电池替换角|智能存取柜/.test(caseBlock)) {
+    errors.push('主案例宜使用楼道应急灯电池角与智能存取柜场景');
+  }
+
+  errors.push(...validateLesson38Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /工具屋|扫码柜|包装线|螺栓|合租房|热水器|应急灯电池替换角|智能存取柜|体检预约|卫生院/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或第11课主案例场景');
+  }
+  if (microBlock && !/辅具轮椅|扫码开锁柜|短租角/.test(microBlock)) {
+    errors.push('MicroExercise 宜用辅具轮椅短租角与扫码开锁柜场景');
+  }
+
+  if (microBlock) {
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/本文要回答|界定/.test(optionB)) {
+      errors.push('MicroExercise B 应先界定本文要回答的问题');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/必须|因此|理由一/.test(optionA)) {
+      errors.push('MicroExercise A 宜体现把方案误当成问题或过早行动');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/界定|误当成|问题/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明是否先界定问题');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON38_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第38课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-24"/.test(text) || !/^date:\s*2026-12-24$/m.test(text)) {
+    errors.push('日期应为 2026-12-24（front matter 与 LessonChrome）');
+  }
+
+  if (/p\.\s*\d+|第\s*\d+\s*页|页码\s*\d+/.test(text)) {
+    errors.push('不应编造具体引语页码');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l38 = roadmap.lessons?.find((l) => l.lesson === 38);
+      if (!l38 || l38.title !== '间隔复习：写之前先把问题想清楚') {
+        errors.push('路线图应有第 38 课「间隔复习：写之前先把问题想清楚」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  return errors;
+}
+
+export function validateLesson38Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-38-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-38-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-38-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/界定|本文要回答|问题想清楚/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明动笔前界定问题');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  const bottom = diagram.levels?.find((l) => l.layer === 'bottom');
+
+  if (!top || !middle || !bottom) {
+    errors.push('图应含 top / middle / bottom 三层');
+    return errors;
+  }
+
+  const topItems = top.items ?? [];
+  if (topItems.length !== 1) {
+    errors.push('图顶层应只有一条总判断（问题界定与总判断写在同一条）');
+  }
+
+  const topText = topItems[0]?.text ?? '';
+  if (topText !== LESSON38_CONCLUSION) {
+    errors.push('图顶层总判断应与 LESSON38_CONCLUSION 逐字一致');
+  }
+
+  const middleItems = middle.items ?? [];
+  if (middleItems.length !== 3) {
+    errors.push('图中间层应正好三条理由');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = middleItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON38_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const reasonIds = new Set(middleItems.map((i) => i.id));
+  const facts = bottom.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含电池角案例六条事实');
+  }
+
+  for (const snippet of LESSON38_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r1',
+    f4: 'r2',
+    f5: 'r3',
+    f6: 'r3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}`);
+    }
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON38_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON38_CONCLUSION 逐字一致');
   }
 
   return errors;
