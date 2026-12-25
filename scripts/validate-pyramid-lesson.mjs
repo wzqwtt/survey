@@ -12707,26 +12707,37 @@ const LESSON39_ONE_LINER =
   '把第 11 课与第 38 课复习过的方法用到改稿上：动笔改写复杂情境的混乱草稿前，先用一句话界定「本文要回答的问题」，把「问题怎样出现」与「现在怎样解决」分开层次写，不把别人塞进来的现成方案误当成问题本身；改完仍用原事实与原有不确定性。';
 
 const LESSON39_CONCLUSION =
-  '本文要回答：在生产环境真实流量镜像与计费对账联动尚未试、夜间积压究竟多大程度上来自连接池争用与下游只读副本延迟、内部参阅稿算不算已定政策尚未厘清前，现在要不要把「立刻全线改迁托管 Kafka、停用 RabbitMQ」当作已经确定要答复的问题？总判断：不宜现在就对外宣布全线停用 RabbitMQ；可先在内部整理连接池参数与批处理窗口对照表及下游只读副本延迟观测记录（原创教学建议：供值班传阅核对，不等于已批准改中间件或停用 RabbitMQ）；再据联调记录判断 Kafka 试点割接能否排期；不等于已批准采购，也不等于下季度只走 Kafka 已定。';
+  '本文要回答：在支付回调链路透传还没补齐、双写回滚与下游 WMS 签字回函尚未落实、财务与厂商合同窗口都还没对齐评审前，现在要不要立刻全线改迁托管 Kafka、停用 RabbitMQ？总判断：不宜现在就对外宣布停用 RabbitMQ；可先补齐采样与变更单对照并拉一次影子消费者有限窗口试跑（原创教学建议：限非大促夜班、不等于已批准采购或签约）；再据试跑与成本评审记录判断 Kafka 割接能否排期；不等于已批准十八个月合同，也不等于下月签约折扣已定。';
 
 const LESSON39_REASON_TITLES = [
-  '调用与池化争用：微服务拆分后同步 HTTP 与批处理争抢连接池可能叠加，本文主要答「现在要不要把全线 Kafka 当既定问题」；「如何出现」作支撑层，成因尚未查清则不冒充完整成因故事。',
-  '试点方案压力：Kafka 报价与内部参阅稿不能把「必须全线迁移」误当成已界定的问题；真实流量联动尚未试。',
-  '组织准备与微型样本：周末 trace 轮值未凑齐、群里几条追问记录，尚不足以支撑立刻对外宣布全线停用 RabbitMQ。',
+  '观测与排障缺口：采样下调后 span 对不上、手册缺负责人与变更单缺口可能叠加，本文主要答「现在要不要立刻全线改迁 Kafka」；「如何出现」作支撑层，根因尚未查清则不冒充完整成因故事。',
+  '成本与回滚：十八个月起签与已预留续保费用形成预算张力，影子消费与混沌演练未在生产验证，不能把「必须迁移」误当成已界定的问题。',
+  '下游兼容与催签：WMS 队列名写死且映射说明未获供应商回函，销售周报折扣不能冒充已定迁移窗口。',
 ];
 
-const LESSON39_SIDE_SNIPPET = '三楼茶水间别忘记预约除垢，与迁移选择无关。';
+const LESSON39_SIDE_SNIPPET = '会议室空气净化器滤芯申购提醒本周五截止，与迁移评审无关。';
 
-const LESSON39_VERBOSE_TOP =
-  '总的来说这次升级要干脆，我觉得应该积极配合全线改迁 Kafka。';
+const LESSON39_VERBOSE_TOP = '总的来说厂商说得对，我觉得应该积极配合全线改迁 Kafka。';
 
 const LESSON39_FACT_SNIPPETS = [
-  '今年一季度微服务拆分后跨服务同步 HTTP 调用增多，共享连接池好像更紧，还不确定这与接口超时告警是否直接相关。',
-  '上周三至周五凌晨两点到四点监控里 503 与超时条目抬高，根因好像还在查，还不确定主要是连接池耗尽还是下游订单只读副本延迟。',
-  '并行保留 RabbitMQ 异步与消费者组内同步拉取，七月以来批处理任务与消费者争抢同一连接池的情况好像变多，但书面运行手册未写清批处理窗口与消费者扩容顺序，还不确定是否由此推高夜间排队。',
-  '云厂商送来托管 Kafka 试点报价与割接方案，控制台里跨可用区切换好像在预发环境点通过一次，生产环境真实流量镜像与计费对账接口联动尚未试，还不确定能否赶上本季大促前窗口。',
-  '架构委员会流转过一份「拟订下季度只走 Kafka」内部参阅稿，标注非最终定稿；个别业务线同事已据此口头通知外包运维备货，但统一培训新接手的值班同学熟记分布式追踪字段好像还要三周。',
-  '有两名 SRE 志愿者愿周末捞慢 trace，愿意轮值的名单还在凑；履约协同群里约五六条追问「究竟是连接池还是下游副本」的记录，还不代表全体开发感受。',
+  '二月起调用链采样率调到百分之一后，支付回调路径上的慢请求经常对不上完整 span，还不确定夜间超时主要卡在仓储读接口还是支付通知重试。',
+  '值班手册上次大改在两年前，订单拆分新服务的接口负责人好像还没写进升级路径表，还不确定延误会不会拖长排障。',
+  '大促闪购定时任务与消费者高峰重叠的窗口，内部有人说可能对 P99 有影响，但变更单里好像没记这次重叠策略，还不确定是否与近两周告警抬头同一类。',
+  '云厂商 Kafka 报价含十八个月起签，财务同事说本季度运维预算已预留 RabbitMQ 续保费用，两种路径的成本取舍好像还没开过评审，还不确定。',
+  '双写影子消费者只在开发集群跑过一周，生产回滚步骤 wiki 页面标注「可能过期」，正式混沌演练自二一年后再没排期，还不确定能否在本季大促前复测。',
+  '老仓储 WMS 写死队列名 fulfill.events.v2，Kafka 主题映射说明好像还没得到 WMS 供应商签字回函；厂商销售在周报里催「下月签约享折扣」，还不代表架构委员会已定迁移窗口。',
+];
+
+/** @type {string[]} 与第38课六条事实模板对应的禁用措辞 */
+const LESSON39_BANNED_FACT_PATTERNS = [
+  '并行保留电邮 Word 打包',
+  '并行保留 RabbitMQ 异步与消费者组内同步拉取',
+  '书面运行手册未写清批处理窗口',
+  '内部参阅稿',
+  '参阅稿',
+  '愿意轮值的名单还在凑',
+  '群里约五六条追问',
+  '协办微信小群里约三四条',
 ];
 
 /**
@@ -12871,13 +12882,30 @@ export function validateLesson39Content(text, root = process.cwd()) {
     errors.push('结构版结论应先写清本文要回答的问题');
   }
 
+  if (/当作已经确定要答复的问题/.test(structuredConclusion)) {
+    errors.push('结论应写真实决策问题，勿用「当作已经确定要答复的问题」类元问题');
+  }
+
+  if (
+    structuredConclusion
+    && !/现在要不要立刻.*(全线|停用|改迁)/.test(structuredConclusion)
+  ) {
+    errors.push('结论中的本文要回答问题宜为「现在要不要立刻……」类真实决策句');
+  }
+
+  for (const banned of LESSON39_BANNED_FACT_PATTERNS) {
+    if (caseBlock.includes(banned)) {
+      errors.push(`第39课主案例事实不宜套用第38课模板：「${banned.slice(0, 18)}…」`);
+    }
+  }
+
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/必须全线改迁|一律停用 RabbitMQ|积极配合全线/.test(verbose)) {
+  if (verbose && !/必须下月全线|RabbitMQ 一律下线|积极配合全线/.test(verbose)) {
     errors.push('啰嗦版宜把 Kafka 方案误当成问题或过早宣布停 RabbitMQ');
   }
 
   if (verbose && !verbose.includes(LESSON39_SIDE_SNIPPET)) {
-    errors.push('啰嗦版宜含三楼茶水间除垢旁支');
+    errors.push('啰嗦版宜含会议室滤芯申购旁支');
   }
 
   const compareNotesBlob = text.includes('compareNotes')
@@ -12914,8 +12942,12 @@ export function validateLesson39Content(text, root = process.cwd()) {
     errors.push('本课主案例不宜重复第11课、第38课或第36–37课已用场景');
   }
 
-  if (!/订单履约|Kafka|RabbitMQ|批处理|接口超时/.test(caseBlock)) {
-    errors.push('主案例宜使用订单履约接口超时与 Kafka/RabbitMQ 迁移场景');
+  if (!/订单履约|Kafka|RabbitMQ|支付回调|WMS/.test(caseBlock)) {
+    errors.push('主案例宜使用订单履约中间件迁移与下游兼容场景');
+  }
+
+  if (caseBlock && !/调用链采样|影子消费者|十八个月起签/.test(caseBlock)) {
+    errors.push('主案例宜用观测采样、成本合同与回滚边界等不同维度事实');
   }
 
   errors.push(...validateLesson39Diagram(root, text));
@@ -12933,17 +12965,30 @@ export function validateLesson39Content(text, root = process.cwd()) {
   if (microBlock && bannedMicroScenes.test(microBlock)) {
     errors.push('MicroExercise 题干不应重复本课或第11/38课主案例场景');
   }
-  if (microBlock && !/智慧食堂|称重|视觉秤|旧称重 SDK/.test(microBlock)) {
-    errors.push('MicroExercise 宜用园区智慧食堂称重与视觉秤套件场景');
+  if (microBlock && /智慧食堂|称重|视觉秤|旧称重 SDK|并柜摆放|去皮归零/.test(microBlock)) {
+    errors.push('MicroExercise 不应重复已废弃的智慧食堂换皮场景');
+  }
+  if (microBlock && !/供热|SCADA|OPC|换热|采暖/.test(microBlock)) {
+    errors.push('MicroExercise 宜用区域供热 SCADA 与 OPC 采集场景');
+  }
+
+  if (microBlock && /愿意轮值的名单还在凑|方言场次谁牵头|参阅邮件都发了/.test(microBlock)) {
+    errors.push('MicroExercise 事实结构不宜照搬第38课模板句');
   }
 
   if (microBlock) {
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/本文要回答|界定|写作目标/.test(optionB)) {
-      errors.push('MicroExercise B 应先界定本文要回答的问题');
+    if (optionB && !/本文要回答/.test(optionB)) {
+      errors.push('MicroExercise B 应直接写出本文要回答的真实决策问题');
+    }
+    if (optionB && !/总判断/.test(optionB)) {
+      errors.push('MicroExercise B 应给出与问题对齐的总判断');
+    }
+    if (optionB && /若是，总判断/.test(optionB)) {
+      errors.push('MicroExercise B 不宜使用「若是，总判断」类别扭措辞');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionA && !/只认|别再拖|停用旧 SDK|偷懒/.test(optionA)) {
+    if (optionA && !/别再拖|全线换|停用本地|偷懒|本采暖季前/.test(optionA)) {
       errors.push('MicroExercise A 宜体现把方案误当成问题或过早行动');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';

@@ -3813,6 +3813,13 @@ one_liner: x
   assert.ok(errors.some((e) => e.includes('原创')));
 });
 
+test('validateLesson39Content rejects meta-question conclusion', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const snippet = `<CaseCompare conclusion="本文要回答：现在要不要把立刻全线改迁托管 Kafka、停用 RabbitMQ 当作已经确定要答复的问题？总判断：不宜现在就对外宣布停用 RabbitMQ。" verbose="必须下月全线改迁托管 Kafka，RabbitMQ 一律下线。${'据说 Kafka '}" />`;
+  const errors = validateLesson39Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('元问题')));
+});
+
 test('validateLesson39Diagram rejects wrong fact count', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const diagramPath = path.join(root, 'src/data');
