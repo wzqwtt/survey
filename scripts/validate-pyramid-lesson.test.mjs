@@ -68,6 +68,12 @@ import {
   validateLesson32Diagram,
   validateLesson34Content,
   validateLesson34Diagram,
+  validateLesson35Content,
+  validateLesson35Diagram,
+  validateLesson36Content,
+  validateLesson36Diagram,
+  validateLesson37Content,
+  validateLesson37Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -3542,6 +3548,191 @@ test('validateLessonFile accepts lesson 34 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-20-lesson-34.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson35Content rejects missing fictional claim', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 35
+sidebar_position: 36
+date: 2026-12-21
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson35Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson35Diagram rejects bad supports', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-35-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-35-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-35-diagram.json'),
+    JSON.stringify({caption: 'bad', levels: []}),
+  );
+  const errors = validateLesson35Diagram(root);
+  assert.ok(errors.length > 0);
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-35-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 35 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-21-lesson-35.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson36Content rejects missing fictional claim', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 36
+sidebar_position: 37
+date: 2026-12-22
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson36Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson36Content rejects banned timeline in reader conclusion', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-22-lesson-36.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const text = fs.readFileSync(lesson, 'utf8');
+  const bad = text.replace(
+    /conclusion="[^"]+"/,
+    'conclusion="我建议你今晚先尝试改签到明晚那班城际快线。"',
+  );
+  const errors = validateLesson36Content(bad, root);
+  assert.ok(errors.some((e) => e.includes('明晚')));
+});
+
+test('validateLesson36Diagram rejects mixed layers on top', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-36-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-36-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-36-diagram.json'),
+    JSON.stringify({
+      caption: '读者心里的问题 虚构',
+      levels: [
+        {layer: 'top', label: '回答读者心里的问题', items: [{id: 'c1', text: 'a'}, {id: 'c2', text: 'b'}]},
+        {layer: 'middle', items: []},
+        {layer: 'bottom', items: []},
+      ],
+    }),
+  );
+  const errors = validateLesson36Diagram(root);
+  assert.ok(errors.some((e) => e.includes('只有一条总判断')));
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-36-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 36 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-22-lesson-36.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson37Content rejects missing fictional claim', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 37
+sidebar_position: 38
+date: 2026-12-23
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson37Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson37Content rejects forbidden standby phrases', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lessonPath = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-23-lesson-37.mdx',
+  );
+  if (!fs.existsSync(lessonPath)) {
+    return;
+  }
+  const base = fs.readFileSync(lessonPath, 'utf8');
+  const polluted = base.replace('</PyramidSeriesRoot>', '顶班</PyramidSeriesRoot>');
+  const errors = validateLesson37Content(polluted, root);
+  assert.ok(errors.some((e) => e.includes('顶班')));
+});
+
+test('validateLesson37Diagram rejects mixed layers on top', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-37-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-37-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-37-diagram.json'),
+    JSON.stringify({
+      caption: '读者心里的问题 虚构',
+      levels: [
+        {layer: 'top', label: '回答读者心里的问题', items: [{id: 'c1', text: 'a'}, {id: 'c2', text: 'b'}]},
+        {layer: 'middle', items: []},
+        {layer: 'bottom', items: []},
+      ],
+    }),
+  );
+  const errors = validateLesson37Diagram(root);
+  assert.ok(errors.some((e) => e.includes('只有一条总判断')));
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-37-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 37 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-23-lesson-37.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
