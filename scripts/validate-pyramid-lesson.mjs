@@ -222,6 +222,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson39Content(text, root));
   }
 
+  if (fm?.lesson === '40') {
+    errors.push(...validateLesson40Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -13120,6 +13124,434 @@ export function validateLesson39Diagram(root, lessonText = '') {
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (caseConclusion && caseConclusion !== LESSON39_CONCLUSION) {
     errors.push('课文 conclusion 应与 LESSON39_CONCLUSION 逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON40_RECAP_LESSON39 =
+  '回顾第 39 课——把第 11 课与第 38 课复习过的方法用到改稿上：动笔改写复杂情境的混乱草稿前，先用一句话界定「本文要回答的问题」，把「问题怎样出现」与「现在怎样解决」分开层次写，不把别人塞进来的现成方案误当成问题本身；改完仍用原事实与原有不确定性。';
+
+const LESSON40_ONE_LINER =
+  '间隔回顾第 8 课：用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案；事实与原有不确定性保持原样。';
+
+const LESSON40_CHECK_8 =
+  '用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案。';
+
+const LESSON40_SCQ_STEP_1 =
+  '**情景（Situation）**：从读者已经知道、通常会接受的起点讲起，不要一上来就放有争议的判断。';
+
+const LESSON40_SCQ_STEP_2 =
+  '**变化（Complication）**：指出打破该情景、让人需要面对新情况的变化；中文也常译「复杂情况」，不必一定是刚发生的坏事。保留真实的不确定措辞。';
+
+const LESSON40_SCQ_STEP_3 =
+  '**问题（Question）**：这个变化在读者心里引出的那个问题；顶端答案要回答的正是这个问题。';
+
+const LESSON40_CONCLUSION =
+  '在餐补池归属与核销口径、同事偏好都还不明朗前，可先暂保留原堂食午间排队补贴，并排摸底自带餐盒折扣能否合规并行；不宜现在就宣布全面取消堂食补贴、只转为餐盒折扣。';
+
+const LESSON40_DIAGRAM_TOP =
+  '读者问「本学期还保留堂食午间补贴，还是全面改成自带餐盒折扣」：在餐补池归属与核销口径、同事偏好都还不明朗前，可先暂保留原堂食午间排队补贴，并排摸底自带餐盒折扣能否合规并行；不宜现在就宣布全面取消堂食补贴、只转为餐盒折扣。';
+
+const LESSON40_REASON_TITLES = [
+  '预算与合规：餐补统筹池归属与餐盒核销口径还不确定，不宜立刻把形态定为全面餐盒折扣。',
+  '同事偏好：有人好像更看重午间一起坐吃，也有人愿意试试餐盒折扣，单一形态的基础还不牢靠。',
+  '营运节奏：十二月轮换菜单仍在收意见，五周前要稳高峰，更适合先定稳妥主方案再谈是否并排餐盒折扣。',
+];
+
+const LESSON40_SIDE_SNIPPET = '员工健身房瑜伽垫本周轮换消杀提醒已发，与餐补评审无关。';
+
+const LESSON40_FACT_SNIPPETS = [
+  '财务同事说今年餐补统筹池可否同时覆盖堂食补贴与餐盒折扣，可能要等新绿色办公办法出台，还不确定两套激励能否记在同一笔额度里。',
+  '后勤介绍餐盒折扣试点时提到自带洗净餐盒可减三元，但具体核销口径好像还在和法务核对。',
+  '有的班组在茶水间聊天时好像更想保留午间一起坐吃的习惯。',
+  '也有人表示愿意试试餐盒折扣，但目前好像还没有统一问卷结果。',
+  '食堂营运组说距离跨年客座高峰还有五周，十二月轮换菜单好像还在收意见。',
+  '去年冬天午间堂食利用率大概七成，排队长度多数日子还算可控。',
+  '后厨同事担心若大改补贴形态，可能来不及调整备餐量，也不一定来得及把餐盒消毒动线排进午间高峰。',
+];
+
+/** @type {string[]} */
+const LESSON40_BANNED_FACT_PATTERNS = [
+  '财务同事说捐款入账可能要等新捐赠管理办法出台',
+  '压轴抽奖',
+  '捐步',
+  '调用链采样率调到百分之一',
+  'RabbitMQ',
+  '并行保留电邮 Word 打包',
+  '社区布料角',
+  '四季布料角',
+];
+
+/**
+ * Lesson 40 semantics: interval review — SCQ bring reader to question (lesson 8).
+ */
+export function validateLesson40Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第40课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON40_RECAP_LESSON39) || !/上一课我们练过：/.test(text)) {
+    errors.push('上节回顾应与规定的第39课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|间隔回顾第\s*8\s*课|间隔复习/.test(text)) {
+    errors.push('应写明本节是间隔复习：回顾第8课用情景把读者带到问题前');
+  }
+
+  if (!/间隔复习|不是新原理课/.test(text)) {
+    errors.push('应写明本课是间隔复习，不是新原理课');
+  }
+
+  if (!/不是应用改稿课/.test(text)) {
+    errors.push('应写明本课不是应用改稿课');
+  }
+
+  if (!/不整篇重讲第\s*8\s*课/.test(text)) {
+    errors.push('应写明不整篇重讲第8课');
+  }
+
+  if (!/第\s*11\s*课/.test(text) || !/第\s*38\s*课/.test(text) || !/第\s*39\s*课/.test(text)) {
+    errors.push('应区分第11、38、39课界定问题，不把动笔前界定本文要回答的问题当作本课核心');
+  }
+
+  if (!/第\s*4\s*课|第\s*36/.test(text)) {
+    errors.push('应区分第4/36–37课读者心里的问题，不把顶端对准读者问题当作本课核心');
+  }
+
+  if (!/不把第\s*7、12、13\s*课|不把第\s*7\s*、\s*12\s*、\s*13\s*课/.test(text)) {
+    errors.push('应写明不把第7、12、13课及第34、35课三项检查串起来整篇重讲');
+  }
+
+  if (!/第\s*16\s*课/.test(text)) {
+    errors.push('应点明第16课曾串联第8、9、11课，本课只单独回顾第8课');
+  }
+
+  if (!/SCQ Framework|identifying the question in your reader's mind/i.test(text)) {
+    errors.push('应转述官网 SCQ Framework identifying the question in your reader\'s mind');
+  }
+
+  if (!/How to Build a Pyramid|identify the reader's question/i.test(text)) {
+    errors.push('应引用课程页 How to Build a Pyramid 与 identify the reader\'s question');
+  }
+
+  if (!/第\s*4\s*课|弄清读者心里的问题/.test(text)) {
+    errors.push('应说明与第4课弄清读者心里的问题的衔接');
+  }
+
+  if (!text.includes(LESSON40_CHECK_8)) {
+    errors.push('第8课要点表述应与已上线课文逐字一致');
+  }
+
+  if (!text.includes(LESSON40_SCQ_STEP_1)) {
+    errors.push('SCQ 教学设计第1条应与第8课逐字一致');
+  }
+  if (!text.includes(LESSON40_SCQ_STEP_2)) {
+    errors.push('SCQ 教学设计第2条应与第8课逐字一致');
+  }
+  if (!text.includes(LESSON40_SCQ_STEP_3)) {
+    errors.push('SCQ 教学设计第3条应与第8课逐字一致');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('SCQ 三步与串联顺序应标明为教学设计');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明间隔复习顺序是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/先写读者已接受的情景/.test(text)) {
+    errors.push('正文应写明教学设计第一步：先写读者已接受的情景');
+  }
+  if (!/再点出打破平衡的变化/.test(text)) {
+    errors.push('正文应写明教学设计第二步：再点出打破平衡的变化');
+  }
+  if (!/写出读者心里的问号/.test(text)) {
+    errors.push('正文应写明教学设计第三步：写出读者心里的问号再答');
+  }
+
+  if (!/堆砌.*背景史|跳过变化直接/.test(text)) {
+    errors.push('应对比堆砌无关背景史与省略变化直接抛方案为何让读者接不住');
+  }
+
+  if (!/先说结论|顶端答案/.test(text)) {
+    errors.push('应点明问题清楚后仍先说结论，与第1课一致');
+  }
+
+  if (!/不提前写尚未定稿/.test(text)) {
+    errors.push('应写明不提前写尚未定稿的下一课内容');
+  }
+
+  if (/下一课拟练|第\s*41\s*课[：:]/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
+  }
+
+  if (!/^sidebar_position:\s*41$/m.test(text)) {
+    errors.push('sidebar_position 应为 41');
+  }
+
+  for (const snippet of LESSON40_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留绿色食堂案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON40_BANNED_FACT_PATTERNS) {
+    if (text.includes(banned)) {
+      errors.push(`第40课事实不宜套用第8/11/16/38/39课案例：「${banned.slice(0, 18)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (caseBlock && !/scq=\{\{/.test(caseBlock)) {
+    errors.push('CaseCompare 结构版应通过 scq 属性展示可读的情景、变化、问题三句');
+  }
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON40_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON40_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/全面改成自带餐盒折扣|全面改餐盒/.test(verbose)) {
+    errors.push('啰嗦版宜以尚未接受的「全面改餐盒」判断开场或过强命令');
+  }
+
+  if (verbose && !verbose.includes(LESSON40_SIDE_SNIPPET)) {
+    errors.push('啰嗦版宜含健身房瑜伽垫消杀旁支');
+  }
+
+  if (!/S→C→Q|情景.*变化.*问题/.test(text)) {
+    errors.push('compareNotes 或正文应点明结构版先走 S→C→Q 再答');
+  }
+
+  if (!/同一批事实|相同事实|不确定/.test(text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON40_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  if (reasonTitles.length !== 3) {
+    errors.push('CaseCompare 结构版应正好三条并列理由');
+  }
+
+  if (
+    /年会抽奖|捐步|Kafka|RabbitMQ|邻里文化节|摊位许可|四季布料角|布料角|订单履约|银龄研学巴士|合租房热水器/.test(
+      caseBlock,
+    )
+  ) {
+    errors.push('本课主案例不宜重复第8、16、38、39课等已用场景');
+  }
+
+  if (!/绿色食堂|堂食|餐盒折扣|餐补统筹池/.test(caseBlock)) {
+    errors.push('主案例宜使用园区食堂堂食补贴与餐盒折扣试点场景');
+  }
+
+  if (caseBlock && /title:\s*'[^']*瑜伽垫|酸辣粉/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
+    errors.push('结构版不得把瑜伽垫或酸辣粉旁支升格为一条理由');
+  }
+
+  errors.push(...validateLesson40Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /绿色食堂|堂食补贴|餐盒折扣|餐补统筹池|年会抽奖|捐步|消防演练|Kafka|RabbitMQ|订单履约|邻里文化节|布料角|夜读延时至晚十点已定为政策/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或第8/16/38/39课主案例场景');
+  }
+  if (microBlock && !/夜读|图书馆|九点半|晚十点/.test(microBlock)) {
+    errors.push('MicroExercise 宜用区图书馆夜读延时场景');
+  }
+
+  if (microBlock) {
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/情景|变化|问题/.test(optionB)) {
+      errors.push('MicroExercise B 应体现情景→变化→问题路径');
+    }
+    if (optionB && !/不宜|还不|未查清|摸底|先/.test(optionB)) {
+      errors.push('MicroExercise B 答案应与事实强度相符（谨慎）');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/绝对必要|立刻全面|不再讨论/.test(optionA)) {
+      errors.push('MicroExercise A 宜示范跳过惯例或过强命令');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/带到.*问题|情景/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明是否把读者带到问题前');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON40_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第40课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-26"/.test(text) || !/^date:\s*2026-12-26$/m.test(text)) {
+    errors.push('日期应为 2026-12-26（front matter 与 LessonChrome）');
+  }
+
+  if (/p\.\s*\d+|第\s*\d+\s*页|页码\s*\d+/.test(text)) {
+    errors.push('不应编造具体引语页码');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l40 = roadmap.lessons?.find((l) => l.lesson === 40);
+      if (!l40 || l40.title !== '间隔复习：用情景把读者带到问题前') {
+        errors.push('路线图应有第 40 课「间隔复习：用情景把读者带到问题前」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 40 diagram: top is answer after SCQ; middle reasons; facts support ids.
+ */
+export function validateLesson40Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-40-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-40-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-40-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/间隔回顾|第\s*8|情景|带到/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明间隔回顾第8课用情景把读者带到问题前');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON40_DIAGRAM_TOP) {
+    errors.push('图顶层应与 LESSON40_DIAGRAM_TOP 逐字一致');
+  }
+  if (!/堂食|餐盒/.test(topText) || !/保留|不宜|摸底/.test(topText)) {
+    errors.push('图顶层应是回答问题后的顶端答案，不宜只写「有一个问题」');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (/^情景$|^变化$|^问题$/.test(middle.label ?? '')) {
+    errors.push('图的中层不宜仅用情景/变化/问题类别词而无理由结构');
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应正好三条支撑答案的并列理由');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = reasonItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON40_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 7) {
+    errors.push('图底层应含绿色食堂案例七条事实');
+  }
+
+  for (const snippet of LESSON40_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r2',
+    f5: 'r3',
+    f6: 'r2',
+    f7: 'r3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}`);
+    }
+  }
+
+  const r1Facts = facts.filter((f) => f.supports === 'r1');
+  if (!r1Facts.some((f) => /统筹池|额度/.test(f.text)) || !r1Facts.some((f) => /法务|核销/.test(f.text))) {
+    errors.push('预算与合规组应含统筹池与核销核对类事实');
+  }
+  const r2Facts = facts.filter((f) => f.supports === 'r2');
+  if (!r2Facts.some((f) => /坐吃|习惯/.test(f.text)) || !r2Facts.some((f) => /餐盒折扣/.test(f.text))) {
+    errors.push('同事偏好组应含堂食习惯与餐盒意愿类事实');
+  }
+  const r3Facts = facts.filter((f) => f.supports === 'r3');
+  if (!r3Facts.some((f) => /五周|轮换菜单/.test(f.text)) || !r3Facts.some((f) => /备餐|消毒动线/.test(f.text))) {
+    errors.push('营运节奏组应含时间窗口与后厨准备类事实');
+  }
+  if (!r2Facts.some((f) => /七成|利用率/.test(f.text))) {
+    errors.push('同事偏好组宜含去年堂食利用率类事实，支撑保留补贴的偏好语境');
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON40_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON40_CONCLUSION 逐字一致');
   }
 
   return errors;
