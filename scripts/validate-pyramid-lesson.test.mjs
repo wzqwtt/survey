@@ -3875,12 +3875,12 @@ one_liner: x
   assert.ok(errors.some((e) => e.includes('原创')));
 });
 
-test('validateLesson40Content rejects lesson 8 banned facts in body', () => {
+test('validateLesson40Content rejects lesson 8 skin patterns in body', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const snippet = `原创虚构
-<CaseCompare verbose="压轴抽奖" conclusion="${'在餐补池归属与核销口径、同事偏好都还不明朗前，可先暂保留原堂食午间排队补贴，并排摸底自带餐盒折扣能否合规并行；不宜现在就宣布全面取消堂食补贴、只转为餐盒折扣。'}" scq={{ situation: 'x', complication: 'y', question: 'z?' }} />`;
+<CaseCompare verbose="全面停用 MT940" conclusion="${'在沙箱尚未覆盖生产量级商户、标签对照好像还没核对完、短信模板试发也尚无基线前，本季度仍可把 MT940 导出当作默认关账路径，并排做 ISO 只读影子 ingest（原创教学建议：两周样本窗口，不等于已批准对外切换）；不宜现在就通知商户「只认 ISO 对账单」。'}" scq={{ situation: 'x', complication: 'y', question: 'z?' }} />自带餐盒折扣`;
   const errors = validateLesson40Content(snippet, root);
-  assert.ok(errors.some((e) => e.includes('不宜套用')));
+  assert.ok(errors.some((e) => e.includes('第8课骨架')));
 });
 
 test('validateLesson40Diagram rejects wrong fact count', () => {

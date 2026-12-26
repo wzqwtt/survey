@@ -13130,7 +13130,7 @@ export function validateLesson39Diagram(root, lessonText = '') {
 }
 
 const LESSON40_RECAP_LESSON39 =
-  '回顾第 39 课——把第 11 课与第 38 课复习过的方法用到改稿上：动笔改写复杂情境的混乱草稿前，先用一句话界定「本文要回答的问题」，把「问题怎样出现」与「现在怎样解决」分开层次写，不把别人塞进来的现成方案误当成问题本身；改完仍用原事实与原有不确定性。';
+  '把第 11 课与第 38 课复习过的方法用到改稿上——动笔改写复杂情境的混乱草稿前，先用一句话界定「本文要回答的问题」，把「问题怎样出现」与「现在怎样解决」分开层次写，不把别人塞进来的现成方案误当成问题本身；改完仍用原事实与原有不确定性。';
 
 const LESSON40_ONE_LINER =
   '间隔回顾第 8 课：用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案；事实与原有不确定性保持原样。';
@@ -13148,34 +13148,46 @@ const LESSON40_SCQ_STEP_3 =
   '**问题（Question）**：这个变化在读者心里引出的那个问题；顶端答案要回答的正是这个问题。';
 
 const LESSON40_CONCLUSION =
-  '在餐补池归属与核销口径、同事偏好都还不明朗前，可先暂保留原堂食午间排队补贴，并排摸底自带餐盒折扣能否合规并行；不宜现在就宣布全面取消堂食补贴、只转为餐盒折扣。';
+  '在沙箱尚未覆盖生产量级商户、标签对照好像还没核对完、短信模板试发也尚无基线前，本季度仍可把 MT940 导出当作默认关账路径，并排做 ISO 只读影子 ingest（原创教学建议：两周样本窗口，不等于已批准对外切换）；不宜现在就通知商户「只认 ISO 对账单」。';
 
 const LESSON40_DIAGRAM_TOP =
-  '读者问「本学期还保留堂食午间补贴，还是全面改成自带餐盒折扣」：在餐补池归属与核销口径、同事偏好都还不明朗前，可先暂保留原堂食午间排队补贴，并排摸底自带餐盒折扣能否合规并行；不宜现在就宣布全面取消堂食补贴、只转为餐盒折扣。';
+  '读者问「本季度仍默认用 MT940 关账，还是宣布只走 ISO 20022 ingest」：在沙箱尚未覆盖生产量级商户、标签对照好像还没核对完、短信模板试发也尚无基线前，本季度仍可把 MT940 导出当作默认关账路径，并排做 ISO 只读影子 ingest（原创教学建议：两周样本窗口，不等于已批准对外切换）；不宜现在就通知商户「只认 ISO 对账单」。';
 
 const LESSON40_REASON_TITLES = [
-  '预算与合规：餐补统筹池归属与餐盒核销口径还不确定，不宜立刻把形态定为全面餐盒折扣。',
-  '同事偏好：有人好像更看重午间一起坐吃，也有人愿意试试餐盒折扣，单一形态的基础还不牢靠。',
-  '营运节奏：十二月轮换菜单仍在收意见，五周前要稳高峰，更适合先定稳妥主方案再谈是否并排餐盒折扣。',
+  '技术验证：沙箱 ACK 与影子 ingest 样本都偏窄，回滚步骤好像还没核对，不宜立刻把 ISO ingest 定为唯一关账通道。',
+  '账本映射：新兴市场科目标签对照好像还没核对完，硬切可能造成日终对账断档。',
+  '商户触达与外部时点：借记短信仍绑 MT 批次号，过渡费率函是否构成刚性截止也还不确定，不宜现在就对外宣布只认 ISO 对账单。',
 ];
 
-const LESSON40_SIDE_SNIPPET = '员工健身房瑜伽垫本周轮换消杀提醒已发，与餐补评审无关。';
+const LESSON40_SIDE_SNIPPET = '办公楼多肉植物浇灌轮值表本周五更新，与支付格式切换无关。';
 
 const LESSON40_FACT_SNIPPETS = [
-  '财务同事说今年餐补统筹池可否同时覆盖堂食补贴与餐盒折扣，可能要等新绿色办公办法出台，还不确定两套激励能否记在同一笔额度里。',
-  '后勤介绍餐盒折扣试点时提到自带洗净餐盒可减三元，但具体核销口径好像还在和法务核对。',
-  '有的班组在茶水间聊天时好像更想保留午间一起坐吃的习惯。',
-  '也有人表示愿意试试餐盒折扣，但目前好像还没有统一问卷结果。',
-  '食堂营运组说距离跨年客座高峰还有五周，十二月轮换菜单好像还在收意见。',
-  '去年冬天午间堂食利用率大概七成，排队长度多数日子还算可控。',
-  '后厨同事担心若大改补贴形态，可能来不及调整备餐量，也不一定来得及把餐盒消毒动线排进午间高峰。',
+  '过去十八个月日终关账一直以 MT940 导出落入对账表，去年春季外审抽样对该路径未提出重大例外。',
+  '主合作行上月发来 ISO 20022 切换函，名义切换窗口写在明年一季度；该行测试环境对三个合成账户返回过成功 ACK，还不确定能否代表生产商户体量。',
+  '财务科新兴市场两条科目的标签对照表好像还在和总行帐务中心核对，还没核对完是否全部字段可映射。',
+  '商户运营组说借记短信模板仍写「以 MT 批次号查询」，在试点邮箱里试发过一版 ISO 文案，据说点击率好像没有可比基线，还不确定。',
+  '清算组长在例会上提过并行跑 ISO 只读影子 ingest 两周，但值班 runbook 里回滚步骤标注可能过期，还不确定谁能在夜班签字切换。',
+  '内部有人说若延期切换合作行可能加收过渡费，但费率函复印件好像还没法务归档，还不确定是否构成刚性截止。',
+  '例会所列试点商户样本好像只有十三个，还不确定能否代表跨境长尾账户。',
+];
+
+/** @type {string[]} 第8课换皮骨架禁用 */
+const LESSON40_BANNED_SKIN_PATTERNS = [
+  '压轴抽奖',
+  '捐步',
+  '绿色食堂',
+  '堂食午间排队补贴',
+  '自带餐盒折扣',
+  '预算与合规：餐补统筹池',
+  '同事偏好：有人好像更看重午间',
+  '营运节奏：十二月轮换菜单仍在收意见',
+  '利用率大概七成',
+  '茶水间聊天时好像更想保留',
 ];
 
 /** @type {string[]} */
 const LESSON40_BANNED_FACT_PATTERNS = [
   '财务同事说捐款入账可能要等新捐赠管理办法出台',
-  '压轴抽奖',
-  '捐步',
   '调用链采样率调到百分之一',
   'RabbitMQ',
   '并行保留电邮 Word 打包',
@@ -13193,7 +13205,7 @@ export function validateLesson40Content(text, root = process.cwd()) {
     errors.push('第40课正文应标明案例为原创虚构（非原书/非真实事件）');
   }
 
-  if (!text.includes(LESSON40_RECAP_LESSON39) || !/上一课我们练过：/.test(text)) {
+  if (!text.includes(LESSON40_RECAP_LESSON39) || !/上一课.*第\s*39\s*课.*我们练过/.test(text)) {
     errors.push('上节回顾应与规定的第39课一句话回顾逐字一致');
   }
 
@@ -13295,17 +13307,27 @@ export function validateLesson40Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON40_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留绿色食堂案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留跨境结算切换案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON40_BANNED_SKIN_PATTERNS) {
+    if (text.includes(banned)) {
+      errors.push(`第40课主案例不宜套用第8课骨架：「${banned.slice(0, 18)}…」`);
     }
   }
 
   for (const banned of LESSON40_BANNED_FACT_PATTERNS) {
     if (text.includes(banned)) {
-      errors.push(`第40课事实不宜套用第8/11/16/38/39课案例：「${banned.slice(0, 18)}…」`);
+      errors.push(`第40课事实不宜套用第11/16/38/39课案例：「${banned.slice(0, 18)}…」`);
     }
   }
 
-  const hedgeTokens = ['好像', '可能', '还不确定'];
+  if (/结构版在结构版视图/.test(text)) {
+    errors.push('compareNotes 不宜出现「结构版在结构版视图」类重复表述');
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定', '据说'];
   for (const token of hedgeTokens) {
     if (!text.includes(token)) {
       errors.push(`正文应保留「${token}」等原样措辞`);
@@ -13326,12 +13348,16 @@ export function validateLesson40Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/全面改成自带餐盒折扣|全面改餐盒/.test(verbose)) {
-    errors.push('啰嗦版宜以尚未接受的「全面改餐盒」判断开场或过强命令');
+  if (verbose && !/全面停用 MT940|只认 ISO/.test(verbose)) {
+    errors.push('啰嗦版宜以尚未接受的「全面停用 MT940」或过强切换命令开场');
   }
 
   if (verbose && !verbose.includes(LESSON40_SIDE_SNIPPET)) {
-    errors.push('啰嗦版宜含健身房瑜伽垫消杀旁支');
+    errors.push('啰嗦版宜含多肉植物浇灌旁支');
+  }
+
+  if (caseBlock && /预算与合规：|同事偏好：|营运节奏：/.test(caseBlock)) {
+    errors.push('理由标题不宜沿用第8课「预算—偏好—节奏」三栏标签');
   }
 
   if (!/S→C→Q|情景.*变化.*问题/.test(text)) {
@@ -13360,12 +13386,16 @@ export function validateLesson40Content(text, root = process.cwd()) {
     errors.push('本课主案例不宜重复第8、16、38、39课等已用场景');
   }
 
-  if (!/绿色食堂|堂食|餐盒折扣|餐补统筹池/.test(caseBlock)) {
-    errors.push('主案例宜使用园区食堂堂食补贴与餐盒折扣试点场景');
+  if (!/MT940|ISO 20022|跨境商户结算/.test(caseBlock)) {
+    errors.push('主案例宜使用跨境结算 MT940 与 ISO 20022 切换场景');
   }
 
-  if (caseBlock && /title:\s*'[^']*瑜伽垫|酸辣粉/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
-    errors.push('结构版不得把瑜伽垫或酸辣粉旁支升格为一条理由');
+  if (caseBlock && /本学期|跨年旺季/.test(caseBlock)) {
+    errors.push('主案例时间词宜与本季度决策一致，避免跨套「本学期/跨年」');
+  }
+
+  if (caseBlock && /title:\s*'[^']*多肉|反洗钱值班/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
+    errors.push('结构版不得把多肉浇灌或排班牢骚旁支升格为一条理由');
   }
 
   errors.push(...validateLesson40Diagram(root, text));
@@ -13379,12 +13409,12 @@ export function validateLesson40Content(text, root = process.cwd()) {
     : '';
 
   const bannedMicroScenes =
-    /绿色食堂|堂食补贴|餐盒折扣|餐补统筹池|年会抽奖|捐步|消防演练|Kafka|RabbitMQ|订单履约|邻里文化节|布料角|夜读延时至晚十点已定为政策/;
+    /绿色食堂|堂食补贴|餐盒折扣|MT940|ISO 20022|年会抽奖|捐步|消防演练|夜读空间|九点半熄灯|图书馆用的是新型|共享盘第二层|Kafka|RabbitMQ|订单履约|邻里文化节|布料角/;
   if (microBlock && bannedMicroScenes.test(microBlock)) {
-    errors.push('MicroExercise 题干不应重复本课或第8/16/38/39课主案例场景');
+    errors.push('MicroExercise 题干不应重复本课主案例或第8课消防/夜读模板场景');
   }
-  if (microBlock && !/夜读|图书馆|九点半|晚十点/.test(microBlock)) {
-    errors.push('MicroExercise 宜用区图书馆夜读延时场景');
+  if (microBlock && !/主轴振动|OTA|自学习|质监/.test(microBlock)) {
+    errors.push('MicroExercise 宜用机加车间主轴振动预警与 OTA 场景');
   }
 
   if (microBlock) {
@@ -13392,16 +13422,23 @@ export function validateLesson40Content(text, root = process.cwd()) {
     if (optionB && !/情景|变化|问题/.test(optionB)) {
       errors.push('MicroExercise B 应体现情景→变化→问题路径');
     }
-    if (optionB && !/不宜|还不|未查清|摸底|先/.test(optionB)) {
+    if (optionB && !/不宜|还不|未补|对照|原创教学建议/.test(optionB)) {
       errors.push('MicroExercise B 答案应与事实强度相符（谨慎）');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionA && !/绝对必要|立刻全面|不再讨论/.test(optionA)) {
-      errors.push('MicroExercise A 宜示范跳过惯例或过强命令');
+    if (optionA && !/必须锁死|立即作废|别管回放/.test(optionA)) {
+      errors.push('MicroExercise A 宜示范跳过稳定起点或在数据缺口前过强上线');
+    }
+    const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionC && /共享盘|新型书架灯带|供应商说明书/.test(optionC)) {
+      errors.push('MicroExercise C 不宜复用第8课「设备参数+共享盘」选项模板');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
-    if (explanation && !/带到.*问题|情景/.test(explanation)) {
-      errors.push('MicroExercise 解析应点明是否把读者带到问题前');
+    if (explanation && !/决策问题|情景|变化/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明是否把读者带到决策问题前');
+    }
+    if (explanation && /带到「今年时段怎么定」/.test(explanation)) {
+      errors.push('MicroExercise 解析不宜复用第8课时段类措辞');
     }
   }
 
@@ -13462,8 +13499,11 @@ export function validateLesson40Diagram(root, lessonText = '') {
     return errors;
   }
 
-  if (!/间隔回顾|第\s*8|情景|带到/.test(diagram.caption ?? '')) {
-    errors.push('图注应点明间隔回顾第8课用情景把读者带到问题前');
+  if (!/间隔回顾|情景|问题/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明间隔回顾第8课的情景—问题结构');
+  }
+  if (/面向编辑|内部提示/.test(diagram.caption ?? '')) {
+    errors.push('图注不宜写面向编辑的内部提示词');
   }
   if (!/虚构/.test(diagram.caption ?? '')) {
     errors.push('图注应标明虚构教学案例');
@@ -13478,7 +13518,7 @@ export function validateLesson40Diagram(root, lessonText = '') {
   if (topText !== LESSON40_DIAGRAM_TOP) {
     errors.push('图顶层应与 LESSON40_DIAGRAM_TOP 逐字一致');
   }
-  if (!/堂食|餐盒/.test(topText) || !/保留|不宜|摸底/.test(topText)) {
+  if (!/MT940|ISO/.test(topText) || !/不宜|影子|默认/.test(topText)) {
     errors.push('图顶层应是回答问题后的顶端答案，不宜只写「有一个问题」');
   }
 
@@ -13506,7 +13546,7 @@ export function validateLesson40Diagram(root, lessonText = '') {
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
   if (facts.length !== 7) {
-    errors.push('图底层应含绿色食堂案例七条事实');
+    errors.push('图底层应含跨境结算切换案例七条事实');
   }
 
   for (const snippet of LESSON40_FACT_SNIPPETS) {
@@ -13519,10 +13559,10 @@ export function validateLesson40Diagram(root, lessonText = '') {
     f1: 'r1',
     f2: 'r1',
     f3: 'r2',
-    f4: 'r2',
-    f5: 'r3',
-    f6: 'r2',
-    f7: 'r3',
+    f4: 'r3',
+    f5: 'r1',
+    f6: 'r3',
+    f7: 'r1',
   };
   for (const f of facts) {
     if (!f.supports || !reasonIds.has(f.supports)) {
@@ -13534,19 +13574,16 @@ export function validateLesson40Diagram(root, lessonText = '') {
   }
 
   const r1Facts = facts.filter((f) => f.supports === 'r1');
-  if (!r1Facts.some((f) => /统筹池|额度/.test(f.text)) || !r1Facts.some((f) => /法务|核销/.test(f.text))) {
-    errors.push('预算与合规组应含统筹池与核销核对类事实');
+  if (!r1Facts.some((f) => /ACK|沙箱|测试环境/.test(f.text)) || !r1Facts.some((f) => /runbook|影子/.test(f.text))) {
+    errors.push('技术验证组应含 ACK 样本与影子 ingest 回滚类事实');
   }
   const r2Facts = facts.filter((f) => f.supports === 'r2');
-  if (!r2Facts.some((f) => /坐吃|习惯/.test(f.text)) || !r2Facts.some((f) => /餐盒折扣/.test(f.text))) {
-    errors.push('同事偏好组应含堂食习惯与餐盒意愿类事实');
+  if (!r2Facts.some((f) => /标签对照|映射/.test(f.text))) {
+    errors.push('账本映射组应含科目标签对照类事实');
   }
   const r3Facts = facts.filter((f) => f.supports === 'r3');
-  if (!r3Facts.some((f) => /五周|轮换菜单/.test(f.text)) || !r3Facts.some((f) => /备餐|消毒动线/.test(f.text))) {
-    errors.push('营运节奏组应含时间窗口与后厨准备类事实');
-  }
-  if (!r2Facts.some((f) => /七成|利用率/.test(f.text))) {
-    errors.push('同事偏好组宜含去年堂食利用率类事实，支撑保留补贴的偏好语境');
+  if (!r3Facts.some((f) => /短信|MT 批次/.test(f.text)) || !r3Facts.some((f) => /过渡费|费率函/.test(f.text))) {
+    errors.push('商户触达组应含短信模板与外部费率时点类事实');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
