@@ -78,6 +78,8 @@ import {
   validateLesson38Diagram,
   validateLesson39Content,
   validateLesson39Diagram,
+  validateLesson40Content,
+  validateLesson40Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -3850,6 +3852,67 @@ test('validateLessonFile accepts lesson 39 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-25-lesson-39.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson40Content requires fictional label', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 40
+sidebar_position: 41
+date: 2026-12-26
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson40Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson40Content rejects lesson 8 skin patterns in body', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const snippet = `原创虚构
+<CaseCompare verbose="全面停用 MT940" conclusion="${'在测试环境据说对三个合成账户返回过成功 ACK、还不确定能否代表生产商户体量，标签对照表好像还在和总行账务中心核对、还没核对完是否全部字段可映射，短信模板试发点击率好像没有可比基线、还不确定的情况下，本季度仍可把 MT940 导出当作默认关账路径，并排做 ISO 只读影子 ingest（原创教学建议：两周样本窗口，不等于已批准对外切换）；不宜现在就通知商户「只认 ISO 对账单」。'}" scq={{ situation: 'x', complication: 'y', question: 'z?' }} />自带餐盒折扣`;
+  const errors = validateLesson40Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('第8课骨架')));
+});
+
+test('validateLesson40Diagram rejects wrong fact count', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-40-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-40-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-40-diagram.json'),
+    JSON.stringify({
+      caption: '间隔回顾第8课 情景 带到 虚构',
+      levels: [
+        {layer: 'top', label: '顶端', items: [{id: 's1', text: 'x'}]},
+        {layer: 'middle', items: [{id: 'r1', text: 'a'}, {id: 'r2', text: 'b'}, {id: 'r3', text: 'c'}]},
+        {layer: 'bottom', id: 'facts', items: [{id: 'f1', supports: 'r1', text: 'one'}]},
+      ],
+    }),
+  );
+  const errors = validateLesson40Diagram(root);
+  assert.ok(errors.some((e) => e.includes('七条事实')));
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-40-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 40 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-26-lesson-40.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
