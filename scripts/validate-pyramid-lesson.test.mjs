@@ -80,6 +80,8 @@ import {
   validateLesson39Diagram,
   validateLesson40Content,
   validateLesson40Diagram,
+  validateLesson41Content,
+  validateLesson41Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -3913,6 +3915,67 @@ test('validateLessonFile accepts lesson 40 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-26-lesson-40.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson41Content requires fictional label', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 41
+sidebar_position: 42
+date: 2026-12-27
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson41Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson41Content rejects lesson 8 skin patterns in body', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const snippet = `原创虚构
+<CaseCompare verbose="全面停固定班线" conclusion="${'在试用只覆盖两个工作日上午、还不确定能否代表夜间高峰车况，医院交接单仍写固定班线签章栏、里程附加费预算好像还没评审，护士群也没有统一问卷的情况下，本季度仍可把固定冷藏班线当作默认夜间跨市路径，并排做快递即时单对照试运（原创教学建议：限非节假日夜班、不等于已批准对外停用班线）；不宜现在就对外宣布血小板夜间只走快递单。'}" scq={{ situation: 'x', complication: 'y', question: 'z?' }} />压轴抽奖`;
+  const errors = validateLesson41Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('第8课骨架')));
+});
+
+test('validateLesson41Diagram rejects wrong fact count', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-41-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-41-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-41-diagram.json'),
+    JSON.stringify({
+      caption: '应用练习 情景 带到 虚构',
+      levels: [
+        {layer: 'top', label: '顶端', items: [{id: 's1', text: 'x'}]},
+        {layer: 'middle', items: [{id: 'r1', text: 'a'}, {id: 'r2', text: 'b'}, {id: 'r3', text: 'c'}]},
+        {layer: 'bottom', id: 'facts', items: [{id: 'f1', supports: 'r1', text: 'one'}]},
+      ],
+    }),
+  );
+  const errors = validateLesson41Diagram(root);
+  assert.ok(errors.some((e) => e.includes('六条事实')));
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-41-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 41 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-27-lesson-41.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
