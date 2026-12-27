@@ -13624,29 +13624,45 @@ const LESSON41_ONE_LINER =
   '把第 8 课与第 40 课复习过的方法用到改稿上：用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案；改完仍用原事实与原有不确定性。';
 
 const LESSON41_CONCLUSION =
-  '在试用只覆盖两个工作日上午、还不确定能否代表夜间高峰车况，医院交接单仍写固定班线签章栏、里程附加费预算好像还没评审，护士群也没有统一问卷的情况下，本季度仍可把固定冷藏班线当作默认夜间跨市路径，并排做快递即时单对照试运（原创教学建议：限非节假日夜班、不等于已批准对外停用班线）；不宜现在就对外宣布血小板夜间只走快递单。';
+  '在学员肖像授权据说还缺十二份姓名、消防示意图版本好像还没核对是否仍合规、财产险科目好像还没列入本季度采购表的情况下，五一临街橱窗可先延续按月轮换的实体绣片，并在闭馆时段增设互动屏小样试播（原创教学建议：单日不超过三小时、不等于已批准撤下绣片）；不宜现在就对外张贴「全面改触屏、绣片入库」。';
 
-const LESSON41_DIAGRAM_TOP =
-  '读者问「本季度夜间跨市仍默认固定班线，还是宣布只走快递即时单」：在试用只覆盖两个工作日上午、还不确定能否代表夜间高峰车况，医院交接单仍写固定班线签章栏、里程附加费预算好像还没评审，护士群也没有统一问卷的情况下，本季度仍可把固定冷藏班线当作默认夜间跨市路径，并排做快递即时单对照试运（原创教学建议：限非节假日夜班、不等于已批准对外停用班线）；不宜现在就对外宣布血小板夜间只走快递单。';
+const LESSON41_DIAGRAM_TOP = LESSON41_CONCLUSION;
 
 const LESSON41_REASON_TITLES = [
-  '路证验证：试用时段偏窄且探头未覆盖晚高峰，回滚 runbook 可能过期，不宜立刻把快递即时单定为唯一跨市路径。',
-  '医院交接：纸质 SOP 仍绑班线签章栏，映射说明好像还没审完，硬改可能造成签收纠纷。',
-  '成本与同事感知：附加费预算未评审、护士群也没有统一问卷，不宜现在就对外宣布夜间只走快递单。',
+  '学员肖像与录像字幕还没审完，消防示意图版本也还没核对，不宜五一前把互动屏当成唯一橱窗形态。',
+  '互动屏只试过两场周末预览，财产险与维保备忘也还没落账，全面改触屏的依据还不足。',
+  '绣娘义工群里有人要质感、有人要录像，目前好像还没有正式投票统计，不宜现在就对外定调。',
 ];
 
-const LESSON41_SIDE_SNIPPET = '员工食堂本周推出桂花藕粉特价窗口，与血小板运输路径选择无关。';
+const LESSON41_SIDE_SNIPPET = '文印室本周五截止申报硒鼓型号，与橱窗展示形态选择无关。';
 
 const LESSON41_VERBOSE_TOP =
-  '总之快递才是方向，我觉得应该立刻对外宣布血小板夜间只走即时单。';
+  '我看就该五一前全部换成触屏，实体绣片统统收进库房。';
 
 const LESSON41_FACT_SNIPPETS = [
-  '三年来邻市医院血小板单位依赖中心每晚二十二点发出的固定冷藏班线，去年省内冷链抽检对该路线未报重大偏离。',
-  '合作快递推介九十分钟上门与车载探头，试用只覆盖两个工作日上午，还不确定能否代表夜间高峰车况与路况。',
-  '受血医院交接单模板仍写固定班线签章栏，电子签收映射说明好像还没经护理部审完，还不确定。',
-  '财务科说里程附加费计提口径好像还没和快递合同一起评审，本季度预算表仍预留原班线油料科目，还不确定。',
-  '值班护士在院内群里有人担心晚高峰堵车延误，也有人觉得即时单更贴近急用场景，但目前好像还没有统一问卷结果，还不确定。',
-  '调度科在例会上提过并行跑快递对照两周，但夜班回滚 runbook 标注可能过期，还不确定谁能在凌晨签字停试。',
+  '三年来临街橱窗按月轮换学员实体绣片，去年门厅留言簿里关于橱窗的条目多是中性或正面。',
+  '非遗馆收企业捐赠的互动屏，周末预览只办过两场，雨天客流好像没单独记，还不确定能否代表五一黄金周门口人流。',
+  '学员肖像授权书据说还缺十二份姓名，还不确定；绣制过程录像的字幕版式好像还没经法律顾问过目，还不确定。',
+  '消防疏散示意图挂在储藏室门后，版本好像是三年前的扫描件，还没核对是否仍符合现行通道宽度要求，还不确定。',
+  '本季度电子设备财产险科目好像还没列入采购清单，捐赠协议里的维保响应时限据说也没写入执行备忘，还不确定。',
+  '绣娘义工群里有人更希望保留针法质感，也有人想要循环录像，但目前好像还没有正式投票统计，还不确定。',
+];
+
+/** @type {string[]} 第40课换皮骨架禁用 */
+const LESSON41_BANNED_LESSON40_SKIN = [
+  '本季度仍可把',
+  '并排做 ISO',
+  '并排做快递',
+  '统一问卷结果',
+  '还不确定能否代表生产商户',
+  '还不确定能否代表夜间高峰车况与路况',
+  'runbook 标注可能过期',
+  '路证验证',
+  '医院交接',
+  '账本映射',
+  '商户触达',
+  '总之别拖，我觉得就该',
+  '总之快递才是方向',
 ];
 
 /** @type {string[]} */
@@ -13804,7 +13820,7 @@ export function validateLesson41Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON41_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留血液中心血小板运输案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留非遗馆橱窗案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
@@ -13831,6 +13847,12 @@ export function validateLesson41Content(text, root = process.cwd()) {
     ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
     : '';
 
+  for (const banned of LESSON41_BANNED_LESSON40_SKIN) {
+    if (caseBlock.includes(banned)) {
+      errors.push(`第41课主案例不宜套用第40课案例骨架：「${banned.slice(0, 18)}…」`);
+    }
+  }
+
   if (caseBlock && !/scq=\{\{/.test(caseBlock)) {
     errors.push('CaseCompare 结构版应通过 scq 属性展示可读的情景、变化、问题三句');
   }
@@ -13841,12 +13863,12 @@ export function validateLesson41Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/全面停固定班线|只走即时单/.test(verbose)) {
-    errors.push('啰嗦版宜以尚未接受的「全面停固定班线」或过强切换命令开场');
+  if (verbose && !/全面改触屏|绣片统统收进库房/.test(verbose)) {
+    errors.push('啰嗦版宜以尚未接受的「全面改触屏」或过强撤展命令开场');
   }
 
   if (verbose && !verbose.includes(LESSON41_SIDE_SNIPPET)) {
-    errors.push('啰嗦版宜含桂花藕粉特价旁支');
+    errors.push('啰嗦版宜含硒鼓申报旁支');
   }
 
   const compareNotesBlob = text.includes('compareNotes')
@@ -13875,20 +13897,24 @@ export function validateLesson41Content(text, root = process.cwd()) {
     errors.push('CaseCompare 结构版应正好三条并列理由');
   }
 
-  if (caseBlock && /title:\s*'[^']*绿豆汤|title:\s*'[^']*藕粉/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
-    errors.push('结构版不得把绿豆汤或藕粉旁支升格为一条理由');
+  if (caseBlock && /title:\s*'[^']*硒鼓|title:\s*'[^']*乌龙/.test(text.slice(text.indexOf('reasons'), text.indexOf('compareNotes')))) {
+    errors.push('结构版不得把硒鼓申报或茶水口味旁支升格为一条理由');
   }
 
   if (
-    /年会抽奖|捐步|Kafka|RabbitMQ|MT940|ISO 20022|主轴振动|订单履约|跨境商户结算|机加车间/.test(
+    /年会抽奖|捐步|Kafka|RabbitMQ|MT940|ISO 20022|主轴振动|订单履约|跨境商户结算|机加车间|血液中心|血小板|固定冷藏班线/.test(
       caseBlock,
     )
   ) {
     errors.push('本课主案例不宜重复第8、17、38–40课等已用场景');
   }
 
-  if (!/血液中心|血小板|固定冷藏班线|快递即时单/.test(caseBlock)) {
-    errors.push('主案例宜使用血液中心血小板夜间跨市运输场景');
+  if (!/非遗馆|实体绣片|互动屏/.test(caseBlock)) {
+    errors.push('主案例宜使用市非遗馆临街橱窗绣片与互动屏场景');
+  }
+
+  if (caseBlock && /技术验证：|路证验证：|医院交接：|成本与同事感知：/.test(caseBlock)) {
+    errors.push('理由标题不宜沿用第40课验证/交接/成本三栏标签');
   }
 
   if (caseBlock && /预算与合规：|同事偏好：|营运节奏：/.test(caseBlock)) {
@@ -13906,12 +13932,12 @@ export function validateLesson41Content(text, root = process.cwd()) {
     : '';
 
   const bannedMicroScenes =
-    /绿色食堂|MT940|ISO 20022|年会抽奖|捐步|消防演练|Kafka|RabbitMQ|订单履约|主轴振动|OTA|供热|SCADA|OPC|跨境商户|机加车间|血小板夜间只走/;
+    /绿色食堂|MT940|ISO 20022|年会抽奖|捐步|消防演练|Kafka|RabbitMQ|订单履约|主轴振动|OTA|供热|SCADA|OPC|跨境商户|机加车间|雷电预警|算法自动触发|气象台|血小板|绣片入库|全面改触屏/;
   if (microBlock && bannedMicroScenes.test(microBlock)) {
     errors.push('MicroExercise 题干不应重复本课主案例或第8/39/40课模板场景');
   }
-  if (microBlock && !/雷电预警|短信模板|算法自动|气象台/.test(microBlock)) {
-    errors.push('MicroExercise 宜用市气象台雷电预警短信签发场景');
+  if (microBlock && !/自然教育|AR|昆虫图鉴|郊野公园/.test(microBlock)) {
+    errors.push('MicroExercise 宜用郊野公园自然教育站图鉴与 AR 试讲场景');
   }
 
   if (microBlock) {
@@ -13919,16 +13945,19 @@ export function validateLesson41Content(text, root = process.cwd()) {
     if (optionB && !/情景|变化|问题/.test(optionB)) {
       errors.push('MicroExercise B 应体现情景→变化→问题路径');
     }
-    if (optionB && !/不宜|还不|原创教学建议|人工/.test(optionB)) {
-      errors.push('MicroExercise B 答案应与事实强度相符（谨慎）');
+    if (optionB && !/不宜|还不|原创教学建议|据说|好像/.test(optionB)) {
+      errors.push('MicroExercise B 答案应与事实强度相符（谨慎），并保留不确定词');
+    }
+    if (optionB && /界面好像还没法务过目前|未过前/.test(optionB)) {
+      errors.push('MicroExercise B 不宜出现粘连病句或「未过前」类别扭表述');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionA && !/必须全面|一律自动|先下线|停人工/.test(optionA)) {
+    if (optionA && !/只许|全面停|一律/.test(optionA)) {
       errors.push('MicroExercise A 宜示范跳过稳定起点或在缺口前过强上线');
     }
     const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionC && /共享盘|新型喷淋|消防演练签字表/.test(optionC)) {
-      errors.push('MicroExercise C 不宜复用第8课「设备参数+共享盘」选项模板');
+    if (optionC && /附录有十二页|第三套还是第四套|档案科还没贴标签|共享盘/.test(optionC)) {
+      errors.push('MicroExercise C 不宜复用第40/8课「附录页数+版本编号」选项模板');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
     if (explanation && !/决策问题|情景|变化/.test(explanation)) {
@@ -14000,8 +14029,11 @@ export function validateLesson41Diagram(root, lessonText = '') {
     return errors;
   }
 
-  if (!/应用|情景|问题/.test(diagram.caption ?? '')) {
-    errors.push('图注应点明应用练习的情景—问题结构');
+  if (!/应用练习：|情景|问题/.test(diagram.caption ?? '')) {
+    errors.push('图注应以「应用练习：」点明情景—问题结构');
+  }
+  if (/应用练习第\s*8\s*课/.test(diagram.caption ?? '')) {
+    errors.push('图注不宜写「应用练习第8课」类课次编号');
   }
   if (/面向编辑|内部提示/.test(diagram.caption ?? '')) {
     errors.push('图注不宜写面向编辑的内部提示词');
@@ -14019,7 +14051,7 @@ export function validateLesson41Diagram(root, lessonText = '') {
   if (topText !== LESSON41_DIAGRAM_TOP) {
     errors.push('图顶层应与 LESSON41_DIAGRAM_TOP 逐字一致');
   }
-  if (!/班线|快递/.test(topText) || !/不宜|对照试运|默认/.test(topText)) {
+  if (!/绣片|互动屏/.test(topText) || !/不宜|试播|延续/.test(topText)) {
     errors.push('图顶层应是回答问题后的顶端答案，不宜只写「有一个问题」');
   }
 
@@ -14047,7 +14079,7 @@ export function validateLesson41Diagram(root, lessonText = '') {
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
   if (facts.length !== 6) {
-    errors.push('图底层应含血液中心运输案例六条事实');
+    errors.push('图底层应含非遗馆橱窗案例六条事实');
   }
 
   for (const snippet of LESSON41_FACT_SNIPPETS) {
@@ -14057,12 +14089,12 @@ export function validateLesson41Diagram(root, lessonText = '') {
   }
 
   const expectedSupports = {
-    f1: 'r1',
-    f2: 'r1',
-    f3: 'r2',
-    f4: 'r3',
-    f5: 'r3',
-    f6: 'r1',
+    f1: 'r3',
+    f2: 'r2',
+    f3: 'r1',
+    f4: 'r1',
+    f5: 'r2',
+    f6: 'r3',
   };
   for (const f of facts) {
     if (!f.supports || !reasonIds.has(f.supports)) {
@@ -14075,21 +14107,24 @@ export function validateLesson41Diagram(root, lessonText = '') {
 
   const r1Facts = facts.filter((f) => f.supports === 'r1');
   if (
-    !r1Facts.some((f) => /试用只覆盖两个工作日上午/.test(f.text))
-    || !r1Facts.some((f) => /runbook|回滚/.test(f.text))
+    !r1Facts.some((f) => /肖像授权|授权书据说/.test(f.text))
+    || !r1Facts.some((f) => /消防疏散示意图/.test(f.text))
   ) {
-    errors.push('路证验证组应含试用时段偏窄与 runbook 回滚类事实');
+    errors.push('合规手续组应含肖像授权与消防示意图类事实');
   }
   const r2Facts = facts.filter((f) => f.supports === 'r2');
-  if (!r2Facts.some((f) => /签章栏|交接单/.test(f.text))) {
-    errors.push('医院交接组应含交接单签章栏类事实');
+  if (
+    !r2Facts.some((f) => /周末预览只办过两场/.test(f.text))
+    || !r2Facts.some((f) => /财产险科目好像/.test(f.text))
+  ) {
+    errors.push('预览与保险组应含两场预览与财产险科目类事实');
   }
   const r3Facts = facts.filter((f) => f.supports === 'r3');
   if (
-    !r3Facts.some((f) => /附加费|预算/.test(f.text))
-    || !r3Facts.some((f) => /问卷/.test(f.text))
+    !r3Facts.some((f) => /留言簿/.test(f.text))
+    || !r3Facts.some((f) => /好像还没有正式投票/.test(f.text))
   ) {
-    errors.push('成本与感知组应含附加费预算与问卷类事实');
+    errors.push('义工意见组应含留言簿惯例与正式投票未统计类事实');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';

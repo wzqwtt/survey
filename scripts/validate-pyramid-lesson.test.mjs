@@ -3941,7 +3941,7 @@ one_liner: x
 test('validateLesson41Content rejects lesson 8 skin patterns in body', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const snippet = `原创虚构
-<CaseCompare verbose="全面停固定班线" conclusion="${'在试用只覆盖两个工作日上午、还不确定能否代表夜间高峰车况，医院交接单仍写固定班线签章栏、里程附加费预算好像还没评审，护士群也没有统一问卷的情况下，本季度仍可把固定冷藏班线当作默认夜间跨市路径，并排做快递即时单对照试运（原创教学建议：限非节假日夜班、不等于已批准对外停用班线）；不宜现在就对外宣布血小板夜间只走快递单。'}" scq={{ situation: 'x', complication: 'y', question: 'z?' }} />压轴抽奖`;
+<CaseCompare verbose="全面改触屏" conclusion="${'在学员肖像授权据说还缺十二份姓名、消防示意图版本好像还没核对是否仍合规、财产险科目好像还没列入本季度采购表的情况下，五一临街橱窗可先延续按月轮换的实体绣片，并在闭馆时段增设互动屏小样试播（原创教学建议：单日不超过三小时、不等于已批准撤下绣片）；不宜现在就对外张贴「全面改触屏、绣片入库」。'}" scq={{ situation: 'x', complication: 'y', question: 'z?' }} />压轴抽奖`;
   const errors = validateLesson41Content(snippet, root);
   assert.ok(errors.some((e) => e.includes('第8课骨架')));
 });
