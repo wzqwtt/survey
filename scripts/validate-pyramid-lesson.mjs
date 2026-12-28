@@ -14161,32 +14161,44 @@ const LESSON42_STEP_4 =
   '4. **期限与事实相称**：「两周内」等宜标明为提议期限，非对方已承诺的上线日；事实写「排期好像还要四到六周」时，不宜把两周写成能完成全部联调。课里示范的具体期限与试点规模为**原创教学建议**，并非书中规则，也不是由事实推出的唯一方案。';
 
 const LESSON42_CONCLUSION =
-  '在超低温保存袋读写、探头电池续航与断电备用方案、经费审批节点都还不明朗前，建议先核对条件，并在十个工作日内（提议期限，非已承诺上线日）由信息科、后勤与采购书面列出联调缺口与审批节点清单；待针对性试连、断电演练书面记录与经费路径明确后再启动春节高峰周限定并排试点（完整试运行自实际开工起算），保留双人纸质温控表兜底；草案要求不等于正式质控授权；不宜现在就宣布春节起全部交接点只认蓝牙上传。';
+  '在还没对照 DBA 慢查询台账核对完从库延迟根因、runbook 是否收录重跑脚本还不确定、SLA 邮件是否构成正式变更还不确定前，建议先别承诺下月起全面按区域拆文件导出；由 SRE 与 DBA 在 72 小时内（提议期限，非已承诺修复日）交付卡滞时间线与未核实项清单，由值班组长登记 runbook 与共享盘脚本的缺口条目，由联络人向财务运营说明周一 06:12 实际交付与采购冻结、投票样本都还不确定的情况。';
 
 const LESSON42_DIAGRAM_TOP = LESSON42_CONCLUSION;
 
 const LESSON42_REASON_TITLES = [
-  '核对条件与排期：十个工作日内（提议期限）由信息科、后勤与采购确认试连排期、断电备用能否满足当前值班手册草案要求（草案不等于正式授权）与采购节点，输出缺口清单。',
-  '摸清意愿：启动限定试点前向当班护士发简短问询，在定稿规则前确认能否接受取消纸质表当场划线。',
-  '限定并排试点：上述条件满足后，春节高峰周蓝牙上传与纸质签字并排试运行满四周（自实际开工起算），保留纸质温控表兜底。',
+  '时间线与根因待定项：SRE 与 DBA 在 72 小时内（提议期限）整理上周五批次卡滞、重启与周一完成时刻，并对照慢查询台账列出还没核对完的可能原因。',
+  '手册与脚本归属：值班组长在 runbook 收录状态还不确定时，组织双人把共享盘重跑脚本与现行手册逐步对照，把缺口写成可指派条目。',
+  '对外交付说明：联络人在 SLA 邮件是否构成正式变更还不确定前，向财务运营发一页周一 06:12 实际交付与「周一 08:00 前」期望的时差，并写明投票样本与预算冻结都还不确定，不承诺下月起按区域拆文件。',
 ];
 
 const LESSON42_SIDE_SNIPPET =
-  '茶水间电水壶除垢粉申购单周五截止，与标本交接记录形态无关。';
+  '行政提醒本楼消防通道不要堆纸箱，与导出链路无关。';
 
 const LESSON42_FACT_SNIPPETS = [
-  '三年来每个班次血液标本交接都在纸质温控表上双人签字，上月质控抽查对该表未见重大异议。',
-  '信息科演示过蓝牙探针对接标本库温湿度看板，但只联调过一个冷藏柜，超低温保存袋读写好像还没试，还不确定能否覆盖全部交接点。',
-  '后勤说探头电池续航据说还要实测一轮，断电备用方案好像还没写入值班手册，还不确定。',
-  '有的护士习惯纸质表当场划线，也有人愿意用手机确认曲线，口头反馈好像还没汇总成表，还不确定。',
-  '采购科收到探头批量报价，但经费审批节点好像还要跨两次会，不一定春节前能走完。',
-  '高峰预测表写春节期间人流量可能上升，但去年春节样本据说只有四个全天班次，还不确定能否代表今年排班。',
+  '过去四个季度，企业客户账单 CSV 都在周日 02:00 定时任务跑完，若超过四小时未结束才 paging on-call；上季度容量评审未把这条链路标红。',
+  '上周五 02:11 任务在处理「华东区大客户包」时卡在约 78%，on-call 按手册重启过一次，任务周一 06:12 才结束；事后初稿里写可能跟从库延迟与表锁有关，还没对照 DBA 慢查询台账核对完，还不确定。',
+  '共享盘上有一份临时重跑脚本，作者好像是去年离职同事，runbook 里有没有收录还不确定。',
+  '财务希望今后周一 08:00 前文件一定进共享盘；法务转发过一封 SLA 补充说明邮件，是否算正式放宽交付时点还不确定。',
+  '后端群里有人提议按区域拆文件，有人坚持单文件对账；周三快捷投票 9 人参与，编制大约 40 人，还不确定能不能代表整体意见。',
+  '只读从库扩容报价在采购系统里，但听说本财年预算冻结要等委员会排期，还不确定何时解冻。',
+];
+
+/** @type {string[]} 第 9 课行动标题与句式禁用 */
+const LESSON42_BANNED_LESSON9_SKIN = [
+  '核对条件与排期',
+  '摸清意愿',
+  '限定并排试点',
+  '都还不明朗前，建议先核对条件',
+  '保留前台登记',
+  '工牌读头',
+  '三楼会议室',
+  '前台登记领钥匙',
 ];
 
 const LESSON42_BANNED_SKIN_PATTERNS = [
-  '三楼会议室',
-  '前台登记领钥匙',
-  '工牌读头',
+  '献血屋',
+  '蓝牙探针',
+  '纸质温控表',
   'MT940',
   'ISO 20022',
   '实体绣片',
@@ -14320,7 +14332,13 @@ export function validateLesson42Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON42_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留献血屋温控案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留账单导出复盘案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON42_BANNED_LESSON9_SKIN) {
+    if (text.includes(banned)) {
+      errors.push(`第42课不宜套用第9课行动标题或句式：「${banned.slice(0, 12)}…」`);
     }
   }
 
@@ -14361,16 +14379,20 @@ export function validateLesson42Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/建议考虑|关于献血屋温控/.test(verbose)) {
-    errors.push('啰嗦版宜以题目式标题或「建议考虑」式空话开场');
+  if (verbose && !/关于企业账单|加强跨团队协同/.test(verbose)) {
+    errors.push('啰嗦版宜以题目式标题或口号式「加强协同」开场');
   }
 
-  if (verbose && !/只认蓝牙|纸质.*作废|统统作废/.test(verbose)) {
-    errors.push('啰嗦版宜示范在条件未清前升格为全面换装命令');
+  if (verbose && !/全面按区域拆文件|单文件导出作废/.test(verbose)) {
+    errors.push('啰嗦版宜示范在条件未清前升格为全面拆文件命令');
   }
 
   if (verbose && !verbose.includes(LESSON42_SIDE_SNIPPET)) {
-    errors.push('啰嗦版宜含除垢粉旁支');
+    errors.push('啰嗦版宜含消防通道旁支');
+  }
+
+  if (structuredConclusion && /草案要求|正式质控授权/.test(structuredConclusion)) {
+    errors.push('结构版不得引入啰嗦版未出现的「草案/授权」类概念');
   }
 
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -14379,15 +14401,17 @@ export function validateLesson42Content(text, root = process.cwd()) {
       errors.push(`结构版行动标题应与图解一致：「${title.slice(0, 20)}…」`);
     }
   }
-  const actionReasons = reasonTitles.filter((t) => /核对|摸清意愿|限定并排试点/.test(t));
-  if (actionReasons.length !== 3) {
-    errors.push('CaseCompare 结构版应有三条并列行动（核对排期、摸底意愿、限定试点等）');
+  const caseReasonTitles = reasonTitles.filter((t) =>
+    /时间线与根因|手册与脚本|对外交付/.test(t),
+  );
+  if (caseReasonTitles.length !== 3) {
+    errors.push('CaseCompare 结构版应有三条与本场景匹配的并列行动');
   }
 
-  const pilotIdx = reasonTitles.findIndex((t) => /试点|并排试运行/.test(t));
-  const willIdx = reasonTitles.findIndex((t) => /意愿|问询/.test(t));
-  if (pilotIdx >= 0 && willIdx >= 0 && willIdx > pilotIdx) {
-    errors.push('摸清意愿类行动宜排在限定试点之前');
+  const manualIdx = reasonTitles.findIndex((t) => /手册与脚本/.test(t));
+  const deliveryIdx = reasonTitles.findIndex((t) => /对外交付/.test(t));
+  if (manualIdx >= 0 && deliveryIdx >= 0 && manualIdx > deliveryIdx) {
+    errors.push('手册与脚本归属行动宜排在外部交付说明之前');
   }
 
   if (!/同一批事实|不确定/.test(text)) {
@@ -14406,12 +14430,12 @@ export function validateLesson42Content(text, root = process.cwd()) {
     text.includes('reasons={')
       ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
       : '';
-  if (reasonsBlob && /title:\s*'[^']*除垢/.test(reasonsBlob)) {
-    errors.push('结构版不得把除垢粉旁支升格为一条并列行动');
+  if (reasonsBlob && /title:\s*'[^']*消防通道|纸箱/.test(reasonsBlob)) {
+    errors.push('结构版不得把消防通道旁支升格为一条并列行动');
   }
 
-  if (!/献血屋|蓝牙探针|纸质温控/.test(caseBlock)) {
-    errors.push('主案例宜使用社区献血屋蓝牙温控记录场景');
+  if (!/企业账单 CSV|SRE|runbook/.test(caseBlock)) {
+    errors.push('主案例宜使用订阅计费平台账单导出复盘场景');
   }
 
   errors.push(...validateLesson42Diagram(root, text));
@@ -14425,25 +14449,32 @@ export function validateLesson42Content(text, root = process.cwd()) {
     : '';
 
   const bannedMicroScenes =
-    /献血屋|蓝牙探针|纸质温控|三楼会议室|工牌自助|MT940|绣片|互动屏|四季布料角|客户演示会|主轴振动/;
+    /企业账单 CSV|华东区大客户包|runbook 里有没有收录|三楼会议室|工牌自助|MT940|绣片|互动屏|儿童馆|扫码闸机|客户演示会/;
   if (microBlock && bannedMicroScenes.test(microBlock)) {
     errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
   }
-  if (microBlock && !/儿童馆|扫码闸机|小讲解员/.test(microBlock)) {
-    errors.push('MicroExercise 宜使用市儿童馆周末小讲解员扫码签到场景');
+  if (microBlock && !/城燃|表具补气|缴费咨询|呼叫中心/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用城燃呼叫中心错分工单场景');
+  }
+
+  if (microBlock) {
+    const microOptionsOnly = microBlock.replace(/explanation="[^"]*"/, '');
+    if (/都还不明朗前，建议先保留|行动：/.test(microOptionsOnly)) {
+      errors.push('MicroExercise 不宜复用第9课选项句式（明朗前保留主流程或「行动：」分行）');
+    }
   }
 
   if (microBlock) {
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/行动|提议期限|一周|三天|试跑|并排/.test(optionB)) {
-      errors.push('MicroExercise B 应写出能推动行动的并列步骤');
+    if (optionB && !/总建议|交付物|五个工作日|班长/.test(optionB)) {
+      errors.push('MicroExercise B 应写出总建议与可核验交付物');
     }
-    if (optionB && !/还不|不明朗|先保留|再定/.test(optionB)) {
+    if (optionB && !/还不|不建议|全面人工复核/.test(optionB)) {
       errors.push('MicroExercise B 答案应与事实强度相符（谨慎）');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionA && !/关于|建议研究|全面|一律/.test(optionA)) {
-      errors.push('MicroExercise A 宜体现建议含糊或过强');
+    if (optionA && !/加强沟通|压实责任|全面人工复核|杜绝/.test(optionA)) {
+      errors.push('MicroExercise A 宜体现口号式或过强升格');
     }
     const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
     if (optionC && /总建议|行动：/.test(optionC)) {
@@ -14531,8 +14562,14 @@ export function validateLesson42Diagram(root, lessonText = '') {
   if (topText !== LESSON42_DIAGRAM_TOP) {
     errors.push('图顶层应与 LESSON42_DIAGRAM_TOP 逐字一致');
   }
-  if (!/试点|并排|保留|不宜|核对|缺口/.test(topText) || !/蓝牙|温控|献血/.test(topText)) {
-    errors.push('图顶层应是可执行的总建议（含核对、试点/保留兜底与不宜全面切换）');
+  if (
+    !/72 小时|提议期限|别承诺|交付|缺口/.test(topText)
+    || !/runbook|账单|拆文件/.test(topText)
+  ) {
+    errors.push('图顶层应是可执行的总建议（含分工、交付物与不宜全面拆文件）');
+  }
+  if (/核对条件与排期|摸清意愿/.test(topText)) {
+    errors.push('图顶层不宜套用第9课行动标题句式');
   }
 
   const middle = diagram.levels?.find((l) => l.layer === 'middle');
@@ -14559,7 +14596,7 @@ export function validateLesson42Diagram(root, lessonText = '') {
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
   if (facts.length !== 6) {
-    errors.push('图底层应含献血屋温控案例六条事实');
+    errors.push('图底层应含账单导出复盘案例六条事实');
   }
 
   for (const snippet of LESSON42_FACT_SNIPPETS) {
@@ -14569,12 +14606,12 @@ export function validateLesson42Diagram(root, lessonText = '') {
   }
 
   const expectedSupports = {
-    f1: 'r3',
-    f2: 'r3',
-    f3: 'r1',
-    f4: 'r1',
-    f5: 'r2',
-    f6: 'r1',
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r3',
+    f5: 'r3',
+    f6: 'r3',
   };
   for (const f of facts) {
     if (!f.supports || !actionIds.has(f.supports)) {
@@ -14585,36 +14622,36 @@ export function validateLesson42Diagram(root, lessonText = '') {
     }
   }
 
-  const verifyId = actionItems.find((i) => /核对|排期|信息科/.test(i.text ?? ''))?.id;
-  const pilotId = actionItems.find((i) => /限定并排试点|并排试运行/.test(i.text ?? ''))?.id;
-  const willId = actionItems.find((i) => /摸清意愿|问询/.test(i.text ?? ''))?.id;
-  if (willId && pilotId) {
-    const willPos = actionItems.indexOf(actionItems.find((i) => i.id === willId));
-    const pilotPos = actionItems.indexOf(actionItems.find((i) => i.id === pilotId));
-    if (willPos > pilotPos) {
-      errors.push('图中摸清意愿行动宜排在限定试点之前');
+  const timelineId = actionItems.find((i) => /时间线与根因/.test(i.text ?? ''))?.id;
+  const manualId = actionItems.find((i) => /手册与脚本/.test(i.text ?? ''))?.id;
+  const deliveryId = actionItems.find((i) => /对外交付/.test(i.text ?? ''))?.id;
+  if (manualId && deliveryId) {
+    const manualPos = actionItems.indexOf(actionItems.find((i) => i.id === manualId));
+    const deliveryPos = actionItems.indexOf(actionItems.find((i) => i.id === deliveryId));
+    if (manualPos > deliveryPos) {
+      errors.push('图中手册与脚本行动宜排在外部交付说明之前');
     }
   }
-  const verifyFacts = facts.filter((f) => f.supports === verifyId);
+  const timelineFacts = facts.filter((f) => f.supports === timelineId);
   if (
-    verifyId
-    && (!verifyFacts.some((f) => /蓝牙|超低温|冷藏柜/.test(f.text))
-      || !verifyFacts.some((f) => /断电|电池|后勤/.test(f.text))
-      || !verifyFacts.some((f) => /采购|经费/.test(f.text)))
+    timelineId
+    && (!timelineFacts.some((f) => /四个季度|02:00/.test(f.text))
+      || !timelineFacts.some((f) => /78%|慢查询台账/.test(f.text)))
   ) {
-    errors.push('核对排期类行动应含蓝牙联调、断电备用与采购审批类事实');
+    errors.push('时间线行动应含批次惯例与卡滞/慢查询类事实');
   }
-  const pilotFacts = facts.filter((f) => f.supports === pilotId);
+  const manualFacts = facts.filter((f) => f.supports === manualId);
+  if (manualId && !manualFacts.some((f) => /重跑脚本|runbook/.test(f.text))) {
+    errors.push('手册与脚本行动应含共享盘脚本与 runbook 收录类事实');
+  }
+  const deliveryFacts = facts.filter((f) => f.supports === deliveryId);
   if (
-    pilotId
-    && (!pilotFacts.some((f) => /纸质温控|双人签字/.test(f.text))
-      || !pilotFacts.some((f) => /春节|高峰|排班/.test(f.text)))
+    deliveryId
+    && (!deliveryFacts.some((f) => /SLA|08:00/.test(f.text))
+      || !deliveryFacts.some((f) => /投票|拆文件/.test(f.text))
+      || !deliveryFacts.some((f) => /预算冻结|采购/.test(f.text)))
   ) {
-    errors.push('限定试点行动应含纸质惯例与春节高峰样本类事实');
-  }
-  const willFacts = facts.filter((f) => f.supports === willId);
-  if (willId && !willFacts.some((f) => /划线|手机|曲线/.test(f.text))) {
-    errors.push('摸清意愿行动应含记录偏好类事实');
+    errors.push('对外交付行动应含 SLA 时点、投票样本与预算冻结类事实');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';

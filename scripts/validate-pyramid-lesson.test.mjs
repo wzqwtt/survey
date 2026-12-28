@@ -4004,9 +4004,9 @@ one_liner: x
 test('validateLesson42Content rejects lesson 9 skin patterns in body', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const snippet = `原创虚构
-<CaseCompare verbose="三楼会议室" conclusion="${'在超低温保存袋读写、探头电池续航与断电备用方案、经费审批节点都还不明朗前，建议先核对条件，并在十个工作日内（提议期限，非已承诺上线日）由信息科、后勤与采购书面列出联调缺口与审批节点清单；待针对性试连、断电演练书面记录与经费路径明确后再启动春节高峰周限定并排试点（完整试运行自实际开工起算），保留双人纸质温控表兜底；草案要求不等于正式质控授权；不宜现在就宣布春节起全部交接点只认蓝牙上传。'}" />工牌读头`;
+<CaseCompare verbose="x" conclusion="核对条件与排期：十个工作日内由 IT 摸清意愿" />三楼会议室`;
   const errors = validateLesson42Content(snippet, root);
-  assert.ok(errors.some((e) => e.includes('前几课骨架')));
+  assert.ok(errors.some((e) => e.includes('第9课行动标题')));
 });
 
 test('validateLesson42Diagram rejects wrong fact count', () => {
