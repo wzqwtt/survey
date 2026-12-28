@@ -230,6 +230,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson41Content(text, root));
   }
 
+  if (fm?.lesson === '42') {
+    errors.push(...validateLesson42Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -14130,6 +14134,492 @@ export function validateLesson41Diagram(root, lessonText = '') {
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (caseConclusion && caseConclusion !== LESSON41_CONCLUSION) {
     errors.push('课文 conclusion 应与 LESSON41_CONCLUSION 逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON42_RECAP_LESSON41 =
+  '把第 8 课与第 40 课复习过的方法用到改稿上：用读者已接受的情景与随之出现的变化，把读者带到心里的问题前，再给出顶端答案；改完仍用原事实与原有不确定性。';
+
+const LESSON42_ONE_LINER =
+  '间隔回顾第 9 课：建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」；事实与原有不确定性保持原样。';
+
+const LESSON42_CHECK_9 =
+  '建议要写成读者能执行或能拍板的行动，而不是题目式空话或停在「建议考虑一下」。';
+
+const LESSON42_STEP_1 =
+  '1. **总建议是行动，不是题目**：写出读者能执行或能拍板的总建议，避免空泛题目或只有「建议优化一下」。';
+
+const LESSON42_STEP_2 =
+  '2. **并列项是同一层次的行动**：总建议之下列并列行动；若有先后，按可执行顺序写。不要把背景感想、旁支提醒和具体行动混在同一层。';
+
+const LESSON42_STEP_3 =
+  '3. **措辞与事实一致**：保留「可能」「好像」「还不确定」等原样不确定性；未知时应先写核对、试点、再决定，而不是假装已经能全面落地。';
+
+const LESSON42_STEP_4 =
+  '4. **期限与事实相称**：「两周内」等宜标明为提议期限，非对方已承诺的上线日；事实写「排期好像还要四到六周」时，不宜把两周写成能完成全部联调。课里示范的具体期限与试点规模为**原创教学建议**，并非书中规则，也不是由事实推出的唯一方案。';
+
+const LESSON42_CONCLUSION =
+  '在超低温保存袋读写、探头电池续航与断电备用方案、经费审批节点都还不明朗前，建议先核对条件，并在十个工作日内（提议期限，非已承诺上线日）由信息科、后勤与采购书面列出联调缺口与审批节点清单；待针对性试连、断电演练书面记录与经费路径明确后再启动春节高峰周限定并排试点（完整试运行自实际开工起算），保留双人纸质温控表兜底；草案要求不等于正式质控授权；不宜现在就宣布春节起全部交接点只认蓝牙上传。';
+
+const LESSON42_DIAGRAM_TOP = LESSON42_CONCLUSION;
+
+const LESSON42_REASON_TITLES = [
+  '核对条件与排期：十个工作日内（提议期限）由信息科、后勤与采购确认试连排期、断电备用能否满足当前值班手册草案要求（草案不等于正式授权）与采购节点，输出缺口清单。',
+  '摸清意愿：启动限定试点前向当班护士发简短问询，在定稿规则前确认能否接受取消纸质表当场划线。',
+  '限定并排试点：上述条件满足后，春节高峰周蓝牙上传与纸质签字并排试运行满四周（自实际开工起算），保留纸质温控表兜底。',
+];
+
+const LESSON42_SIDE_SNIPPET =
+  '茶水间电水壶除垢粉申购单周五截止，与标本交接记录形态无关。';
+
+const LESSON42_FACT_SNIPPETS = [
+  '三年来每个班次血液标本交接都在纸质温控表上双人签字，上月质控抽查对该表未见重大异议。',
+  '信息科演示过蓝牙探针对接标本库温湿度看板，但只联调过一个冷藏柜，超低温保存袋读写好像还没试，还不确定能否覆盖全部交接点。',
+  '后勤说探头电池续航据说还要实测一轮，断电备用方案好像还没写入值班手册，还不确定。',
+  '有的护士习惯纸质表当场划线，也有人愿意用手机确认曲线，口头反馈好像还没汇总成表，还不确定。',
+  '采购科收到探头批量报价，但经费审批节点好像还要跨两次会，不一定春节前能走完。',
+  '高峰预测表写春节期间人流量可能上升，但去年春节样本据说只有四个全天班次，还不确定能否代表今年排班。',
+];
+
+const LESSON42_BANNED_SKIN_PATTERNS = [
+  '三楼会议室',
+  '前台登记领钥匙',
+  '工牌读头',
+  'MT940',
+  'ISO 20022',
+  '实体绣片',
+  '互动屏',
+  '四季布料角',
+  '樟木丸',
+];
+
+const LESSON42_BANNED_FACT_PATTERNS = [
+  '主轴振动',
+  'OTA 自学习',
+  'Kafka',
+  'RabbitMQ',
+  '邻里文化节',
+  '捐步',
+  '年会抽奖',
+];
+
+/**
+ * Lesson 42 semantics: interval review — recommendations provoke action (lesson 9).
+ */
+export function validateLesson42Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第42课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON42_RECAP_LESSON41) || !/上一课.*第\s*41\s*课.*我们练过/.test(text)) {
+    errors.push('上节回顾应与规定的第41课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|间隔回顾第\s*9\s*课|间隔复习/.test(text)) {
+    errors.push('应写明本节是间隔复习：回顾第9课建议写得能推动行动');
+  }
+
+  if (!/间隔复习|不是新原理课/.test(text)) {
+    errors.push('应写明本课是间隔复习，不是新原理课');
+  }
+
+  if (!/不是应用改稿课/.test(text)) {
+    errors.push('应写明本课不是应用改稿课');
+  }
+
+  if (!/不整篇重讲第\s*9\s*课/.test(text)) {
+    errors.push('应写明不整篇重讲第9课');
+  }
+
+  if (!/第\s*8\s*课|第\s*40\s*课|第\s*41\s*课/.test(text)) {
+    errors.push('应区分第8、40、41课情景引言，不把 SCQ 或应用改稿当作本课核心');
+  }
+
+  if (!/第\s*11\s*课/.test(text) || !/第\s*38\s*课/.test(text) || !/第\s*39\s*课/.test(text)) {
+    errors.push('应区分第11、38、39课界定问题，不把动笔前界定本文要回答的问题当作本课核心');
+  }
+
+  if (!/第\s*4\s*课|第\s*36/.test(text)) {
+    errors.push('应区分第4/36–37课读者心里的问题，不把顶端对准读者问题当作本课核心');
+  }
+
+  if (!/不把第\s*7、12、13\s*课|不把第\s*7\s*、\s*12\s*、\s*13\s*课/.test(text)) {
+    errors.push('应写明不把第7、12、13课及第34、35课三项检查串起来整篇重讲');
+  }
+
+  if (!/第\s*16\s*课/.test(text)) {
+    errors.push('应点明第16课曾串联第8、9、11课，本课只单独回顾第9课');
+  }
+
+  if (!/How to Deal with Action Ideas|provoke action|lead to change/i.test(text)) {
+    errors.push('应引用课程页 How to Deal with Action Ideas 及 provoke action / lead to change');
+  }
+
+  if (!text.includes(LESSON42_CHECK_9)) {
+    errors.push('第9课要点表述应与已上线课文逐字一致');
+  }
+
+  if (!text.includes(LESSON42_STEP_1)) {
+    errors.push('教学设计第1条应与第9课逐字一致');
+  }
+  if (!text.includes(LESSON42_STEP_2)) {
+    errors.push('教学设计第2条应与第9课逐字一致');
+  }
+  if (!text.includes(LESSON42_STEP_3)) {
+    errors.push('教学设计第3条应与第9课逐字一致');
+  }
+  if (!text.includes(LESSON42_STEP_4)) {
+    errors.push('教学设计第4条应与第9课逐字一致');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('四步与串联顺序应标明为教学设计');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明间隔复习顺序是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/先写出可执行的总建议/.test(text)) {
+    errors.push('正文应写明教学设计第一步：先写出可执行的总建议');
+  }
+  if (!/再列同一层次的并列行动/.test(text)) {
+    errors.push('正文应写明教学设计第二步：再列同一层次的并列行动');
+  }
+  if (!/最后才挂事实/.test(text)) {
+    errors.push('正文应写明教学设计第三步：最后才挂事实且措辞保持原样');
+  }
+
+  if (!/推动行动|能推动行动/.test(text)) {
+    errors.push('应点明本课复习「建议写得能推动行动」');
+  }
+
+  if (!/不说结论|先说结论|总建议/.test(text)) {
+    errors.push('应点明问题清楚后仍先说结论（总建议），与第1课一致');
+  }
+
+  if (!/不先展示 SCQ|不以情景引言为重点/.test(text)) {
+    errors.push('应写明本课不先展示 SCQ，不以情景引言为复习核心');
+  }
+
+  if (!/不提前写尚未定稿/.test(text)) {
+    errors.push('应写明不提前写尚未定稿的下一课内容');
+  }
+
+  if (/下一课拟练|第\s*43\s*课[：:]/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
+  }
+
+  if (!/^sidebar_position:\s*43$/m.test(text)) {
+    errors.push('sidebar_position 应为 43');
+  }
+
+  for (const snippet of LESSON42_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留献血屋温控案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON42_BANNED_SKIN_PATTERNS) {
+    if (text.includes(banned)) {
+      errors.push(`第42课主案例不宜套用前几课骨架：「${banned.slice(0, 12)}…」`);
+    }
+  }
+
+  for (const banned of LESSON42_BANNED_FACT_PATTERNS) {
+    if (text.includes(banned)) {
+      errors.push(`第42课事实不宜套用其他课案例：「${banned.slice(0, 12)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定', '据说'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (caseBlock && /scq=\{\{/.test(caseBlock)) {
+    errors.push('本课 CaseCompare 可不使用 scq；间隔复习第9课不宜用 scq 属性');
+  }
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON42_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON42_CONCLUSION）');
+  }
+
+  if (structuredConclusion && /建议考虑|关于.*的一些想法|可以再议/.test(structuredConclusion)) {
+    errors.push('结构版总建议应是可执行行动，不宜停在「建议考虑」式空话');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/建议考虑|关于献血屋温控/.test(verbose)) {
+    errors.push('啰嗦版宜以题目式标题或「建议考虑」式空话开场');
+  }
+
+  if (verbose && !/只认蓝牙|纸质.*作废|统统作废/.test(verbose)) {
+    errors.push('啰嗦版宜示范在条件未清前升格为全面换装命令');
+  }
+
+  if (verbose && !verbose.includes(LESSON42_SIDE_SNIPPET)) {
+    errors.push('啰嗦版宜含除垢粉旁支');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON42_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版行动标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  const actionReasons = reasonTitles.filter((t) => /核对|摸清意愿|限定并排试点/.test(t));
+  if (actionReasons.length !== 3) {
+    errors.push('CaseCompare 结构版应有三条并列行动（核对排期、摸底意愿、限定试点等）');
+  }
+
+  const pilotIdx = reasonTitles.findIndex((t) => /试点|并排试运行/.test(t));
+  const willIdx = reasonTitles.findIndex((t) => /意愿|问询/.test(t));
+  if (pilotIdx >= 0 && willIdx >= 0 && willIdx > pilotIdx) {
+    errors.push('摸清意愿类行动宜排在限定试点之前');
+  }
+
+  if (!/同一批事实|不确定/.test(text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/推动行动|可执行|并列行动/.test(text)) {
+    errors.push('compareNotes 或正文应点明差别在建议是否写得能推动行动');
+  }
+
+  if (caseBlock && !/原创教学建议|并非.*唯一方案/.test(text)) {
+    errors.push('结构版示范中的特定期限或试点规模宜标明为原创教学建议');
+  }
+
+  const reasonsBlob =
+    text.includes('reasons={')
+      ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
+      : '';
+  if (reasonsBlob && /title:\s*'[^']*除垢/.test(reasonsBlob)) {
+    errors.push('结构版不得把除垢粉旁支升格为一条并列行动');
+  }
+
+  if (!/献血屋|蓝牙探针|纸质温控/.test(caseBlock)) {
+    errors.push('主案例宜使用社区献血屋蓝牙温控记录场景');
+  }
+
+  errors.push(...validateLesson42Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  const bannedMicroScenes =
+    /献血屋|蓝牙探针|纸质温控|三楼会议室|工牌自助|MT940|绣片|互动屏|四季布料角|客户演示会|主轴振动/;
+  if (microBlock && bannedMicroScenes.test(microBlock)) {
+    errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
+  }
+  if (microBlock && !/儿童馆|扫码闸机|小讲解员/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用市儿童馆周末小讲解员扫码签到场景');
+  }
+
+  if (microBlock) {
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/行动|提议期限|一周|三天|试跑|并排/.test(optionB)) {
+      errors.push('MicroExercise B 应写出能推动行动的并列步骤');
+    }
+    if (optionB && !/还不|不明朗|先保留|再定/.test(optionB)) {
+      errors.push('MicroExercise B 答案应与事实强度相符（谨慎）');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/关于|建议研究|全面|一律/.test(optionA)) {
+      errors.push('MicroExercise A 宜体现建议含糊或过强');
+    }
+    const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionC && /总建议|行动：/.test(optionC)) {
+      errors.push('MicroExercise C 宜只有背景、无可执行建议');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/推动行动|可执行|并列/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明是否能推动行动');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON42_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第42课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-28"/.test(text) || !/^date:\s*2026-12-28$/m.test(text)) {
+    errors.push('日期应为 2026-12-28（front matter 与 LessonChrome）');
+  }
+
+  if (/p\.\s*\d+|第\s*\d+\s*页|页码\s*\d+/.test(text)) {
+    errors.push('不应编造具体引语页码');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l42 = roadmap.lessons?.find((l) => l.lesson === 42);
+      if (!l42 || l42.title !== '间隔复习：建议要写得能推动行动') {
+        errors.push('路线图应有第 42 课「间隔复习：建议要写得能推动行动」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 42 diagram: top = actionable recommendation; middle = parallel actions; facts align.
+ */
+export function validateLesson42Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-42-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-42-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-42-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/间隔回顾|推动行动|并列行动|可执行/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明间隔回顾第9课建议写得能推动行动');
+  }
+  if (/面向编辑|内部提示/.test(diagram.caption ?? '')) {
+    errors.push('图注不宜写面向编辑的内部提示词');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON42_DIAGRAM_TOP) {
+    errors.push('图顶层应与 LESSON42_DIAGRAM_TOP 逐字一致');
+  }
+  if (!/试点|并排|保留|不宜|核对|缺口/.test(topText) || !/蓝牙|温控|献血/.test(topText)) {
+    errors.push('图顶层应是可执行的总建议（含核对、试点/保留兜底与不宜全面切换）');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (/^情景$|^变化$|^问题$/.test(middle.label ?? '')) {
+    errors.push('图的中层不宜仅用情景/变化/问题类别词');
+  }
+
+  const actionItems = middle.items ?? [];
+  const actionIds = new Set(actionItems.map((i) => i.id));
+  if (actionItems.length !== 3) {
+    errors.push('图的中层应正好三条并列行动');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = actionItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON42_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与行动标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含献血屋温控案例六条事实');
+  }
+
+  for (const snippet of LESSON42_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r3',
+    f2: 'r3',
+    f3: 'r1',
+    f4: 'r1',
+    f5: 'r2',
+    f6: 'r1',
+  };
+  for (const f of facts) {
+    if (!f.supports || !actionIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效行动 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}`);
+    }
+  }
+
+  const verifyId = actionItems.find((i) => /核对|排期|信息科/.test(i.text ?? ''))?.id;
+  const pilotId = actionItems.find((i) => /限定并排试点|并排试运行/.test(i.text ?? ''))?.id;
+  const willId = actionItems.find((i) => /摸清意愿|问询/.test(i.text ?? ''))?.id;
+  if (willId && pilotId) {
+    const willPos = actionItems.indexOf(actionItems.find((i) => i.id === willId));
+    const pilotPos = actionItems.indexOf(actionItems.find((i) => i.id === pilotId));
+    if (willPos > pilotPos) {
+      errors.push('图中摸清意愿行动宜排在限定试点之前');
+    }
+  }
+  const verifyFacts = facts.filter((f) => f.supports === verifyId);
+  if (
+    verifyId
+    && (!verifyFacts.some((f) => /蓝牙|超低温|冷藏柜/.test(f.text))
+      || !verifyFacts.some((f) => /断电|电池|后勤/.test(f.text))
+      || !verifyFacts.some((f) => /采购|经费/.test(f.text)))
+  ) {
+    errors.push('核对排期类行动应含蓝牙联调、断电备用与采购审批类事实');
+  }
+  const pilotFacts = facts.filter((f) => f.supports === pilotId);
+  if (
+    pilotId
+    && (!pilotFacts.some((f) => /纸质温控|双人签字/.test(f.text))
+      || !pilotFacts.some((f) => /春节|高峰|排班/.test(f.text)))
+  ) {
+    errors.push('限定试点行动应含纸质惯例与春节高峰样本类事实');
+  }
+  const willFacts = facts.filter((f) => f.supports === willId);
+  if (willId && !willFacts.some((f) => /划线|手机|曲线/.test(f.text))) {
+    errors.push('摸清意愿行动应含记录偏好类事实');
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON42_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON42_CONCLUSION 逐字一致');
   }
 
   return errors;

@@ -82,6 +82,8 @@ import {
   validateLesson40Diagram,
   validateLesson41Content,
   validateLesson41Diagram,
+  validateLesson42Content,
+  validateLesson42Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -3976,6 +3978,67 @@ test('validateLessonFile accepts lesson 41 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-27-lesson-41.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson42Content requires fictional label', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 42
+sidebar_position: 43
+date: 2026-12-28
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson42Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson42Content rejects lesson 9 skin patterns in body', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const snippet = `原创虚构
+<CaseCompare verbose="三楼会议室" conclusion="${'在超低温保存袋读写、探头电池续航与断电备用方案、经费审批节点都还不明朗前，建议先核对条件，并在十个工作日内（提议期限，非已承诺上线日）由信息科、后勤与采购书面列出联调缺口与审批节点清单；待针对性试连、断电演练书面记录与经费路径明确后再启动春节高峰周限定并排试点（完整试运行自实际开工起算），保留双人纸质温控表兜底；草案要求不等于正式质控授权；不宜现在就宣布春节起全部交接点只认蓝牙上传。'}" />工牌读头`;
+  const errors = validateLesson42Content(snippet, root);
+  assert.ok(errors.some((e) => e.includes('前几课骨架')));
+});
+
+test('validateLesson42Diagram rejects wrong fact count', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-42-diagram.json'))
+    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-42-diagram.json'), 'utf8')
+    : null;
+  if (!backup) {
+    return;
+  }
+  fs.writeFileSync(
+    path.join(diagramPath, 'pyramid-lesson-42-diagram.json'),
+    JSON.stringify({
+      caption: '间隔回顾 推动行动 并列行动 虚构',
+      levels: [
+        {layer: 'top', label: '顶端', items: [{id: 's1', text: 'x'}]},
+        {layer: 'middle', items: [{id: 'r1', text: 'a'}, {id: 'r2', text: 'b'}, {id: 'r3', text: 'c'}]},
+        {layer: 'bottom', id: 'facts', items: [{id: 'f1', supports: 'r1', text: 'one'}]},
+      ],
+    }),
+  );
+  const errors = validateLesson42Diagram(root);
+  assert.ok(errors.some((e) => e.includes('六条事实')));
+  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-42-diagram.json'), backup);
+});
+
+test('validateLessonFile accepts lesson 42 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-28-lesson-42.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
