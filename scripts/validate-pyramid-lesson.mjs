@@ -14681,25 +14681,25 @@ const LESSON43_ONE_LINER =
   '把第 9 课与第 42 课复习过的「建议要写得能推动行动」用到改稿上：把总建议与并列行动写清楚，让读者知道下一步做什么；改完仍用原事实与原有不确定性。';
 
 const LESSON43_CONCLUSION =
-  '建议本轮 A-17 试产先落实以下三项行动。炉温曲线存档与钢网验收记录还没核对完，还不确定。MES 放宽备注有没有经过质量代表书面批准，还不确定；在核实批准情况前，不宜永久抬高 AOI 阈值。替代锡膏能不能混用还要等材料工程师签字，还不确定。工艺工程师与质量接口人在三个工作日内（提议期限，非已批准停线日）交付炉温、钢网与 AOI 短路位置的疑点清单，清单注明：纪要写这些问题可能跟钢网开孔或回流炉温区偏移有关，还不确定。质量接口人核实 MES 放宽备注有没有经过书面批准，并整理已知的备注录入信息。替代锡膏能不能混用还要等材料工程师签字，还不确定；在签字确认前暂不混用，由车间主任与品管课长维持每两小时抽检，并另行登记送来的替代锡膏批次号。十个工作日后再开试产例会（提议复盘节点）商议抽检频次与是否换钢网。';
+  '建议用两周（提议试跑周期，非已承诺全员切换日）试跑统一初始化脚本与固定答疑窗口：平台组五个工作日内（提议期限）交付脚本试跑版；IT 服务台在试跑第二周（提议节点）完成首批新入职环境安装并公布答疑排班；工程效率组在试跑结束后汇总反馈并定版。试跑中一并核实 Mac 与部分 Linux 发行版兼容性还不确定、权限申请耗时好像还没单独统计、终端软件白名单增补说明是否算已生效安装边界还不确定等事项。';
 
 const LESSON43_DIAGRAM_TOP = LESSON43_CONCLUSION;
 
 const LESSON43_REASON_TITLES = [
-  '炉温钢网疑点清单：工艺工程师与质量接口人在三个工作日内（提议期限）对照炉温曲线存档、钢网验收记录与 AOI B 面短路位置，列出还没核对完的条目，清单注明：纪要写这些问题可能跟钢网开孔或回流炉温区偏移有关，还不确定。',
-  '核实 MES 放宽备注批准：备注有没有经过质量代表书面批准还不确定；由质量接口人整理已知的备注录入信息，并向质量代表核对有没有书面批准。',
-  '抽检与锡膏批次：替代锡膏能不能混用还要等材料工程师签字，还不确定；在签字确认前暂不混用，由车间主任与品管课长维持每两小时抽检，并另行登记送来的替代锡膏批次号。十个工作日后再开试产例会（提议复盘节点）商议是否改为半小时抽检或停线换钢网。',
+  '脚本与清单定稿：平台组与工程效率组在五个工作日内（提议期限）对照脚本仓库环境变量模板与现行密钥轮转规范，交付统一初始化脚本试跑版，并列出 Mac 与部分 Linux 发行版兼容性还不确定的待核实项。',
+  '首批安装与答疑排班：IT 服务台在试跑第二周（提议节点）用脚本为下一批新入职研发完成开发环境安装，并公布固定答疑窗口排班表；权限申请平均耗时好像还没从工单系统单独拉出统计，试跑期间记录工单耗时备查。',
+  '试跑汇总与定版：工程效率组在两周试跑结束后（提议复盘节点）汇总脚本覆盖与答疑反馈；终端软件白名单增补说明是否算已生效的安装边界还不确定，核实前不宜对外写「Wiki 入口全部下线」。',
 ];
 
-const LESSON43_SIDE_SNIPPET = '停车场道闸升级推迟了一周，也不影响 AOI。';
+const LESSON43_SIDE_SNIPPET = '茶水间换了一批纸杯图案，与搭建环境无关。';
 
 const LESSON43_FACT_SNIPPETS = [
-  '过去四轮试产，A-17 模组在 SMT 线换型后首 48 小时良率都在 92% 上下，工艺工程师一般按这个预期给班组排班。',
-  '本轮试产进入第三天，AOI 连续报 B 面焊盘区短路，工程部纪要写可能跟钢网开孔或回流炉温区偏移有关，还没对照本轮炉温曲线存档与钢网验收记录核对完，还不确定。',
-  '夜班为赶试产进度曾在 MES 里临时放宽过一次 AOI 阈值，这条记录有没有经过质量代表书面批准还不确定。',
-  '品管课长想把抽检从每两小时加密到每半小时；车间主任主张先稳住物流节拍，再谈加人抽检。',
-  '采购刚送来替代锡膏批次合格证，与 BOM 指定品牌不一致，能不能混用还要等材料工程师签字，还不确定。',
-  '产线内部有人主张先调炉温与钢网，有人主张先换替代锡膏，但两条路径的具体效果还没做完对比验证，还不确定。',
+  '过去八个季度，新入职研发都在入职第一周手工对照旧版 Wiki 装工具链，IT 服务台一般按这个节奏排班。',
+  '平台组草稿写统一初始化脚本可能覆盖八成常用仓库，但 Mac 与部分 Linux 发行版的兼容性还不确定。',
+  '权限申请平均耗时好像还没从工单系统单独拉出统计，还不确定能不能用来设试跑目标。',
+  '业务方希望下月起全员只用脚本、不再翻 Wiki；安全合规转发过一份终端软件白名单增补说明，是否算已生效的安装边界还不确定。',
+  '有的团队主张固定每周二、四下午答疑窗口，有的人主张按队列随到随答，试点编制大约多少人为宜还不确定。',
+  '脚本仓库里有一份去年留下的环境变量模板，和现行密钥轮转规范是否一致还没对照完，还不确定。',
 ];
 
 const LESSON43_MICRO_CORRECT_ID = 'A';
@@ -14815,7 +14815,7 @@ export function validateLesson43Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON43_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留试产良率案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留入职环境脚本化案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
@@ -14854,8 +14854,8 @@ export function validateLesson43Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/下周一全面停线/.test(verbose)) {
-    errors.push('啰嗦版宜含过强的一刀切停线/调阈值命令');
+  if (verbose && !/Wiki 入口全部下线|只许跑脚本/.test(verbose)) {
+    errors.push('啰嗦版宜含过强的一刀切 Wiki 下线/只许跑脚本命令');
   }
 
   if (verbose && !verbose.includes(LESSON43_SIDE_SNIPPET)) {
@@ -14874,21 +14874,18 @@ export function validateLesson43Content(text, root = process.cwd()) {
       errors.push(`结构版行动标题应与图解一致：「${title.slice(0, 20)}…」`);
     }
   }
-  if (reasonTitles.filter((t) => /炉温钢网|核实 MES|抽检与锡膏/.test(t)).length !== 3) {
-    errors.push('CaseCompare 结构版应有三条试产良率场景的并列行动');
+  if (reasonTitles.filter((t) => /脚本与清单|首批安装|试跑汇总/.test(t)).length !== 3) {
+    errors.push('CaseCompare 结构版应有三条主动改进落地场景的并列行动');
   }
 
-  if (caseBlock.includes('质量工程师')) {
-    errors.push('主案例应使用啰嗦版已出现的「质量接口人」，不宜引入「质量工程师」');
-  }
-  if (caseBlock && /待批|时间戳/.test(caseBlock)) {
-    errors.push('主案例不宜用「待批」或原文未出现的「时间戳」表述');
+  if (caseBlock && /A-17|SMT 试产|炉温钢网|MES 放宽|暂不予|暂缓全面/.test(caseBlock)) {
+    errors.push('主案例应为主动改进试跑落地，不宜沿用异常复盘暂缓变更链条');
   }
 
-  const mesIdx = reasonTitles.findIndex((t) => /核实 MES/.test(t));
-  const sampIdx = reasonTitles.findIndex((t) => /抽检与锡膏/.test(t));
-  if (mesIdx >= 0 && sampIdx >= 0 && mesIdx > sampIdx) {
-    errors.push('MES 备注行动宜排在抽检与锡膏批次之前');
+  const scriptIdx = reasonTitles.findIndex((t) => /脚本与清单/.test(t));
+  const pilotIdx = reasonTitles.findIndex((t) => /首批安装/.test(t));
+  if (scriptIdx >= 0 && pilotIdx >= 0 && scriptIdx > pilotIdx) {
+    errors.push('脚本定稿行动宜排在首批安装之前');
   }
 
   if (!/同一批事实|不确定/.test(text)) {
@@ -14907,16 +14904,20 @@ export function validateLesson43Content(text, root = process.cwd()) {
     text.includes('reasons={')
       ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
       : '';
-  if (reasonsBlob && /南瓜粥|道闸升级/.test(reasonsBlob)) {
-    errors.push('结构版不得把食堂或道闸旁支升格为并列行动');
+  if (reasonsBlob && /纸杯图案/.test(reasonsBlob)) {
+    errors.push('结构版不得把茶水间旁支升格为并列行动');
   }
 
-  if (!/A-17|工艺工程师|质量接口人|车间主任/.test(caseBlock)) {
-    errors.push('主案例宜使用试产良率场景及啰嗦版已出现角色');
+  if (!/Wiki|平台组|工程效率组|IT 服务台/.test(caseBlock)) {
+    errors.push('主案例宜使用研发入职环境脚本化场景及啰嗦版已出现角色');
   }
 
-  if (structuredConclusion && !/不宜永久抬高 AOI/.test(structuredConclusion)) {
-    errors.push('结构版应回应啰嗦版「永久抬高 AOI 阈值」提议');
+  if (structuredConclusion && !/提议试跑|两周/.test(structuredConclusion)) {
+    errors.push('结构版宜用正面两周试跑推进表述，而非暂缓全面变更');
+  }
+
+  if (structuredConclusion && /先别承诺|暂缓全面停线/.test(structuredConclusion)) {
+    errors.push('结构版总建议不宜用「先别承诺全面变更」式旧套路');
   }
 
   errors.push(...validateLesson43Diagram(root, text));
@@ -15035,11 +15036,11 @@ export function validateLesson43Diagram(root, lessonText = '') {
   if (topText !== LESSON43_DIAGRAM_TOP) {
     errors.push('图顶层应与 LESSON43_DIAGRAM_TOP 逐字一致');
   }
-  if (!/落实三项|A-17|提议期限|疑点清单/.test(topText)) {
-    errors.push('图顶层应是正面行动型总建议（含分工与清单）');
+  if (!/两周|试跑|脚本试跑版|提议试跑/.test(topText)) {
+    errors.push('图顶层应是主动改进试跑型总建议');
   }
-  if (/先别承诺下|影子 Excel|误报时间线|结账前上线口径/.test(topText)) {
-    errors.push('图顶层不宜沿用第42课否定式或固定行动标题');
+  if (/先别承诺下|影子 Excel|误报时间线|结账前上线口径|A-17 试产|炉温钢网/.test(topText)) {
+    errors.push('图顶层不宜沿用异常复盘暂缓变更或第42课否定式套路');
   }
 
   const middle = diagram.levels?.find((l) => l.layer === 'middle');
@@ -15066,7 +15067,7 @@ export function validateLesson43Diagram(root, lessonText = '') {
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
   if (facts.length !== 6) {
-    errors.push('图底层应含试产良率案例六条事实');
+    errors.push('图底层应含入职环境脚本化案例六条事实');
   }
 
   for (const snippet of LESSON43_FACT_SNIPPETS) {
@@ -15080,8 +15081,8 @@ export function validateLesson43Diagram(root, lessonText = '') {
     f2: 'r1',
     f3: 'r2',
     f4: 'r3',
-    f5: 'r3',
-    f6: 'r3',
+    f5: 'r2',
+    f6: 'r1',
   };
   for (const f of facts) {
     if (!f.supports || !actionIds.has(f.supports)) {
@@ -15092,36 +15093,35 @@ export function validateLesson43Diagram(root, lessonText = '') {
     }
   }
 
-  const heatId = actionItems.find((i) => /炉温钢网/.test(i.text ?? ''))?.id;
-  const mesId = actionItems.find((i) => /核实 MES/.test(i.text ?? ''))?.id;
-  const sampId = actionItems.find((i) => /抽检与锡膏/.test(i.text ?? ''))?.id;
-  if (mesId && sampId) {
-    const mesPos = actionItems.indexOf(actionItems.find((i) => i.id === mesId));
-    const sampPos = actionItems.indexOf(actionItems.find((i) => i.id === sampId));
-    if (mesPos > sampPos) {
-      errors.push('图中 MES 行动宜排在抽检与锡膏之前');
+  const scriptId = actionItems.find((i) => /脚本与清单/.test(i.text ?? ''))?.id;
+  const pilotId = actionItems.find((i) => /首批安装/.test(i.text ?? ''))?.id;
+  const wrapId = actionItems.find((i) => /试跑汇总/.test(i.text ?? ''))?.id;
+  if (scriptId && pilotId) {
+    const scriptPos = actionItems.indexOf(actionItems.find((i) => i.id === scriptId));
+    const pilotPos = actionItems.indexOf(actionItems.find((i) => i.id === pilotId));
+    if (scriptPos > pilotPos) {
+      errors.push('图中脚本定稿行动宜排在首批安装之前');
     }
   }
-  const heatFacts = facts.filter((f) => f.supports === heatId);
+  const scriptFacts = facts.filter((f) => f.supports === scriptId);
   if (
-    heatId
-    && (!heatFacts.some((f) => /四轮试产|92%/.test(f.text))
-      || !heatFacts.some((f) => /炉温曲线|钢网验收/.test(f.text)))
+    scriptId
+    && (!scriptFacts.some((f) => /八个季度|Wiki 装工具链/.test(f.text))
+      || !scriptFacts.some((f) => /Mac 与部分 Linux|密钥轮转/.test(f.text)))
   ) {
-    errors.push('炉温钢网行动应含试产惯例与短路/AOI 类事实');
+    errors.push('脚本定稿行动应含 Wiki 惯例与兼容性/模板类事实');
   }
-  const mesFacts = facts.filter((f) => f.supports === mesId);
-  if (mesId && !mesFacts.some((f) => /夜班为赶试产|MES 里临时放宽/.test(f.text))) {
-    errors.push('MES 行动应含夜班临时放宽 AOI 阈值类事实');
-  }
-  const sampFacts = facts.filter((f) => f.supports === sampId);
+  const pilotFacts = facts.filter((f) => f.supports === pilotId);
   if (
-    sampId
-    && (!sampFacts.some((f) => /品管课长|每两小时/.test(f.text))
-      || !sampFacts.some((f) => /锡膏|材料工程师/.test(f.text))
-      || !sampFacts.some((f) => /调炉温与钢网|替代锡膏/.test(f.text)))
+    pilotId
+    && (!pilotFacts.some((f) => /权限申请平均耗时/.test(f.text))
+      || !pilotFacts.some((f) => /答疑窗口/.test(f.text)))
   ) {
-    errors.push('抽检行动应含抽检分歧、锡膏与路径对比类事实');
+    errors.push('首批安装行动应含权限耗时与答疑窗口类事实');
+  }
+  const wrapFacts = facts.filter((f) => f.supports === wrapId);
+  if (wrapId && !wrapFacts.some((f) => /白名单增补说明/.test(f.text))) {
+    errors.push('试跑汇总行动应含白名单边界类事实');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
