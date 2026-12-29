@@ -14681,14 +14681,14 @@ const LESSON43_ONE_LINER =
   '把第 9 课与第 42 课复习过的「建议要写得能推动行动」用到改稿上：把总建议与并列行动写清楚，让读者知道下一步做什么；改完仍用原事实与原有不确定性。';
 
 const LESSON43_CONCLUSION =
-  '建议本轮 A-17 试产良率先落实三项并列行动。炉温曲线存档与钢网验收记录还没核对完，还不确定。MES 放宽备注有没有经质量代表书面批准，还不确定。替代锡膏能不能混用还要等材料工程师签字，还不确定。工艺工程师与质量工程师在三个工作日内（提议期限，非已批准停线日）交付炉温、钢网与 AOI 短路位置的疑点清单；质量工程师整理 MES 备注录入信息与待质量代表确认条目；车间主任与品管课长维持每两小时抽检并记录替代锡膏批次号。十个工作日后再开试产例会（提议复盘节点）商议抽检频次与是否换钢网。';
+  '建议本轮 A-17 试产先落实以下三项行动。炉温曲线存档与钢网验收记录还没核对完，还不确定。MES 放宽备注有没有经过质量代表书面批准，还不确定；在核实批准情况前，不宜永久抬高 AOI 阈值。替代锡膏能不能混用还要等材料工程师签字，还不确定。工艺工程师与质量接口人在三个工作日内（提议期限，非已批准停线日）交付炉温、钢网与 AOI 短路位置的疑点清单，清单注明：纪要写这些问题可能跟钢网开孔或回流炉温区偏移有关，还不确定。质量接口人核实 MES 放宽备注有没有经过书面批准，并整理已知的备注录入信息。替代锡膏能不能混用还要等材料工程师签字，还不确定；在签字确认前暂不混用，由车间主任与品管课长维持每两小时抽检，并另行登记送来的替代锡膏批次号。十个工作日后再开试产例会（提议复盘节点）商议抽检频次与是否换钢网。';
 
 const LESSON43_DIAGRAM_TOP = LESSON43_CONCLUSION;
 
 const LESSON43_REASON_TITLES = [
-  '炉温钢网疑点清单：工艺工程师与质量工程师在三个工作日内（提议期限）对照炉温曲线存档、钢网验收记录与 AOI B 面短路位置，列出还没核对完的条目（纪要保留「可能跟钢网开孔或回流炉温区偏移有关，还不确定」）。',
-  'MES 放宽备注待批：在备注有没有经过质量代表书面批准还不确定时，由质量工程师导出 MES 备注录入人与时间戳，整理待质量代表确认条目。',
-  '抽检与锡膏批次：在替代锡膏能不能混用还要等材料工程师签字还不确定时，由车间主任与品管课长维持每两小时抽检并单录替代锡膏批次号；十个工作日后再开试产例会（提议复盘节点）商议是否改为半小时抽检或停线换钢网。',
+  '炉温钢网疑点清单：工艺工程师与质量接口人在三个工作日内（提议期限）对照炉温曲线存档、钢网验收记录与 AOI B 面短路位置，列出还没核对完的条目，清单注明：纪要写这些问题可能跟钢网开孔或回流炉温区偏移有关，还不确定。',
+  '核实 MES 放宽备注批准：备注有没有经过质量代表书面批准还不确定；由质量接口人整理已知的备注录入信息，并向质量代表核对有没有书面批准。',
+  '抽检与锡膏批次：替代锡膏能不能混用还要等材料工程师签字，还不确定；在签字确认前暂不混用，由车间主任与品管课长维持每两小时抽检，并另行登记送来的替代锡膏批次号。十个工作日后再开试产例会（提议复盘节点）商议是否改为半小时抽检或停线换钢网。',
 ];
 
 const LESSON43_SIDE_SNIPPET = '停车场道闸升级推迟了一周，也不影响 AOI。';
@@ -14696,10 +14696,10 @@ const LESSON43_SIDE_SNIPPET = '停车场道闸升级推迟了一周，也不影�
 const LESSON43_FACT_SNIPPETS = [
   '过去四轮试产，A-17 模组在 SMT 线换型后首 48 小时良率都在 92% 上下，工艺工程师一般按这个预期给班组排班。',
   '本轮试产进入第三天，AOI 连续报 B 面焊盘区短路，工程部纪要写可能跟钢网开孔或回流炉温区偏移有关，还没对照本轮炉温曲线存档与钢网验收记录核对完，还不确定。',
-  'MES 里有一条未关闭的「临时放宽 AOI 阈值」备注，录入人好像是借调期满已离岗的同事，这条备注有没有经过质量代表书面批准还不确定。',
+  '夜班为赶试产进度曾在 MES 里临时放宽过一次 AOI 阈值，这条记录有没有经过质量代表书面批准还不确定。',
   '品管课长想把抽检从每两小时加密到每半小时；车间主任主张先稳住物流节拍，再谈加人抽检。',
   '采购刚送来替代锡膏批次合格证，与 BOM 指定品牌不一致，能不能混用还要等材料工程师签字，还不确定。',
-  '上次试产周会口头征询：约 5 人支持立即停线换钢网，约 4 人支持继续跑到 200 片再评估，参会大约 14 人，还不确定是否涵盖全部相关岗。',
+  '产线内部有人主张先调炉温与钢网，有人主张先换替代锡膏，但两条路径的具体效果还没做完对比验证，还不确定。',
 ];
 
 const LESSON43_MICRO_CORRECT_ID = 'A';
@@ -14720,6 +14720,9 @@ const LESSON43_BANNED_SKELETON = [
   'runbook 里有没有收录',
   '对外交付说明',
   '误报时间线与未核实项',
+  '借调期满已离岗',
+  '去年离职同事',
+  '口头征询',
 ];
 
 /** @type {string[]} 第42课微练习模板禁用 */
@@ -14871,11 +14874,18 @@ export function validateLesson43Content(text, root = process.cwd()) {
       errors.push(`结构版行动标题应与图解一致：「${title.slice(0, 20)}…」`);
     }
   }
-  if (reasonTitles.filter((t) => /炉温钢网|MES 放宽|抽检与锡膏/.test(t)).length !== 3) {
+  if (reasonTitles.filter((t) => /炉温钢网|核实 MES|抽检与锡膏/.test(t)).length !== 3) {
     errors.push('CaseCompare 结构版应有三条试产良率场景的并列行动');
   }
 
-  const mesIdx = reasonTitles.findIndex((t) => /MES 放宽/.test(t));
+  if (caseBlock.includes('质量工程师')) {
+    errors.push('主案例应使用啰嗦版已出现的「质量接口人」，不宜引入「质量工程师」');
+  }
+  if (caseBlock && /待批|时间戳/.test(caseBlock)) {
+    errors.push('主案例不宜用「待批」或原文未出现的「时间戳」表述');
+  }
+
+  const mesIdx = reasonTitles.findIndex((t) => /核实 MES/.test(t));
   const sampIdx = reasonTitles.findIndex((t) => /抽检与锡膏/.test(t));
   if (mesIdx >= 0 && sampIdx >= 0 && mesIdx > sampIdx) {
     errors.push('MES 备注行动宜排在抽检与锡膏批次之前');
@@ -14901,8 +14911,12 @@ export function validateLesson43Content(text, root = process.cwd()) {
     errors.push('结构版不得把食堂或道闸旁支升格为并列行动');
   }
 
-  if (!/A-17|工艺工程师|质量工程师|车间主任/.test(caseBlock)) {
+  if (!/A-17|工艺工程师|质量接口人|车间主任/.test(caseBlock)) {
     errors.push('主案例宜使用试产良率场景及啰嗦版已出现角色');
+  }
+
+  if (structuredConclusion && !/不宜永久抬高 AOI/.test(structuredConclusion)) {
+    errors.push('结构版应回应啰嗦版「永久抬高 AOI 阈值」提议');
   }
 
   errors.push(...validateLesson43Diagram(root, text));
@@ -15079,7 +15093,7 @@ export function validateLesson43Diagram(root, lessonText = '') {
   }
 
   const heatId = actionItems.find((i) => /炉温钢网/.test(i.text ?? ''))?.id;
-  const mesId = actionItems.find((i) => /MES 放宽/.test(i.text ?? ''))?.id;
+  const mesId = actionItems.find((i) => /核实 MES/.test(i.text ?? ''))?.id;
   const sampId = actionItems.find((i) => /抽检与锡膏/.test(i.text ?? ''))?.id;
   if (mesId && sampId) {
     const mesPos = actionItems.indexOf(actionItems.find((i) => i.id === mesId));
@@ -15097,17 +15111,17 @@ export function validateLesson43Diagram(root, lessonText = '') {
     errors.push('炉温钢网行动应含试产惯例与短路/AOI 类事实');
   }
   const mesFacts = facts.filter((f) => f.supports === mesId);
-  if (mesId && !mesFacts.some((f) => /MES|AOI 阈值/.test(f.text))) {
-    errors.push('MES 行动应含放宽备注类事实');
+  if (mesId && !mesFacts.some((f) => /夜班为赶试产|MES 里临时放宽/.test(f.text))) {
+    errors.push('MES 行动应含夜班临时放宽 AOI 阈值类事实');
   }
   const sampFacts = facts.filter((f) => f.supports === sampId);
   if (
     sampId
     && (!sampFacts.some((f) => /品管课长|每两小时/.test(f.text))
       || !sampFacts.some((f) => /锡膏|材料工程师/.test(f.text))
-      || !sampFacts.some((f) => /停线换钢网|14 人/.test(f.text)))
+      || !sampFacts.some((f) => /调炉温与钢网|替代锡膏/.test(f.text)))
   ) {
-    errors.push('抽检行动应含抽检分歧、锡膏与周会征询类事实');
+    errors.push('抽检行动应含抽检分歧、锡膏与路径对比类事实');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
