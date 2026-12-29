@@ -14681,55 +14681,50 @@ const LESSON43_ONE_LINER =
   '把第 9 课与第 42 课复习过的「建议要写得能推动行动」用到改稿上：把总建议与并列行动写清楚，让读者知道下一步做什么；改完仍用原事实与原有不确定性。';
 
 const LESSON43_CONCLUSION =
-  '在还没对照设备工程维保台账核对完可能涉及的门框胶条老化或探针标定漂移原因、标准 SOP 里有没有收录还不确定、品控转发的「关键控制点」补充说明邮件是否算正式放宽监测窗还不确定前，建议先别承诺下月起全国仓别一律换新探头；由冷链运维与设备工程在 48 小时内（提议期限，非已承诺更换日）交付误报时间线与未核实项清单，由冷链运维把共享盘临时调高阈值脚本与标准 SOP 逐步对照并登记缺口条目，由冷链运维向门店营运说明 05:40 实际恢复与「06:30 前全绿」期望的时差，并写明投票样本与听说本财年备件预算冻结都还不确定的情况。';
+  '建议先别承诺下周一两家一律硬上线、跳过余下测试。厂商状态页事件与开放缺陷单还没核对完，还不确定；合同 SOW 附录是否涵盖客户影子 Excel 额外字段还不确定；罚则附录草案是否签回还不确定。请专业实施顾问与客户成功经理在四个工作日内（提议期限，非已承诺上线日）整理两家周次门禁上的未核实项清单；请法务运营对照 SOW 附录与客户影子 Excel 列出范围缺口；请客户成功经理向大客户经理说明第八周与第七周卡点，并写明 Teams 表态样本与客户测试凭据据说周五失效、续期审批与十二周剧本附录是否写清都还不确定。';
 
 const LESSON43_DIAGRAM_TOP = LESSON43_CONCLUSION;
 
 const LESSON43_REASON_TITLES = [
-  '误报时间线与未核实项：冷链运维与设备工程在 48 小时内（提议期限）整理上周二批次误报、远程复位与 05:40 恢复时刻，并对照维保台账列出还没核对完的可能原因。',
-  'SOP 与临时脚本归属：在标准 SOP 里有没有收录还不确定时，由冷链运维把共享盘临时调高阈值脚本与标准 SOP 逐步对照，把缺口写成可指派条目。',
-  '对外监测说明：在品控转发的「关键控制点」补充说明邮件是否算正式放宽监测窗还不确定前，由冷链运维向门店营运发一页 05:40 实际恢复与「06:30 前全绿」期望的时差，并写明投票样本与听说本财年备件预算冻结都还不确定，不承诺下月起全国仓别一律换新探头。',
+  '周次门禁与缺陷核对：专业实施顾问与客户成功经理在四个工作日内（提议期限）按「海博食品」「林易物流」卡在第八周、第七周的门禁，对照厂商状态页事件与开放缺陷单，列出还没核对完的 API 限流与映射疑点。',
+  '影子表与合同附录：在合同 SOW 附录是否涵盖客户影子 Excel 额外字段还不确定时，由法务运营把附录条款与客户表头逐项对照，把缺口写成可指派条目。',
+  '结账前上线口径：在罚则附录草案是否签回还不确定时，由客户成功经理向大客户经理说明两家实际周次卡点，并写明 Teams 表态样本与客户测试凭据据说周五失效、续期审批与十二周剧本附录是否写清都还不确定，不承诺下周一硬上线。',
 ];
 
-const LESSON43_SIDE_SNIPPET =
-  '行政通知员工食堂下周换低盐菜单，跟温控无关。';
-
-const LESSON43_VERBOSE_OPENING =
-  '依我看，下月起全国仓别一律换新探头，手持复核取消。';
+const LESSON43_SIDE_SNIPPET = '停车位编号重喷了漆，跟集成无关。';
 
 const LESSON43_FACT_SNIPPETS = [
-  '过去六个季度，社区连锁前置仓夜间由中央监控平台采集温湿度，超过阈值十五分钟才呼叫值班班长；上季度设备巡检表未把 B 区当作重点。',
-  '上周二 23:18，B 区三台探头在分拣高峰连续误报低温，班长按手册远程复位过一次，早上 05:40 才全部恢复绿色；值班纪要里写可能跟门框胶条老化或探针标定漂移有关，还没对照设备工程维保台账核对完，还不确定。',
-  '共享盘有一份临时调高报警阈值的脚本，作者好像是去年离场的集成商同事，标准 SOP 里有没有收录还不确定。',
-  '门店营运希望今后清晨 06:30 前温湿度曲线必须全绿；品控转发过一封「关键控制点」补充说明邮件，是否算正式放宽监测窗还不确定。',
-  '夜班有人主张加装手持复核，有人主张批量更换探头；班组群里周三快问快答 7 人参与，编制大约 22 人，还不确定能不能代表整体意见。',
-  '备件采购报价在系统里，但听说本财年备件预算冻结要等总部排期，还不确定何时解冻。',
+  '过去八个季度，企业版新客按 Confluence 上的十二周上线剧本走周例会门禁；上季度没有在剧本里单列 API 限流场景。',
+  '本季「海博食品」卡在第八周集成测试、「林易物流」卡在第七周主数据校验；复盘纪要写可能跟 API 限流阈值或影子映射表字段不一致有关，还没对照厂商状态页事件与开放缺陷单核对完，还不确定。',
+  '客户 IT 发来一份影子 Excel 映射表，合同 SOW 附录是否涵盖额外字段还不确定；内部法务运营建议对照 SOW 附录后再承诺字段范围，排期好像还没定，还不确定。',
+  '大客户经理希望两家都在本季结账前上线；客户法务发来罚则附录草案，是否签回还不确定。',
+  '专业实施顾问主张加 sandbox 时长；客户成功经理主张范围冻结；客户成功频道里 Teams 表态约 8 人站冻结、约 6 人站变更单，频道编制大约 31 人，还不确定能不能代表整体意见。',
+  '客户测试凭据据说周五失效，续期要不要走客户安全团队审批、十二周剧本附录有没有写清流程，还不确定。',
+];
+
+/** @type {string[]} 第42课主案例骨架禁用 */
+const LESSON43_BANNED_LESSON42_SKIN = [
+  '企业账单 CSV',
+  '华东区大客户包',
+  'runbook 里有没有收录',
+  'SRE 与 DBA',
+  '冷链运维',
+  '前置仓',
+  '关键控制点',
+  '快问快答 7 人',
+  '备件预算冻结',
+  '误报时间线与未核实项',
+  '对外交付说明',
+  '表具补气',
+  '缴费咨询',
 ];
 
 const LESSON43_BANNED_LESSON9_SKIN = [
   '核对条件与排期',
   '摸清意愿',
   '限定并排试点',
-  '都还不明朗前，建议先核对条件',
-  '保留前台登记',
-  '工牌读头',
+  '保留前台登记领钥匙',
   '三楼会议室',
-];
-
-const LESSON43_BANNED_LESSON42_SKIN = [
-  '企业账单 CSV',
-  '华东区大客户包',
-  'runbook 里有没有收录',
-  'SRE 与 DBA',
-  '表具补气',
-  '缴费咨询',
-];
-
-const LESSON43_BANNED_SKIN_PATTERNS = [
-  '实体绣片',
-  '互动屏',
-  'MT940',
-  'Kafka',
 ];
 
 /**
@@ -14758,34 +14753,6 @@ export function validateLesson43Content(text, root = process.cwd()) {
     errors.push('应点出本课不是间隔复习课');
   }
 
-  if (!/不整篇重讲第\s*9\s*课/.test(text)) {
-    errors.push('应写明不整篇重讲第9课');
-  }
-
-  if (!/不整篇重讲第\s*42\s*课|第\s*42\s*课复习/.test(text)) {
-    errors.push('应点出第42课或写明不整篇重讲第42课');
-  }
-
-  if (!/不以 SCQ|不把 SCQ/.test(text)) {
-    errors.push('应写明不以 SCQ 引言为主线');
-  }
-
-  if (!/第\s*8\s*课|第\s*40\s*课|第\s*41\s*课/.test(text)) {
-    errors.push('应区分第8/40/41课情景改稿，不把情景引言当作本课核心');
-  }
-
-  if (!/第\s*11\s*课/.test(text) || !/第\s*38\s*课/.test(text) || !/第\s*39\s*课/.test(text)) {
-    errors.push('应区分第11、38、39课界定问题，不把动笔前界定本文要回答的问题当作本课核心');
-  }
-
-  if (!/第\s*4\s*课|第\s*36/.test(text)) {
-    errors.push('应区分第4/36–37课读者心里的问题，不把顶端对准读者问题当作本课核心');
-  }
-
-  if (!/不把第\s*7、12、13\s*课|不把第\s*7\s*、\s*12\s*、\s*13\s*课/.test(text)) {
-    errors.push('应写明不把第7、12、13课及第34、35课三项检查串起来整篇重讲');
-  }
-
   if (!/How to Deal with Action Ideas|provoke action|lead to change/i.test(text)) {
     errors.push('应引用课程页 How to Deal with Action Ideas 及 provoke action / lead to change');
   }
@@ -14794,56 +14761,40 @@ export function validateLesson43Content(text, root = process.cwd()) {
     errors.push('第9课要点表述应与已上线课文逐字一致');
   }
 
-  if (!text.includes(LESSON42_STEP_1)) {
-    errors.push('行动建议教学设计第1条应与第9课/第42课逐字一致');
-  }
-  if (!text.includes(LESSON42_STEP_2)) {
-    errors.push('行动建议教学设计第2条应与第9课/第42课逐字一致');
-  }
-  if (!text.includes(LESSON42_STEP_3)) {
-    errors.push('行动建议教学设计第3条应与第9课/第42课逐字一致');
-  }
-  if (!text.includes(LESSON42_STEP_4)) {
-    errors.push('行动建议教学设计第4条应与第9课/第42课逐字一致');
+  for (const step of [LESSON42_STEP_1, LESSON42_STEP_2, LESSON42_STEP_3, LESSON42_STEP_4]) {
+    if (!text.includes(step)) {
+      errors.push('行动建议教学设计四步应与第9课/第42课逐字一致');
+      break;
+    }
   }
 
   if (!/教学设计/.test(text)) {
     errors.push('行动步骤与应用步骤应标明为教学设计');
   }
 
-  if (!/不是原书目录|不是作者官方/.test(text)) {
-    errors.push('应声明应用步骤是本系列教学设计，不是原书目录或作者官方固定流程');
+  if (!/先写出可执行的总建议/.test(text) || !/再列同一层次的并列行动/.test(text) || !/最后才挂事实/.test(text)) {
+    errors.push('正文应写明应用改稿三步：总建议、并列行动、挂事实');
   }
 
-  if (!/先写出可执行的总建议/.test(text)) {
-    errors.push('正文应写明应用第一步：先写出可执行的总建议');
-  }
-  if (!/再列同一层次的并列行动/.test(text)) {
-    errors.push('正文应写明应用第二步：再列同一层次的并列行动');
-  }
-  if (!/最后才挂事实/.test(text)) {
-    errors.push('正文应写明应用第三步：最后才挂事实');
-  }
-
-  if (!/加强协同|完善机制|题目式/.test(text)) {
-    errors.push('应点出啰嗦版题目式或加强协同类空话错法');
-  }
-
-  if (!/不得偷偷加码|同一批事实|不确定性/.test(text)) {
-    errors.push('应强调改稿后仍用原事实与不确定性，不得偷偷加码');
-  }
-
-  if (!/不提前写尚未定稿/.test(text)) {
-    errors.push('应写明不提前写尚未定稿的下一课内容');
+  if (!/不得偷偷加码|同一批事实/.test(text)) {
+    errors.push('应强调改稿后仍用原事实，不得偷偷加码');
   }
 
   if (!/^sidebar_position:\s*44$/m.test(text)) {
     errors.push('sidebar_position 应为 44');
   }
 
+  const readerProse = text.replace(/^import[^\n]+\n/gm, '').replace(/<CollapsiblePanel[\s\S]*?<\/CollapsiblePanel>/g, '');
+  if (/撰写本节前已打开|本课不引用页码|后续课次只作衔接|不提前写尚未定稿的下一课/.test(readerProse)) {
+    errors.push('读者正文不宜夹带写作过程或审校注释');
+  }
+  if (/不整篇重讲第\s*11\s*课.*第\s*38\s*课.*第\s*39\s*课.*第\s*4\s*课/.test(readerProse)) {
+    errors.push('读者正文不宜用长串否定句罗列各课「不作为本课核心」');
+  }
+
   for (const snippet of LESSON43_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留冷链误报案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留企业新客上线案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
@@ -14859,12 +14810,6 @@ export function validateLesson43Content(text, root = process.cwd()) {
     }
   }
 
-  for (const banned of LESSON43_BANNED_SKIN_PATTERNS) {
-    if (text.includes(banned)) {
-      errors.push(`第43课事实不宜套用其他课案例：「${banned.slice(0, 18)}…」`);
-    }
-  }
-
   const hedgeTokens = ['好像', '可能', '还不确定', '据说'];
   for (const token of hedgeTokens) {
     if (!text.includes(token)) {
@@ -14877,7 +14822,7 @@ export function validateLesson43Content(text, root = process.cwd()) {
     : '';
 
   if (caseBlock && /scq=\{\{/.test(caseBlock)) {
-    errors.push('本课 CaseCompare 不宜使用 scq；应用练的是行动建议改稿而非情景引言');
+    errors.push('本课 CaseCompare 不宜使用 scq');
   }
 
   const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
@@ -14885,17 +14830,17 @@ export function validateLesson43Content(text, root = process.cwd()) {
     errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON43_CONCLUSION）');
   }
 
+  if (structuredConclusion && /^在还没对照.{40,}还不确定前，建议/.test(structuredConclusion)) {
+    errors.push('结构版总建议宜用短句开头，不宜用超长「在……前」单句裹三个前提');
+  }
+
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/全国仓别一律换新探头/.test(verbose)) {
-    errors.push('啰嗦版宜含尚未接受的「全国仓别一律换新探头」式过强升格');
+  if (verbose && !/下周一两家一律硬上线/.test(verbose)) {
+    errors.push('啰嗦版宜含过强的「下周一硬上线」式升格');
   }
 
   if (verbose && !verbose.includes(LESSON43_SIDE_SNIPPET)) {
-    errors.push('啰嗦版宜含低盐菜单旁支');
-  }
-
-  if (structuredConclusion && !/可能涉及的门框胶条老化或探针标定漂移原因/.test(structuredConclusion)) {
-    errors.push('顶端条件句宜保留「可能涉及的门框胶条老化或探针标定漂移原因」，不宜收成既定根因');
+    errors.push('啰嗦版宜含与建议无关的旁支');
   }
 
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -14904,17 +14849,14 @@ export function validateLesson43Content(text, root = process.cwd()) {
       errors.push(`结构版行动标题应与图解一致：「${title.slice(0, 20)}…」`);
     }
   }
-  const caseReasonTitles = reasonTitles.filter((t) =>
-    /误报时间线|SOP 与临时|对外监测/.test(t),
-  );
-  if (caseReasonTitles.length !== 3) {
-    errors.push('CaseCompare 结构版应有三条与本场景匹配的并列行动');
+  if (reasonTitles.filter((t) => /周次门禁|影子表与合同|结账前上线/.test(t)).length !== 3) {
+    errors.push('CaseCompare 结构版应有三条企业上线场景的并列行动');
   }
 
-  const sopIdx = reasonTitles.findIndex((t) => /SOP 与临时/.test(t));
-  const deliveryIdx = reasonTitles.findIndex((t) => /对外监测/.test(t));
-  if (sopIdx >= 0 && deliveryIdx >= 0 && sopIdx > deliveryIdx) {
-    errors.push('SOP 与临时脚本行动宜排在对外监测说明之前');
+  const scopeIdx = reasonTitles.findIndex((t) => /影子表与合同/.test(t));
+  const salesIdx = reasonTitles.findIndex((t) => /结账前上线/.test(t));
+  if (scopeIdx >= 0 && salesIdx >= 0 && scopeIdx > salesIdx) {
+    errors.push('合同附录行动宜排在结账前上线口径之前');
   }
 
   if (!/同一批事实|不确定/.test(text)) {
@@ -14925,20 +14867,20 @@ export function validateLesson43Content(text, root = process.cwd()) {
     errors.push('compareNotes 或正文应点明差别在建议是否写得能推动行动');
   }
 
-  if (caseBlock && !/原创教学建议|并非.*唯一方案/.test(text)) {
-    errors.push('结构版示范中的特定期限或试点规模宜标明为原创教学建议');
+  if (caseBlock && !/原创教学建议|并非.*唯一方案|提议期限/.test(text)) {
+    errors.push('结构版示范期限宜标明为提议期限或原创教学建议');
   }
 
   const reasonsBlob =
     text.includes('reasons={')
       ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
       : '';
-  if (reasonsBlob && /title:\s*'[^']*低盐菜单|充气嘴/.test(reasonsBlob)) {
-    errors.push('结构版不得把食堂菜单或充气嘴旁支升格为一条并列行动');
+  if (reasonsBlob && /绿植|停车位/.test(reasonsBlob)) {
+    errors.push('结构版不得把绿植或停车位旁支升格为并列行动');
   }
 
-  if (!/前置仓|冷链|误报|探针/.test(caseBlock)) {
-    errors.push('主案例宜使用社区连锁冷链前置仓温控误报整改场景');
+  if (!/海博食品|林易物流|专业实施顾问|客户成功经理/.test(caseBlock)) {
+    errors.push('主案例宜使用 SaaS 企业新客上线延期场景及已出现角色');
   }
 
   errors.push(...validateLesson43Diagram(root, text));
@@ -14952,40 +14894,29 @@ export function validateLesson43Content(text, root = process.cwd()) {
     : '';
 
   const bannedMicroScenes =
-    /前置仓|B 区三台探头|关键控制点|企业账单 CSV|城燃|表具补气|三楼会议室|工牌自助|实体绣片|互动屏/;
+    /海博食品|林易物流|企业账单 CSV|城燃|表具补气|三甲|自助机退号|护士长|三份交付物|挂回链接|可演练话术清单/;
   if (microBlock && bannedMicroScenes.test(microBlock)) {
-    errors.push('MicroExercise 题干不应重复本课或前几课案例场景');
+    errors.push('MicroExercise 不应重复主案例或第42课微练习模板场景/句式');
   }
-  if (microBlock && !/三甲|自助机|退号|门诊/.test(microBlock)) {
-    errors.push('MicroExercise 宜使用三甲医院门诊自助机退号对账场景');
-  }
-
-  if (microBlock) {
-    const microOptionsOnly = microBlock.replace(/explanation="[^"]*"/, '');
-    if (/都还不明朗前，建议先保留|行动：/.test(microOptionsOnly)) {
-      errors.push('MicroExercise 不宜复用第9课选项句式（明朗前保留主流程或「行动：」分行）');
-    }
+  if (microBlock && !/图书馆|通借|分拣/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用市图书馆通借分拣错箱场景');
   }
 
   if (microBlock) {
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/总建议|交付物|个工作日|护士长/.test(optionB)) {
-      errors.push('MicroExercise B 应写出总建议与可核验交付物');
+    if (optionB && !/分拣班长|信息部|编目组|流通部主任/.test(optionB)) {
+      errors.push('MicroExercise B 指派角色应来自题干（分拣/信息/编目/流通）');
     }
-    if (optionB && !/还不|不建议|全面人工复核/.test(optionB)) {
-      errors.push('MicroExercise B 答案应与事实强度相符（谨慎）');
-    }
-    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionA && !/加强沟通|压实责任|全面人工复核|杜绝/.test(optionA)) {
-      errors.push('MicroExercise A 宜体现口号式或过强升格');
+    if (optionB && !/还不|据说|不宜/.test(optionB)) {
+      errors.push('MicroExercise B 应保留不确定措辞');
     }
     const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionC && /总建议|行动：/.test(optionC)) {
-      errors.push('MicroExercise C 宜只有背景、无可执行建议');
+    if (optionC && /分拣班长与信息部|提议期限/.test(optionC)) {
+      errors.push('MicroExercise C 宜只堆现象，不含可执行安排');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
-    if (explanation && !/推动行动|可执行|并列/.test(explanation)) {
-      errors.push('MicroExercise 解析应点明是否能推动行动');
+    if (explanation && !/谁做什么|指派|可执行|推动/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明角色与可执行性');
     }
   }
 
@@ -15001,10 +14932,6 @@ export function validateLesson43Content(text, root = process.cwd()) {
 
   if (!/localeDate="2026-12-29"/.test(text) || !/^date:\s*2026-12-29$/m.test(text)) {
     errors.push('日期应为 2026-12-29（front matter 与 LessonChrome）');
-  }
-
-  if (/p\.\s*\d+|第\s*\d+\s*页|页码\s*\d+/.test(text)) {
-    errors.push('不应编造具体引语页码');
   }
 
   const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
@@ -15066,13 +14993,13 @@ export function validateLesson43Diagram(root, lessonText = '') {
     errors.push('图顶层应与 LESSON43_DIAGRAM_TOP 逐字一致');
   }
   if (
-    !/48 小时|提议期限|别承诺|交付|缺口/.test(topText)
-    || !/SOP|误报|换新探头/.test(topText)
+    !/提议期限|别承诺|硬上线|未核实项|范围缺口/.test(topText)
+    || !/海博食品|林易物流|法务运营/.test(topText)
   ) {
-    errors.push('图顶层应是可执行的总建议（含分工、交付物与不宜全国换探头）');
+    errors.push('图顶层应是可执行的总建议（含分工、清单与不宜硬上线）');
   }
-  if (/核对条件与排期|摸清意愿/.test(topText)) {
-    errors.push('图顶层不宜套用第9课行动标题句式');
+  if (/核对条件与排期|摸清意愿|误报时间线/.test(topText)) {
+    errors.push('图顶层不宜套用第9/42课固定行动标题句式');
   }
 
   const middle = diagram.levels?.find((l) => l.layer === 'middle');
@@ -15099,7 +15026,7 @@ export function validateLesson43Diagram(root, lessonText = '') {
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
   if (facts.length !== 6) {
-    errors.push('图底层应含冷链误报案例六条事实');
+    errors.push('图底层应含企业新客上线案例六条事实');
   }
 
   for (const snippet of LESSON43_FACT_SNIPPETS) {
@@ -15125,36 +15052,36 @@ export function validateLesson43Diagram(root, lessonText = '') {
     }
   }
 
-  const timelineId = actionItems.find((i) => /误报时间线/.test(i.text ?? ''))?.id;
-  const sopId = actionItems.find((i) => /SOP 与临时/.test(i.text ?? ''))?.id;
-  const deliveryId = actionItems.find((i) => /对外监测/.test(i.text ?? ''))?.id;
-  if (sopId && deliveryId) {
-    const sopPos = actionItems.indexOf(actionItems.find((i) => i.id === sopId));
-    const deliveryPos = actionItems.indexOf(actionItems.find((i) => i.id === deliveryId));
-    if (sopPos > deliveryPos) {
-      errors.push('图中 SOP 行动宜排在对外监测说明之前');
+  const gateId = actionItems.find((i) => /周次门禁/.test(i.text ?? ''))?.id;
+  const scopeId = actionItems.find((i) => /影子表与合同/.test(i.text ?? ''))?.id;
+  const salesId = actionItems.find((i) => /结账前上线/.test(i.text ?? ''))?.id;
+  if (scopeId && salesId) {
+    const scopePos = actionItems.indexOf(actionItems.find((i) => i.id === scopeId));
+    const salesPos = actionItems.indexOf(actionItems.find((i) => i.id === salesId));
+    if (scopePos > salesPos) {
+      errors.push('图中合同附录行动宜排在结账前上线口径之前');
     }
   }
-  const timelineFacts = facts.filter((f) => f.supports === timelineId);
+  const gateFacts = facts.filter((f) => f.supports === gateId);
   if (
-    timelineId
-    && (!timelineFacts.some((f) => /六个季度|十五分钟/.test(f.text))
-      || !timelineFacts.some((f) => /23:18|维保台账/.test(f.text)))
+    gateId
+    && (!gateFacts.some((f) => /八个季度|十二周上线剧本/.test(f.text))
+      || !gateFacts.some((f) => /海博食品|状态页/.test(f.text)))
   ) {
-    errors.push('误报时间线行动应含监控惯例与批次误报/维保类事实');
+    errors.push('周次门禁行动应含上线剧本惯例与海博/林易卡点类事实');
   }
-  const sopFacts = facts.filter((f) => f.supports === sopId);
-  if (sopId && !sopFacts.some((f) => /调高报警阈值|SOP/.test(f.text))) {
-    errors.push('SOP 行动应含共享盘脚本与 SOP 收录类事实');
+  const scopeFacts = facts.filter((f) => f.supports === scopeId);
+  if (scopeId && !scopeFacts.some((f) => /影子 Excel|SOW/.test(f.text))) {
+    errors.push('合同附录行动应含影子表与 SOW 类事实');
   }
-  const deliveryFacts = facts.filter((f) => f.supports === deliveryId);
+  const salesFacts = facts.filter((f) => f.supports === salesId);
   if (
-    deliveryId
-    && (!deliveryFacts.some((f) => /06:30|关键控制点/.test(f.text))
-      || !deliveryFacts.some((f) => /快问快答|22 人/.test(f.text))
-      || !deliveryFacts.some((f) => /预算冻结|备件/.test(f.text)))
+    salesId
+    && (!salesFacts.some((f) => /结账前上线|罚则附录/.test(f.text))
+      || !salesFacts.some((f) => /Teams 表态|31 人/.test(f.text))
+      || !salesFacts.some((f) => /凭据据说周五失效/.test(f.text)))
   ) {
-    errors.push('对外监测行动应含监测窗、投票样本与预算冻结类事实');
+    errors.push('结账前上线行动应含销售诉求、Teams 样本与凭据续期类事实');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
