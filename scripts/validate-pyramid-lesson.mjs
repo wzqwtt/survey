@@ -14681,42 +14681,60 @@ const LESSON43_ONE_LINER =
   '把第 9 课与第 42 课复习过的「建议要写得能推动行动」用到改稿上：把总建议与并列行动写清楚，让读者知道下一步做什么；改完仍用原事实与原有不确定性。';
 
 const LESSON43_CONCLUSION =
-  '建议先别承诺下周一两家一律硬上线、跳过余下测试。厂商状态页事件与开放缺陷单还没核对完，还不确定；合同 SOW 附录是否涵盖客户影子 Excel 额外字段还不确定；罚则附录草案是否签回还不确定。请专业实施顾问与客户成功经理在四个工作日内（提议期限，非已承诺上线日）整理两家周次门禁上的未核实项清单；请法务运营对照 SOW 附录与客户影子 Excel 列出范围缺口；请客户成功经理向大客户经理说明第八周与第七周卡点，并写明 Teams 表态样本与客户测试凭据据说周五失效、续期审批与十二周剧本附录是否写清都还不确定。';
+  '建议本轮 A-17 试产良率先落实三项并列行动。炉温曲线存档与钢网验收记录还没核对完，还不确定。MES 放宽备注有没有经质量代表书面批准，还不确定。替代锡膏能不能混用还要等材料工程师签字，还不确定。工艺工程师与质量工程师在三个工作日内（提议期限，非已批准停线日）交付炉温、钢网与 AOI 短路位置的疑点清单；质量工程师整理 MES 备注录入信息与待质量代表确认条目；车间主任与品管课长维持每两小时抽检并记录替代锡膏批次号。十个工作日后再开试产例会（提议复盘节点）商议抽检频次与是否换钢网。';
 
 const LESSON43_DIAGRAM_TOP = LESSON43_CONCLUSION;
 
 const LESSON43_REASON_TITLES = [
-  '周次门禁与缺陷核对：专业实施顾问与客户成功经理在四个工作日内（提议期限）按「海博食品」「林易物流」卡在第八周、第七周的门禁，对照厂商状态页事件与开放缺陷单，列出还没核对完的 API 限流与映射疑点。',
-  '影子表与合同附录：在合同 SOW 附录是否涵盖客户影子 Excel 额外字段还不确定时，由法务运营把附录条款与客户表头逐项对照，把缺口写成可指派条目。',
-  '结账前上线口径：在罚则附录草案是否签回还不确定时，由客户成功经理向大客户经理说明两家实际周次卡点，并写明 Teams 表态样本与客户测试凭据据说周五失效、续期审批与十二周剧本附录是否写清都还不确定，不承诺下周一硬上线。',
+  '炉温钢网疑点清单：工艺工程师与质量工程师在三个工作日内（提议期限）对照炉温曲线存档、钢网验收记录与 AOI B 面短路位置，列出还没核对完的条目（纪要保留「可能跟钢网开孔或回流炉温区偏移有关，还不确定」）。',
+  'MES 放宽备注待批：在备注有没有经过质量代表书面批准还不确定时，由质量工程师导出 MES 备注录入人与时间戳，整理待质量代表确认条目。',
+  '抽检与锡膏批次：在替代锡膏能不能混用还要等材料工程师签字还不确定时，由车间主任与品管课长维持每两小时抽检并单录替代锡膏批次号；十个工作日后再开试产例会（提议复盘节点）商议是否改为半小时抽检或停线换钢网。',
 ];
 
-const LESSON43_SIDE_SNIPPET = '停车位编号重喷了漆，跟集成无关。';
+const LESSON43_SIDE_SNIPPET = '停车场道闸升级推迟了一周，也不影响 AOI。';
 
 const LESSON43_FACT_SNIPPETS = [
-  '过去八个季度，企业版新客按 Confluence 上的十二周上线剧本走周例会门禁；上季度没有在剧本里单列 API 限流场景。',
-  '本季「海博食品」卡在第八周集成测试、「林易物流」卡在第七周主数据校验；复盘纪要写可能跟 API 限流阈值或影子映射表字段不一致有关，还没对照厂商状态页事件与开放缺陷单核对完，还不确定。',
-  '客户 IT 发来一份影子 Excel 映射表，合同 SOW 附录是否涵盖额外字段还不确定；内部法务运营建议对照 SOW 附录后再承诺字段范围，排期好像还没定，还不确定。',
-  '大客户经理希望两家都在本季结账前上线；客户法务发来罚则附录草案，是否签回还不确定。',
-  '专业实施顾问主张加 sandbox 时长；客户成功经理主张范围冻结；客户成功频道里 Teams 表态约 8 人站冻结、约 6 人站变更单，频道编制大约 31 人，还不确定能不能代表整体意见。',
-  '客户测试凭据据说周五失效，续期要不要走客户安全团队审批、十二周剧本附录有没有写清流程，还不确定。',
+  '过去四轮试产，A-17 模组在 SMT 线换型后首 48 小时良率都在 92% 上下，工艺工程师一般按这个预期给班组排班。',
+  '本轮试产进入第三天，AOI 连续报 B 面焊盘区短路，工程部纪要写可能跟钢网开孔或回流炉温区偏移有关，还没对照本轮炉温曲线存档与钢网验收记录核对完，还不确定。',
+  'MES 里有一条未关闭的「临时放宽 AOI 阈值」备注，录入人好像是借调期满已离岗的同事，这条备注有没有经过质量代表书面批准还不确定。',
+  '品管课长想把抽检从每两小时加密到每半小时；车间主任主张先稳住物流节拍，再谈加人抽检。',
+  '采购刚送来替代锡膏批次合格证，与 BOM 指定品牌不一致，能不能混用还要等材料工程师签字，还不确定。',
+  '上次试产周会口头征询：约 5 人支持立即停线换钢网，约 4 人支持继续跑到 200 片再评估，参会大约 14 人，还不确定是否涵盖全部相关岗。',
 ];
 
-/** @type {string[]} 第42课主案例骨架禁用 */
-const LESSON43_BANNED_LESSON42_SKIN = [
+const LESSON43_MICRO_CORRECT_ID = 'A';
+
+/** @type {string[]} 第42课事实骨架禁用（主案例） */
+const LESSON43_BANNED_SKELETON = [
+  '先别承诺下',
+  '影子 Excel',
+  '共享盘有一份临时',
+  '标语刚挂',
+  '海博食品',
   '企业账单 CSV',
-  '华东区大客户包',
-  'runbook 里有没有收录',
-  'SRE 与 DBA',
-  '冷链运维',
-  '前置仓',
   '关键控制点',
-  '快问快答 7 人',
+  '快问快答',
   '备件预算冻结',
-  '误报时间线与未核实项',
+  '听说本财年',
+  '都还不确定的情况',
+  'runbook 里有没有收录',
   '对外交付说明',
-  '表具补气',
-  '缴费咨询',
+  '误报时间线与未核实项',
+];
+
+/** @type {string[]} 第42课微练习模板禁用 */
+const LESSON43_BANNED_MICRO_TEMPLATE = [
+  '去年定版',
+  '浏览量好像环比下降',
+  '生产 HIS 接口据说要变更窗口',
+  '12 条抽检',
+  '挂回链接',
+  '可演练话术清单',
+  '三份交付物',
+  '全面人工复核',
+  '编目组',
+  '流通部主任',
+  '分拣班长',
 ];
 
 const LESSON43_BANNED_LESSON9_SKIN = [
@@ -14794,19 +14812,13 @@ export function validateLesson43Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON43_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留企业新客上线案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留试产良率案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
   for (const banned of LESSON43_BANNED_LESSON9_SKIN) {
     if (text.includes(banned)) {
       errors.push(`第43课主案例不宜套用第9课行动标题：「${banned.slice(0, 18)}…」`);
-    }
-  }
-
-  for (const banned of LESSON43_BANNED_LESSON42_SKIN) {
-    if (text.includes(banned)) {
-      errors.push(`第43课不宜重复第42课案例骨架：「${banned.slice(0, 18)}…」`);
     }
   }
 
@@ -14830,17 +14842,27 @@ export function validateLesson43Content(text, root = process.cwd()) {
     errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON43_CONCLUSION）');
   }
 
-  if (structuredConclusion && /^在还没对照.{40,}还不确定前，建议/.test(structuredConclusion)) {
-    errors.push('结构版总建议宜用短句开头，不宜用超长「在……前」单句裹三个前提');
+  if (structuredConclusion && /先别承诺下/.test(structuredConclusion)) {
+    errors.push('结构版总建议宜用正面推进表述，不宜用「先别承诺下周全面/硬上线」式开头');
+  }
+
+  if (structuredConclusion && /都还不确定的情况/.test(structuredConclusion)) {
+    errors.push('结构版不宜使用「与……据说……都还不确定」式病句收尾');
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/下周一两家一律硬上线/.test(verbose)) {
-    errors.push('啰嗦版宜含过强的「下周一硬上线」式升格');
+  if (verbose && !/下周一全面停线/.test(verbose)) {
+    errors.push('啰嗦版宜含过强的一刀切停线/调阈值命令');
   }
 
   if (verbose && !verbose.includes(LESSON43_SIDE_SNIPPET)) {
     errors.push('啰嗦版宜含与建议无关的旁支');
+  }
+
+  for (const banned of LESSON43_BANNED_SKELETON) {
+    if (caseBlock.includes(banned)) {
+      errors.push(`主案例不宜沿用第42课事实骨架：「${banned.slice(0, 16)}…」`);
+    }
   }
 
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -14849,14 +14871,14 @@ export function validateLesson43Content(text, root = process.cwd()) {
       errors.push(`结构版行动标题应与图解一致：「${title.slice(0, 20)}…」`);
     }
   }
-  if (reasonTitles.filter((t) => /周次门禁|影子表与合同|结账前上线/.test(t)).length !== 3) {
-    errors.push('CaseCompare 结构版应有三条企业上线场景的并列行动');
+  if (reasonTitles.filter((t) => /炉温钢网|MES 放宽|抽检与锡膏/.test(t)).length !== 3) {
+    errors.push('CaseCompare 结构版应有三条试产良率场景的并列行动');
   }
 
-  const scopeIdx = reasonTitles.findIndex((t) => /影子表与合同/.test(t));
-  const salesIdx = reasonTitles.findIndex((t) => /结账前上线/.test(t));
-  if (scopeIdx >= 0 && salesIdx >= 0 && scopeIdx > salesIdx) {
-    errors.push('合同附录行动宜排在结账前上线口径之前');
+  const mesIdx = reasonTitles.findIndex((t) => /MES 放宽/.test(t));
+  const sampIdx = reasonTitles.findIndex((t) => /抽检与锡膏/.test(t));
+  if (mesIdx >= 0 && sampIdx >= 0 && mesIdx > sampIdx) {
+    errors.push('MES 备注行动宜排在抽检与锡膏批次之前');
   }
 
   if (!/同一批事实|不确定/.test(text)) {
@@ -14875,47 +14897,54 @@ export function validateLesson43Content(text, root = process.cwd()) {
     text.includes('reasons={')
       ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
       : '';
-  if (reasonsBlob && /绿植|停车位/.test(reasonsBlob)) {
-    errors.push('结构版不得把绿植或停车位旁支升格为并列行动');
+  if (reasonsBlob && /南瓜粥|道闸升级/.test(reasonsBlob)) {
+    errors.push('结构版不得把食堂或道闸旁支升格为并列行动');
   }
 
-  if (!/海博食品|林易物流|专业实施顾问|客户成功经理/.test(caseBlock)) {
-    errors.push('主案例宜使用 SaaS 企业新客上线延期场景及已出现角色');
+  if (!/A-17|工艺工程师|质量工程师|车间主任/.test(caseBlock)) {
+    errors.push('主案例宜使用试产良率场景及啰嗦版已出现角色');
   }
 
   errors.push(...validateLesson43Diagram(root, text));
 
-  if (!/correctId="B"/.test(text)) {
-    errors.push('MicroExercise 正确答案应为 B');
+  const correctMicro = text.match(/correctId="([ABC])"/)?.[1] ?? '';
+  if (correctMicro !== LESSON43_MICRO_CORRECT_ID) {
+    errors.push(`MicroExercise 正确答案应为 ${LESSON43_MICRO_CORRECT_ID}（本课不固定选 B）`);
   }
 
   const microBlock = text.includes('<MicroExercise')
     ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
     : '';
 
-  const bannedMicroScenes =
-    /海博食品|林易物流|企业账单 CSV|城燃|表具补气|三甲|自助机退号|护士长|三份交付物|挂回链接|可演练话术清单/;
-  if (microBlock && bannedMicroScenes.test(microBlock)) {
-    errors.push('MicroExercise 不应重复主案例或第42课微练习模板场景/句式');
+  if (microBlock) {
+    for (const banned of LESSON43_BANNED_MICRO_TEMPLATE) {
+      if (microBlock.includes(banned)) {
+        errors.push(`MicroExercise 不宜沿用第42课微练习模板：「${banned.slice(0, 14)}…」`);
+      }
+    }
   }
-  if (microBlock && !/图书馆|通借|分拣/.test(microBlock)) {
-    errors.push('MicroExercise 宜使用市图书馆通借分拣错箱场景');
+  if (microBlock && !/责任编辑|注号不一致|校对组长/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用期刊编校注号不一致场景');
   }
 
   if (microBlock) {
-    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/分拣班长|信息部|编目组|流通部主任/.test(optionB)) {
-      errors.push('MicroExercise B 指派角色应来自题干（分拣/信息/编目/流通）');
+    const correctKey = `id: '${LESSON43_MICRO_CORRECT_ID}'`;
+    const optionCorrect =
+      microBlock.match(new RegExp(`${correctKey}[\\s\\S]*?text:\\s*'([^']+)'`))?.[1] ?? '';
+    if (optionCorrect && !/责任编辑|校对组长|排版外包接口人/.test(optionCorrect)) {
+      errors.push('MicroExercise 正确选项指派角色应全部来自题干');
     }
-    if (optionB && !/还不|据说|不宜/.test(optionB)) {
-      errors.push('MicroExercise B 应保留不确定措辞');
+    if (optionCorrect && !/注号|字段表|排期/.test(optionCorrect)) {
+      errors.push('MicroExercise 正确选项动作应对准题干注号不一致问题');
     }
-    const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionC && /分拣班长与信息部|提议期限/.test(optionC)) {
-      errors.push('MicroExercise C 宜只堆现象，不含可执行安排');
+    if (optionCorrect && /还不确定前就召集|还不确定前就拍板/.test(optionCorrect)) {
+      errors.push('正确选项不宜在不确定未核前就写「拍板决定」');
+    }
+    if (optionCorrect && !/还不|不宜|不确定/.test(optionCorrect)) {
+      errors.push('MicroExercise 正确选项应保留不确定措辞');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
-    if (explanation && !/谁做什么|指派|可执行|推动/.test(explanation)) {
+    if (explanation && !/责任编辑|推动|行动|字段表/.test(explanation)) {
       errors.push('MicroExercise 解析应点明角色与可执行性');
     }
   }
@@ -14992,14 +15021,11 @@ export function validateLesson43Diagram(root, lessonText = '') {
   if (topText !== LESSON43_DIAGRAM_TOP) {
     errors.push('图顶层应与 LESSON43_DIAGRAM_TOP 逐字一致');
   }
-  if (
-    !/提议期限|别承诺|硬上线|未核实项|范围缺口/.test(topText)
-    || !/海博食品|林易物流|法务运营/.test(topText)
-  ) {
-    errors.push('图顶层应是可执行的总建议（含分工、清单与不宜硬上线）');
+  if (!/落实三项|A-17|提议期限|疑点清单/.test(topText)) {
+    errors.push('图顶层应是正面行动型总建议（含分工与清单）');
   }
-  if (/核对条件与排期|摸清意愿|误报时间线/.test(topText)) {
-    errors.push('图顶层不宜套用第9/42课固定行动标题句式');
+  if (/先别承诺下|影子 Excel|误报时间线|结账前上线口径/.test(topText)) {
+    errors.push('图顶层不宜沿用第42课否定式或固定行动标题');
   }
 
   const middle = diagram.levels?.find((l) => l.layer === 'middle');
@@ -15026,7 +15052,7 @@ export function validateLesson43Diagram(root, lessonText = '') {
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
   if (facts.length !== 6) {
-    errors.push('图底层应含企业新客上线案例六条事实');
+    errors.push('图底层应含试产良率案例六条事实');
   }
 
   for (const snippet of LESSON43_FACT_SNIPPETS) {
@@ -15052,36 +15078,36 @@ export function validateLesson43Diagram(root, lessonText = '') {
     }
   }
 
-  const gateId = actionItems.find((i) => /周次门禁/.test(i.text ?? ''))?.id;
-  const scopeId = actionItems.find((i) => /影子表与合同/.test(i.text ?? ''))?.id;
-  const salesId = actionItems.find((i) => /结账前上线/.test(i.text ?? ''))?.id;
-  if (scopeId && salesId) {
-    const scopePos = actionItems.indexOf(actionItems.find((i) => i.id === scopeId));
-    const salesPos = actionItems.indexOf(actionItems.find((i) => i.id === salesId));
-    if (scopePos > salesPos) {
-      errors.push('图中合同附录行动宜排在结账前上线口径之前');
+  const heatId = actionItems.find((i) => /炉温钢网/.test(i.text ?? ''))?.id;
+  const mesId = actionItems.find((i) => /MES 放宽/.test(i.text ?? ''))?.id;
+  const sampId = actionItems.find((i) => /抽检与锡膏/.test(i.text ?? ''))?.id;
+  if (mesId && sampId) {
+    const mesPos = actionItems.indexOf(actionItems.find((i) => i.id === mesId));
+    const sampPos = actionItems.indexOf(actionItems.find((i) => i.id === sampId));
+    if (mesPos > sampPos) {
+      errors.push('图中 MES 行动宜排在抽检与锡膏之前');
     }
   }
-  const gateFacts = facts.filter((f) => f.supports === gateId);
+  const heatFacts = facts.filter((f) => f.supports === heatId);
   if (
-    gateId
-    && (!gateFacts.some((f) => /八个季度|十二周上线剧本/.test(f.text))
-      || !gateFacts.some((f) => /海博食品|状态页/.test(f.text)))
+    heatId
+    && (!heatFacts.some((f) => /四轮试产|92%/.test(f.text))
+      || !heatFacts.some((f) => /炉温曲线|钢网验收/.test(f.text)))
   ) {
-    errors.push('周次门禁行动应含上线剧本惯例与海博/林易卡点类事实');
+    errors.push('炉温钢网行动应含试产惯例与短路/AOI 类事实');
   }
-  const scopeFacts = facts.filter((f) => f.supports === scopeId);
-  if (scopeId && !scopeFacts.some((f) => /影子 Excel|SOW/.test(f.text))) {
-    errors.push('合同附录行动应含影子表与 SOW 类事实');
+  const mesFacts = facts.filter((f) => f.supports === mesId);
+  if (mesId && !mesFacts.some((f) => /MES|AOI 阈值/.test(f.text))) {
+    errors.push('MES 行动应含放宽备注类事实');
   }
-  const salesFacts = facts.filter((f) => f.supports === salesId);
+  const sampFacts = facts.filter((f) => f.supports === sampId);
   if (
-    salesId
-    && (!salesFacts.some((f) => /结账前上线|罚则附录/.test(f.text))
-      || !salesFacts.some((f) => /Teams 表态|31 人/.test(f.text))
-      || !salesFacts.some((f) => /凭据据说周五失效/.test(f.text)))
+    sampId
+    && (!sampFacts.some((f) => /品管课长|每两小时/.test(f.text))
+      || !sampFacts.some((f) => /锡膏|材料工程师/.test(f.text))
+      || !sampFacts.some((f) => /停线换钢网|14 人/.test(f.text)))
   ) {
-    errors.push('结账前上线行动应含销售诉求、Teams 样本与凭据续期类事实');
+    errors.push('抽检行动应含抽检分歧、锡膏与周会征询类事实');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
