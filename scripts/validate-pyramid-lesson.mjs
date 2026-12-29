@@ -234,6 +234,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson42Content(text, root));
   }
 
+  if (fm?.lesson === '43') {
+    errors.push(...validateLesson43Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -14665,6 +14669,464 @@ export function validateLesson42Diagram(root, lessonText = '') {
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (caseConclusion && caseConclusion !== LESSON42_CONCLUSION) {
     errors.push('课文 conclusion 应与 LESSON42_CONCLUSION 逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON43_RECAP_LESSON42 =
+  '间隔回顾第 9 课——建议要写得能推动行动；事实与原有不确定性保持原样。';
+
+const LESSON43_ONE_LINER =
+  '把第 9 课与第 42 课复习过的「建议要写得能推动行动」用到改稿上：把总建议与并列行动写清楚，让读者知道下一步做什么；改完仍用原事实与原有不确定性。';
+
+const LESSON43_CONCLUSION =
+  '建议用两周（提议试跑周期，非已承诺全员切换日）试跑统一初始化脚本与固定答疑窗口：平台组五个工作日内（提议期限）交付脚本试跑版；IT 服务台在试跑第二周（提议节点）完成首批新入职环境安装并公布答疑排班；工程效率组在试跑结束后汇总反馈并定版。试跑中一并核实 Mac 与部分 Linux 发行版兼容性还不确定、权限申请耗时好像还没单独统计、终端软件白名单增补说明是否算已生效安装边界还不确定等事项。';
+
+const LESSON43_DIAGRAM_TOP = LESSON43_CONCLUSION;
+
+const LESSON43_REASON_TITLES = [
+  '脚本与清单定稿：平台组与工程效率组在五个工作日内（提议期限）对照脚本仓库环境变量模板与现行密钥轮转规范，交付统一初始化脚本试跑版，并列出 Mac 与部分 Linux 发行版兼容性还不确定的待核实项。',
+  '首批安装与答疑排班：IT 服务台在试跑第二周（提议节点）用脚本为下一批新入职研发完成开发环境安装，并公布固定答疑窗口排班表；权限申请平均耗时好像还没从工单系统单独拉出统计，试跑期间记录工单耗时备查。',
+  '试跑汇总与定版：工程效率组在两周试跑结束后（提议复盘节点）汇总脚本覆盖与答疑反馈；终端软件白名单增补说明是否算已生效的安装边界还不确定，核实前不宜对外写「Wiki 入口全部下线」。',
+];
+
+const LESSON43_SIDE_SNIPPET = '茶水间换了一批纸杯图案，与搭建环境无关。';
+
+const LESSON43_FACT_SNIPPETS = [
+  '过去八个季度，新入职研发都在入职第一周手工对照旧版 Wiki 装工具链，IT 服务台一般按这个节奏排班。',
+  '平台组草稿写统一初始化脚本可能覆盖八成常用仓库，但 Mac 与部分 Linux 发行版的兼容性还不确定。',
+  '权限申请平均耗时好像还没从工单系统单独拉出统计，还不确定能不能用来设试跑目标。',
+  '业务方希望下月起全员只用脚本、不再翻 Wiki；安全合规转发过一份终端软件白名单增补说明，是否算已生效的安装边界还不确定。',
+  '有的团队主张固定每周二、四下午答疑窗口，有的人主张按队列随到随答，试点编制大约多少人为宜还不确定。',
+  '脚本仓库里有一份去年留下的环境变量模板，和现行密钥轮转规范是否一致还没对照完，还不确定。',
+];
+
+const LESSON43_MICRO_CORRECT_ID = 'A';
+
+/** @type {string[]} 第42课事实骨架禁用（主案例） */
+const LESSON43_BANNED_SKELETON = [
+  '先别承诺下',
+  '影子 Excel',
+  '共享盘有一份临时',
+  '标语刚挂',
+  '海博食品',
+  '企业账单 CSV',
+  '关键控制点',
+  '快问快答',
+  '备件预算冻结',
+  '听说本财年',
+  '都还不确定的情况',
+  'runbook 里有没有收录',
+  '对外交付说明',
+  '误报时间线与未核实项',
+  '借调期满已离岗',
+  '去年离职同事',
+  '口头征询',
+];
+
+/** @type {string[]} 第42课微练习模板禁用 */
+const LESSON43_BANNED_MICRO_TEMPLATE = [
+  '去年定版',
+  '浏览量好像环比下降',
+  '生产 HIS 接口据说要变更窗口',
+  '12 条抽检',
+  '挂回链接',
+  '可演练话术清单',
+  '三份交付物',
+  '全面人工复核',
+  '编目组',
+  '流通部主任',
+  '分拣班长',
+];
+
+const LESSON43_BANNED_LESSON9_SKIN = [
+  '核对条件与排期',
+  '摸清意愿',
+  '限定并排试点',
+  '保留前台登记领钥匙',
+  '三楼会议室',
+];
+
+/**
+ * Lesson 43 semantics: application — provoke action recommendations (lessons 9 & 42) on a draft.
+ */
+export function validateLesson43Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第43课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON43_RECAP_LESSON42) || !/上一课.*第\s*42\s*课.*我们练过/.test(text)) {
+    errors.push('上节回顾应与规定的第42课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|改稿|把第\s*9\s*课与第\s*42\s*课/.test(text)) {
+    errors.push('应写明本节是应用练习：把第9课/第42课建议写得能推动行动用到草稿上改稿');
+  }
+
+  if (!/应用练习|不是新原理课/.test(text)) {
+    errors.push('应写明本课是应用练习，不是新原理课');
+  }
+
+  if (!/不是间隔复习/.test(text)) {
+    errors.push('应点出本课不是间隔复习课');
+  }
+
+  if (!/How to Deal with Action Ideas|provoke action|lead to change/i.test(text)) {
+    errors.push('应引用课程页 How to Deal with Action Ideas 及 provoke action / lead to change');
+  }
+
+  if (!text.includes(LESSON42_CHECK_9)) {
+    errors.push('第9课要点表述应与已上线课文逐字一致');
+  }
+
+  for (const step of [LESSON42_STEP_1, LESSON42_STEP_2, LESSON42_STEP_3, LESSON42_STEP_4]) {
+    if (!text.includes(step)) {
+      errors.push('行动建议教学设计四步应与第9课/第42课逐字一致');
+      break;
+    }
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('行动步骤与应用步骤应标明为教学设计');
+  }
+
+  if (!/先写出可执行的总建议/.test(text) || !/再列同一层次的并列行动/.test(text) || !/最后才挂事实/.test(text)) {
+    errors.push('正文应写明应用改稿三步：总建议、并列行动、挂事实');
+  }
+
+  if (!/不得偷偷加码|同一批事实/.test(text)) {
+    errors.push('应强调改稿后仍用原事实，不得偷偷加码');
+  }
+
+  if (!/^sidebar_position:\s*44$/m.test(text)) {
+    errors.push('sidebar_position 应为 44');
+  }
+
+  const readerProse = text.replace(/^import[^\n]+\n/gm, '').replace(/<CollapsiblePanel[\s\S]*?<\/CollapsiblePanel>/g, '');
+  if (/撰写本节前已打开|本课不引用页码|后续课次只作衔接|不提前写尚未定稿的下一课/.test(readerProse)) {
+    errors.push('读者正文不宜夹带写作过程或审校注释');
+  }
+  if (/不整篇重讲第\s*11\s*课.*第\s*38\s*课.*第\s*39\s*课.*第\s*4\s*课/.test(readerProse)) {
+    errors.push('读者正文不宜用长串否定句罗列各课「不作为本课核心」');
+  }
+
+  for (const snippet of LESSON43_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留入职环境脚本化案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON43_BANNED_LESSON9_SKIN) {
+    if (text.includes(banned)) {
+      errors.push(`第43课主案例不宜套用第9课行动标题：「${banned.slice(0, 18)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定', '据说'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (caseBlock && /scq=\{\{/.test(caseBlock)) {
+    errors.push('本课 CaseCompare 不宜使用 scq');
+  }
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON43_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON43_CONCLUSION）');
+  }
+
+  if (structuredConclusion && /先别承诺下/.test(structuredConclusion)) {
+    errors.push('结构版总建议宜用正面推进表述，不宜用「先别承诺下周全面/硬上线」式开头');
+  }
+
+  if (structuredConclusion && /都还不确定的情况/.test(structuredConclusion)) {
+    errors.push('结构版不宜使用「与……据说……都还不确定」式病句收尾');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/Wiki 入口全部下线|只许跑脚本/.test(verbose)) {
+    errors.push('啰嗦版宜含过强的一刀切 Wiki 下线/只许跑脚本命令');
+  }
+
+  if (verbose && !verbose.includes(LESSON43_SIDE_SNIPPET)) {
+    errors.push('啰嗦版宜含与建议无关的旁支');
+  }
+
+  for (const banned of LESSON43_BANNED_SKELETON) {
+    if (caseBlock.includes(banned)) {
+      errors.push(`主案例不宜沿用第42课事实骨架：「${banned.slice(0, 16)}…」`);
+    }
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON43_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版行动标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  if (reasonTitles.filter((t) => /脚本与清单|首批安装|试跑汇总/.test(t)).length !== 3) {
+    errors.push('CaseCompare 结构版应有三条主动改进落地场景的并列行动');
+  }
+
+  if (caseBlock && /A-17|SMT 试产|炉温钢网|MES 放宽|暂不予|暂缓全面/.test(caseBlock)) {
+    errors.push('主案例应为主动改进试跑落地，不宜沿用异常复盘暂缓变更链条');
+  }
+
+  const scriptIdx = reasonTitles.findIndex((t) => /脚本与清单/.test(t));
+  const pilotIdx = reasonTitles.findIndex((t) => /首批安装/.test(t));
+  if (scriptIdx >= 0 && pilotIdx >= 0 && scriptIdx > pilotIdx) {
+    errors.push('脚本定稿行动宜排在首批安装之前');
+  }
+
+  if (!/同一批事实|不确定/.test(text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/推动行动|可执行|并列行动/.test(text)) {
+    errors.push('compareNotes 或正文应点明差别在建议是否写得能推动行动');
+  }
+
+  if (caseBlock && !/原创教学建议|并非.*唯一方案|提议期限/.test(text)) {
+    errors.push('结构版示范期限宜标明为提议期限或原创教学建议');
+  }
+
+  const reasonsBlob =
+    text.includes('reasons={')
+      ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
+      : '';
+  if (reasonsBlob && /纸杯图案/.test(reasonsBlob)) {
+    errors.push('结构版不得把茶水间旁支升格为并列行动');
+  }
+
+  if (!/Wiki|平台组|工程效率组|IT 服务台/.test(caseBlock)) {
+    errors.push('主案例宜使用研发入职环境脚本化场景及啰嗦版已出现角色');
+  }
+
+  if (structuredConclusion && !/提议试跑|两周/.test(structuredConclusion)) {
+    errors.push('结构版宜用正面两周试跑推进表述，而非暂缓全面变更');
+  }
+
+  if (structuredConclusion && /先别承诺|暂缓全面停线/.test(structuredConclusion)) {
+    errors.push('结构版总建议不宜用「先别承诺全面变更」式旧套路');
+  }
+
+  errors.push(...validateLesson43Diagram(root, text));
+
+  const correctMicro = text.match(/correctId="([ABC])"/)?.[1] ?? '';
+  if (correctMicro !== LESSON43_MICRO_CORRECT_ID) {
+    errors.push(`MicroExercise 正确答案应为 ${LESSON43_MICRO_CORRECT_ID}（本课不固定选 B）`);
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  if (microBlock) {
+    for (const banned of LESSON43_BANNED_MICRO_TEMPLATE) {
+      if (microBlock.includes(banned)) {
+        errors.push(`MicroExercise 不宜沿用第42课微练习模板：「${banned.slice(0, 14)}…」`);
+      }
+    }
+  }
+  if (microBlock && !/责任编辑|注号不一致|校对组长/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用期刊编校注号不一致场景');
+  }
+
+  if (microBlock) {
+    const correctKey = `id: '${LESSON43_MICRO_CORRECT_ID}'`;
+    const optionCorrect =
+      microBlock.match(new RegExp(`${correctKey}[\\s\\S]*?text:\\s*'([^']+)'`))?.[1] ?? '';
+    if (optionCorrect && !/责任编辑|校对组长|排版外包接口人/.test(optionCorrect)) {
+      errors.push('MicroExercise 正确选项指派角色应全部来自题干');
+    }
+    if (optionCorrect && !/注号|字段表|排期/.test(optionCorrect)) {
+      errors.push('MicroExercise 正确选项动作应对准题干注号不一致问题');
+    }
+    if (optionCorrect && /还不确定前就召集|还不确定前就拍板/.test(optionCorrect)) {
+      errors.push('正确选项不宜在不确定未核前就写「拍板决定」');
+    }
+    if (optionCorrect && !/还不|不宜|不确定/.test(optionCorrect)) {
+      errors.push('MicroExercise 正确选项应保留不确定措辞');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/责任编辑|推动|行动|字段表/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明角色与可执行性');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON43_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第43课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-29"/.test(text) || !/^date:\s*2026-12-29$/m.test(text)) {
+    errors.push('日期应为 2026-12-29（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l43 = roadmap.lessons?.find((l) => l.lesson === 43);
+      if (!l43 || l43.title !== '应用：建议要写得能推动行动') {
+        errors.push('路线图应有第 43 课「应用：建议要写得能推动行动」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 43 diagram: top = actionable recommendation; middle = parallel actions; facts align.
+ */
+export function validateLesson43Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-43-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-43-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-43-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/应用练习|推动行动|并列行动|可执行/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明应用练习第9课建议写得能推动行动');
+  }
+  if (/面向编辑|内部提示/.test(diagram.caption ?? '')) {
+    errors.push('图注不宜写面向编辑的内部提示词');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON43_DIAGRAM_TOP) {
+    errors.push('图顶层应与 LESSON43_DIAGRAM_TOP 逐字一致');
+  }
+  if (!/两周|试跑|脚本试跑版|提议试跑/.test(topText)) {
+    errors.push('图顶层应是主动改进试跑型总建议');
+  }
+  if (/先别承诺下|影子 Excel|误报时间线|结账前上线口径|A-17 试产|炉温钢网/.test(topText)) {
+    errors.push('图顶层不宜沿用异常复盘暂缓变更或第42课否定式套路');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+  if (/^情景$|^变化$|^问题$/.test(middle.label ?? '')) {
+    errors.push('图的中层不宜仅用情景/变化/问题类别词');
+  }
+
+  const actionItems = middle.items ?? [];
+  const actionIds = new Set(actionItems.map((i) => i.id));
+  if (actionItems.length !== 3) {
+    errors.push('图的中层应正好三条并列行动');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = actionItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON43_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与行动标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含入职环境脚本化案例六条事实');
+  }
+
+  for (const snippet of LESSON43_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r3',
+    f5: 'r2',
+    f6: 'r1',
+  };
+  for (const f of facts) {
+    if (!f.supports || !actionIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效行动 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}`);
+    }
+  }
+
+  const scriptId = actionItems.find((i) => /脚本与清单/.test(i.text ?? ''))?.id;
+  const pilotId = actionItems.find((i) => /首批安装/.test(i.text ?? ''))?.id;
+  const wrapId = actionItems.find((i) => /试跑汇总/.test(i.text ?? ''))?.id;
+  if (scriptId && pilotId) {
+    const scriptPos = actionItems.indexOf(actionItems.find((i) => i.id === scriptId));
+    const pilotPos = actionItems.indexOf(actionItems.find((i) => i.id === pilotId));
+    if (scriptPos > pilotPos) {
+      errors.push('图中脚本定稿行动宜排在首批安装之前');
+    }
+  }
+  const scriptFacts = facts.filter((f) => f.supports === scriptId);
+  if (
+    scriptId
+    && (!scriptFacts.some((f) => /八个季度|Wiki 装工具链/.test(f.text))
+      || !scriptFacts.some((f) => /Mac 与部分 Linux|密钥轮转/.test(f.text)))
+  ) {
+    errors.push('脚本定稿行动应含 Wiki 惯例与兼容性/模板类事实');
+  }
+  const pilotFacts = facts.filter((f) => f.supports === pilotId);
+  if (
+    pilotId
+    && (!pilotFacts.some((f) => /权限申请平均耗时/.test(f.text))
+      || !pilotFacts.some((f) => /答疑窗口/.test(f.text)))
+  ) {
+    errors.push('首批安装行动应含权限耗时与答疑窗口类事实');
+  }
+  const wrapFacts = facts.filter((f) => f.supports === wrapId);
+  if (wrapId && !wrapFacts.some((f) => /白名单增补说明/.test(f.text))) {
+    errors.push('试跑汇总行动应含白名单边界类事实');
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON43_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON43_CONCLUSION 逐字一致');
   }
 
   return errors;
