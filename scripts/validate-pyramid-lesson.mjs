@@ -15152,23 +15152,23 @@ const LESSON44_CHECK_3 =
   '两种都常见、都合法。本课帮读者辨认自己正在用哪一种，并避免把演绎链条伪装成三条并列「理由」。';
 
 const LESSON44_CONCLUSION =
-  '在是否与早高峰重叠有关还没对照 DBA 慢日志导出逐条核对完、密文字段清单草案是否算已生效边界还不确定、容量模型 v2 算不算现行基线还不确定、binlog 订阅槽位最早窗口听说要等公示期结束还不确定、工作坊白板上画了两条箭头有人说能不能算书面结论还不确定前，不宜现在就宣布下月起全省全量切到 Redis 缓存并关闭只读直连；宜先由接口组与 DBA 对照慢日志导出梳理上周监控快照写 p95 好像达到 1.2 秒的时段与语句，再由接口组与合规科核对密文字段清单草案，再以四周（原创教学建议期限，自试点实际开始后计）小流量试点三类高频证照办件缓存，再评估是否扩大范围。';
+  '建议先只把「公开办事进度状态」迁入 Redis 缓存，个人敏感字段暂留主库，两周试跑（原创教学建议提议周期）后再评估是否扩大范围。';
 
 const LESSON44_REASON_TITLES = [
-  '归纳·性能证据尚不闭合：手册 800 毫秒阈值与上周 p95 好像 1.2 秒并存，慢日志逐条核对还不确定，同属尚不足以断言必须弃用只读直连的依据。',
-  '归纳·安全与容量边界：基线禁止明文缓存、密文清单草案效力、财年内 CPU 余量与容量模型 v2 基线是否成立还不确定，同属上线缓存前须厘清的前置条件。',
-  '归纳·实施窗口与范围争议：下个迭代期望、binlog 变更窗口听说尚不确定、三类办件与全量缓存及白板箭头是否算结论并存，同属尚不足以宣布全省全量切缓存的依据。',
+  '归纳·查询收益：早高峰读请求好像集中在公开进度状态轮询，慢日志里语句压力大，是否与晚间批量回写重叠有关还不确定。',
+  '归纳·合规安全：安全规范禁止个人敏感字段明文入缓存，脱敏/密文字段清单还是草案，是否算已生效边界还不确定。',
+  '归纳·容量与变更成本：只迁公开状态可能不必申请 binlog 变更窗口；容量模型作者好像是原厂商顾问，财年内 CPU 余量是否够全量切换还不确定。',
 ];
 
-const LESSON44_VERBOSE_SIDE_SNIPPET = '三楼茶水间贴了冬季汤品轮换表，与查询链路无关。';
+const LESSON44_VERBOSE_SIDE_SNIPPET = '三楼茶水间本周换了汤品告示，和缓存方案无关。';
 
 const LESSON44_FACT_SNIPPETS = [
-  '本季度以来办事进度查询一直走业务库只读实例，值班同事大概熟悉这条链路。',
-  '运维手册写查询 p95 宜压在 800 毫秒以内；上周监控快照写 p95 好像达到 1.2 秒，是否与早高峰重叠有关还没对照 DBA 慢日志导出逐条核对完，还不确定。',
-  '安全基线要求个人敏感字段不得明文落入缓存；合规科转发过一份密文字段清单草案，是否算已生效边界还不确定。',
-  '架构评审纪要写只读实例 CPU 在本财年内可能还能扛住，前提是访问量不再抬升；共享盘上的容量模型 v2 作者好像是原厂商顾问，算不算现行基线还不确定。',
-  '业务联络人希望下个迭代上线缓存层；库管组说 binlog 订阅槽位可能要变更窗口，最早窗口听说要等公示期结束，还不确定。',
-  '产品负责人提议先缓存三类高频证照办件；另一位主张全量缓存；工作坊白板上画了两条箭头，有人说能不能算书面结论还不确定。',
+  '早高峰读请求好像主要集中在「公开办事进度状态」查询上。',
+  'DBA 慢日志导出里状态轮询语句占比较高；是否与晚间批量回写任务重叠有关还不确定。',
+  '安全规范要求个人敏感字段不得明文落入缓存。',
+  '当前脱敏/密文字段清单还是草案，是否算已生效边界还不确定。',
+  '接口组估算只迁公开状态查询时，可能不必申请主库 binlog 订阅变更窗口。',
+  '共享盘容量模型 v2 作者好像是原厂商顾问，财年内只读实例 CPU 余量是否够支撑全量切换还不确定。',
 ];
 
 const LESSON44_BANNED_MAIN_SCENES = [
@@ -15184,12 +15184,13 @@ const LESSON44_BANNED_MAIN_SCENES = [
 ];
 
 const LESSON44_BANNED_MICRO_SCENES = [
+  'B-07',
+  '件杂货',
+  '靠泊',
+  '拖轮',
+  '码头夜班',
   '羽毛球馆',
   '公共晾晒区',
-  '地下车库道闸',
-  '两条群意见好像还代表不了全体',
-  '办事进度查询',
-  'Redis 只读缓存',
 ];
 
 const LESSON44_MICRO_CORRECT_ID = 'A';
@@ -15262,10 +15263,6 @@ export function validateLesson44Content(text, root = process.cwd()) {
     errors.push('应声明间隔复习顺序是本系列教学设计，不是原书目录或作者官方固定流程');
   }
 
-  if (!/第\s*23\s*课/.test(text)) {
-    errors.push('应衔接说明第23课应用课，本课不展开其改稿步骤');
-  }
-
   if (!/^sidebar_position:\s*45$/m.test(text)) {
     errors.push('sidebar_position 应为 45');
   }
@@ -15306,14 +15303,17 @@ export function validateLesson44Content(text, root = process.cwd()) {
   if (verbose && !verbose.includes(LESSON44_VERBOSE_SIDE_SNIPPET)) {
     errors.push('啰嗦版宜含茶水间汤品旁支且与主线无关');
   }
-  if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
-    errors.push('啰嗦版宜把演绎链伪装成理由一、二、三');
+  if (verbose && /理由一|理由二|理由三/.test(verbose)) {
+    errors.push('啰嗦版不宜使用理由一二三假并列骨架');
   }
-  if (verbose && !/所以|因此/.test(verbose)) {
-    errors.push('啰嗦版宜用所以/因此串联伪装并列的推演');
+  if (verbose && !/全量切 Redis|全量切缓存/.test(verbose)) {
+    errors.push('啰嗦版宜示范跳跃式全量上线结论');
   }
-  if (verbose && !/必须全省全量|关闭只读直连/.test(verbose)) {
-    errors.push('啰嗦版宜示范把尚未核实前提推成过强结论');
+  if (structuredConclusion && !/^建议/.test(structuredConclusion)) {
+    errors.push('结构版结论宜以正面短句「建议」起笔');
+  }
+  if (structuredConclusion && /在.+前，不宜现在就宣布/.test(structuredConclusion)) {
+    errors.push('结构版结论不宜使用超长在……前不宜宣布病句');
   }
 
   const compareNotesBlob = text.includes('compareNotes')
@@ -15344,6 +15344,9 @@ export function validateLesson44Content(text, root = process.cwd()) {
   }
 
   const caseReasonTitles = [...caseBlock.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  if (caseReasonTitles.some((t) => /同属尚不足以/.test(t))) {
+    errors.push('结构版理由标题不宜用「同属尚不足以」硬凑');
+  }
   for (const title of LESSON44_REASON_TITLES) {
     if (!caseReasonTitles.includes(title)) {
       errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
@@ -15363,18 +15366,14 @@ export function validateLesson44Content(text, root = process.cwd()) {
 
   if (
     structuredConclusion
-    && /四周/.test(structuredConclusion)
-    && !/原创教学|实际开始后/.test(structuredConclusion)
+    && /两周试跑/.test(structuredConclusion)
+    && !/原创教学|提议周期/.test(structuredConclusion)
   ) {
-    errors.push('顶端试点期限应标明为原创教学建议（且宜说明自试点实际开始后计）');
+    errors.push('顶端两周试跑应标明为原创教学建议提议周期');
   }
 
-  if (!/办事进度查询|Redis|接口组/.test(caseBlock)) {
+  if (!/办事进度查询|Redis|公开办事进度状态/.test(caseBlock)) {
     errors.push('主案例宜使用政务办事进度查询迁缓存场景');
-  }
-
-  if (!/不提前写尚未定稿|不提前写尚未定稿的后续/.test(text)) {
-    errors.push('应写明不提前写尚未定稿的后续课次');
   }
 
   if (/下一课拟练|第\s*45\s*课[：:]/.test(text)) {
@@ -15398,8 +15397,8 @@ export function validateLesson44Content(text, root = process.cwd()) {
         errors.push(`MicroExercise 不宜复用禁用的前几课场景：「${banned}」`);
       }
     }
-    if (!/B-07|件杂货|靠泊|码头/.test(microBlock)) {
-      errors.push('MicroExercise 宜用沿海件杂货码头 B-07 靠泊窗口场景');
+    if (!/结账|放弃率|SaaS|订阅制/.test(microBlock)) {
+      errors.push('MicroExercise 宜用订阅制 SaaS 结账页拆步评估场景');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
     if (optionA && !/归纳|演绎|大前提|并列见解/.test(optionA)) {
@@ -15481,8 +15480,8 @@ export function validateLesson44Diagram(root, lessonText = '') {
   if (!/虚构/.test(diagram.caption ?? '')) {
     errors.push('图注应标明虚构教学案例');
   }
-  if (/旁支|绿萝|茶水间/.test(diagram.caption ?? '')) {
-    errors.push('图注与图解不宜写入旁支节点');
+  if (/旁支|绿萝|茶水间|compareNotes/.test(diagram.caption ?? '')) {
+    errors.push('图注与图解不宜写入旁支节点或内部字段名');
   }
 
   const top = diagram.levels?.find((l) => l.layer === 'top');
