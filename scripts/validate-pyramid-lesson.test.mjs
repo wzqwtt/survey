@@ -4130,26 +4130,28 @@ one_liner: x
 test('validateLesson44Diagram rejects wrong fact count', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const diagramPath = path.join(root, 'src/data');
-  const backup = fs.existsSync(path.join(diagramPath, 'pyramid-lesson-44-diagram.json'))
-    ? fs.readFileSync(path.join(diagramPath, 'pyramid-lesson-44-diagram.json'), 'utf8')
-    : null;
-  if (!backup) {
+  const diagramFile = path.join(diagramPath, 'pyramid-lesson-44-diagram.json');
+  if (!fs.existsSync(diagramFile)) {
     return;
   }
-  fs.writeFileSync(
-    path.join(diagramPath, 'pyramid-lesson-44-diagram.json'),
-    JSON.stringify({
-      caption: '间隔复习 归纳 演绎 虚构',
-      levels: [
-        {layer: 'top', label: '顶端', items: [{id: 's1', text: 'x'}]},
-        {layer: 'middle', items: [{id: 'r1', text: 'a'}, {id: 'r2', text: 'b'}, {id: 'r3', text: 'c'}, {id: 'r4', text: 'd'}]},
-        {layer: 'bottom', id: 'facts', items: [{id: 'f1', supports: 'r1', text: 'one'}]},
-      ],
-    }),
-  );
-  const errors = validateLesson44Diagram(root);
-  assert.ok(errors.some((e) => e.includes('七条事实')));
-  fs.writeFileSync(path.join(diagramPath, 'pyramid-lesson-44-diagram.json'), backup);
+  const backup = fs.readFileSync(diagramFile, 'utf8');
+  try {
+    fs.writeFileSync(
+      diagramFile,
+      JSON.stringify({
+        caption: '间隔复习 归纳 演绎 虚构',
+        levels: [
+          {layer: 'top', label: '顶端', items: [{id: 's1', text: 'x'}]},
+          {layer: 'middle', items: [{id: 'r1', text: 'a'}, {id: 'r2', text: 'b'}, {id: 'r3', text: 'c'}]},
+          {layer: 'bottom', id: 'facts', items: [{id: 'f1', supports: 'r1', text: 'one'}]},
+        ],
+      }),
+    );
+    const errors = validateLesson44Diagram(root);
+    assert.ok(errors.some((e) => e.includes('六条事实')));
+  } finally {
+    fs.writeFileSync(diagramFile, backup);
+  }
 });
 
 test('validateLessonFile accepts lesson 44 fixture when present', () => {

@@ -15152,50 +15152,50 @@ const LESSON44_CHECK_3 =
   '两种都常见、都合法。本课帮读者辨认自己正在用哪一种，并避免把演绎链条伪装成三条并列「理由」。';
 
 const LESSON44_CONCLUSION =
-  '在厂商同步日志还没逐条核对完、终端补丁通告是否算必须当月安装还不确定、投票 7 人编制大约 25 人还不确定能不能代表全体前，不宜现在就宣布下周起全线改到凌晨一点同步；应先由技术服务部对照 2019 年批次清单并向厂商核对同步日志与缓存满载假设；可行后再开始分批错峰同步试点，并以两周（原创教学建议期限，自试点实际开始后计）采集晚间队列与读者投诉数据，再拍板是否调整固定二十二点窗口。';
+  '在是否与早高峰重叠有关还没对照 DBA 慢日志导出逐条核对完、密文字段清单草案是否算已生效边界还不确定、容量模型 v2 算不算现行基线还不确定、binlog 订阅槽位最早窗口听说要等公示期结束还不确定、工作坊白板上画了两条箭头有人说能不能算书面结论还不确定前，不宜现在就宣布下月起全省全量切到 Redis 缓存并关闭只读直连；宜先由接口组与 DBA 对照慢日志导出梳理上周监控快照写 p95 好像达到 1.2 秒的时段与语句，再由接口组与合规科核对密文字段清单草案，再以四周（原创教学建议期限，自试点实际开始后计）小流量试点三类高频证照办件缓存，再评估是否扩大范围。';
 
 const LESSON44_REASON_TITLES = [
-  '归纳·终端批次与缓存条件：三年二十二点同步惯例与 2019 批次缓存可能满载、是否与卡顿主因一致还不确定，同属尚不足以立刻改全网窗口的依据。',
-  '归纳·叠压窗口与意见样本：二十二点一刻会员批处理叠压、拆分同步时段意见与投票样本同属试点前尚待核对的条件。',
-  '归纳·脚本归属与变更边界：共享盘错峰重试脚本归属与补丁通告是否强制同属核实前不宜对外写「全线改到凌晨一点」的依据。',
+  '归纳·性能证据尚不闭合：手册 800 毫秒阈值与上周 p95 好像 1.2 秒并存，慢日志逐条核对还不确定，同属尚不足以断言必须弃用只读直连的依据。',
+  '归纳·安全与容量边界：基线禁止明文缓存、密文清单草案效力、财年内 CPU 余量与容量模型 v2 基线是否成立还不确定，同属上线缓存前须厘清的前置条件。',
+  '归纳·实施窗口与范围争议：下个迭代期望、binlog 变更窗口听说尚不确定、三类办件与全量缓存及白板箭头是否算结论并存，同属尚不足以宣布全省全量切缓存的依据。',
 ];
 
-const LESSON44_SIDE_TITLE =
-  '旁支：阅览室窗边绿萝（与自助借还机晚间同步窗口试点不是同一总观点，本篇不绑进来）';
+const LESSON44_VERBOSE_SIDE_SNIPPET = '三楼茶水间贴了冬季汤品轮换表，与查询链路无关。';
 
 const LESSON44_FACT_SNIPPETS = [
-  '三年来馆内自助借还机都在每晚二十二点向中心平台上报借还记录，读者服务台同事一般知道这个节奏。',
-  '技术组草稿写 2019 年采购批次的部分终端本地缓存可能接近满载、会拖慢晚间同步，是否与卡顿主因一致还不确定。',
-  '二十二点一刻会员系统还会跑例行批处理，叠压情况事后初稿里写可能加剧排队，还没对照厂商导出的同步日志逐条核对完，还不确定。',
-  '有的馆员提议按楼层拆分同步时段，有的人坚持单一窗口省事；周二值班群快捷投票 7 人参与，编制大约 25 人，还不确定能不能代表全体。',
-  '馆长希望本周就改全网同步窗口；信息安全科转发过一份终端补丁通告，是否算必须当月安装还不确定。',
-  '共享盘上有一份去年留下的错峰重试脚本，作者好像是前任馆员，运维手册里有没有收录还不确定。',
-  '阅览室窗边新摆了几盆绿萝，行政说要固定浇水日，与「自助借还机晚间同步要不要改窗口」不是同一个总观点。',
+  '本季度以来办事进度查询一直走业务库只读实例，值班同事大概熟悉这条链路。',
+  '运维手册写查询 p95 宜压在 800 毫秒以内；上周监控快照写 p95 好像达到 1.2 秒，是否与早高峰重叠有关还没对照 DBA 慢日志导出逐条核对完，还不确定。',
+  '安全基线要求个人敏感字段不得明文落入缓存；合规科转发过一份密文字段清单草案，是否算已生效边界还不确定。',
+  '架构评审纪要写只读实例 CPU 在本财年内可能还能扛住，前提是访问量不再抬升；共享盘上的容量模型 v2 作者好像是原厂商顾问，算不算现行基线还不确定。',
+  '业务联络人希望下个迭代上线缓存层；库管组说 binlog 订阅槽位可能要变更窗口，最早窗口听说要等公示期结束，还不确定。',
+  '产品负责人提议先缓存三类高频证照办件；另一位主张全量缓存；工作坊白板上画了两条箭头，有人说能不能算书面结论还不确定。',
 ];
 
 const LESSON44_BANNED_MAIN_SCENES = [
-  '晨间短讯',
-  '资料室门口纸本',
-  '内网借阅登记',
-  '工程效率组',
-  '统一初始化脚本',
+  '自助借还机',
+  '阅览室窗边',
+  '绿萝',
   '企业账单 CSV',
-  '华东区大客户包',
-  '表具补气',
-  '科技期刊编辑部',
-  '注号不一致',
+  '统一初始化脚本',
+  '资料室门口纸本',
+  '晨间短讯',
+  '两周（原创教学建议期限，自试点实际开始后计）采集晚间队列',
+  '全线改到凌晨一点',
 ];
 
 const LESSON44_BANNED_MICRO_SCENES = [
-  '资料室借阅',
-  '晨间短讯',
+  '羽毛球馆',
   '公共晾晒区',
-  '自助借还机晚间',
-  '厂商同步日志',
+  '地下车库道闸',
+  '两条群意见好像还代表不了全体',
+  '办事进度查询',
+  'Redis 只读缓存',
 ];
 
+const LESSON44_MICRO_CORRECT_ID = 'A';
+
 /**
- * Lesson 44 semantics: interval review of lesson 10 — induction vs deduction (library kiosk case).
+ * Lesson 44 semantics: interval review of lesson 10 — induction vs deduction (gov query cache case).
  */
 export function validateLesson44Content(text, root = process.cwd()) {
   const errors = [];
@@ -15208,20 +15208,12 @@ export function validateLesson44Content(text, root = process.cwd()) {
     errors.push('上节回顾应与规定的第43课一句话回顾逐字一致');
   }
 
-  if (!/今天只练一件事|间隔复习/.test(text)) {
+  if (!/间隔复习|间隔回顾/.test(text)) {
     errors.push('应写明本节是间隔复习：回顾第10课辨认归纳与演绎');
   }
 
-  if (!/间隔回顾第\s*10|回顾第\s*10\s*课/.test(text)) {
+  if (!/间隔回顾第\s*10|回顾第\s*10\s*课|只回顾第\s*10\s*课/.test(text)) {
     errors.push('应点明间隔回顾第10课');
-  }
-
-  if (!/不是应用改稿|不是第\s*43\s*课的应用/.test(text)) {
-    errors.push('应写明本课不是第43课应用改稿课');
-  }
-
-  if (!/第\s*22\s*课/.test(text)) {
-    errors.push('应点明第22课曾间隔复习同一主题，本课用新案例再辨认');
   }
 
   if (!text.includes(LESSON44_CHECK_1)) {
@@ -15234,8 +15226,8 @@ export function validateLesson44Content(text, root = process.cwd()) {
     errors.push('应写明两种推理都常见、都合法，并帮读者辨认');
   }
 
-  if (!/何时用归纳|何时用演绎/.test(text)) {
-    errors.push('正文应简要说明何时用归纳更直接、何时用演绎更稳妥');
+  if (!/并列归纳|三步演绎|大前提/.test(text)) {
+    errors.push('正文应说明汇报时归纳并列与三步演绎各自的写法场景');
   }
 
   if (!/第\s*10\s*课/.test(text)) {
@@ -15259,7 +15251,7 @@ export function validateLesson44Content(text, root = process.cwd()) {
   }
 
   if (!/课程页.*并未|未单独列出.*归纳/.test(text)) {
-    errors.push('应说明课程页未单独列出归纳与演绎条目，不宜据课程页下定义');
+    errors.push('应说明课程页未单独列出归纳与演绎条目，不宜据课程页下结论');
   }
 
   if (!/教学设计/.test(text)) {
@@ -15271,11 +15263,7 @@ export function validateLesson44Content(text, root = process.cwd()) {
   }
 
   if (!/第\s*23\s*课/.test(text)) {
-    errors.push('应衔接说明第23课应用课已存在，本课不展开应用改稿步骤');
-  }
-
-  if (/改出一稿|三步串联改稿/.test(text) && !/不展开应用课|不展开应用改稿/.test(text)) {
-    errors.push('间隔复习课不宜展开应用课改稿步骤');
+    errors.push('应衔接说明第23课应用课，本课不展开其改稿步骤');
   }
 
   if (!/^sidebar_position:\s*45$/m.test(text)) {
@@ -15288,17 +15276,17 @@ export function validateLesson44Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON44_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留图书馆自助机同步案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留政务查询缓存案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
   for (const banned of LESSON44_BANNED_MAIN_SCENES) {
     if (text.includes(banned)) {
-      errors.push(`第44课主案例不宜复用其他课场景：「${banned.slice(0, 12)}…」`);
+      errors.push(`第44课主案例不宜复用旧课骨架或场景：「${banned.slice(0, 12)}…」`);
     }
   }
 
-  const hedgeTokens = ['好像', '可能', '还不确定'];
+  const hedgeTokens = ['好像', '可能', '还不确定', '听说', '据说', '大概'];
   for (const token of hedgeTokens) {
     if (!text.includes(token)) {
       errors.push(`正文应保留「${token}」等原样措辞`);
@@ -15315,13 +15303,16 @@ export function validateLesson44Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !verbose.includes(LESSON44_VERBOSE_SIDE_SNIPPET)) {
+    errors.push('啰嗦版宜含茶水间汤品旁支且与主线无关');
+  }
   if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
     errors.push('啰嗦版宜把演绎链伪装成理由一、二、三');
   }
   if (verbose && !/所以|因此/.test(verbose)) {
     errors.push('啰嗦版宜用所以/因此串联伪装并列的推演');
   }
-  if (verbose && !/立即全线改|必须全线改成/.test(verbose)) {
+  if (verbose && !/必须全省全量|关闭只读直连/.test(verbose)) {
     errors.push('啰嗦版宜示范把尚未核实前提推成过强结论');
   }
 
@@ -15329,58 +15320,61 @@ export function validateLesson44Content(text, root = process.cwd()) {
     ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
     : '';
 
+  if (compareNotesBlob.includes('**')) {
+    errors.push('compareNotes 不宜写 Markdown 加粗星号');
+  }
+
   if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
     errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
   }
 
-  if (!/推理关系|归纳.*演绎|演绎.*归纳/.test(compareNotesBlob + text)) {
-    errors.push('compareNotes 或正文应点明差别在推理关系（归纳并列 vs 演绎成链）');
+  if (!/演绎链|大前提|小前提|推论/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应给出大前提、小前提、推论的三步演绎对照');
   }
 
-  if (!/伪装|推演步骤|理由一/.test(compareNotesBlob)) {
-    errors.push('compareNotes 应点明啰嗦版把演绎步骤伪装成并列理由');
+  if (!/茶水间|汤品/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明旁支只留在啰嗦版');
   }
 
-  if (!/演绎链|若改写成.*演绎|改写成.*演绎/.test(compareNotesBlob)) {
-    errors.push('compareNotes 应点明同一批事实可改写成演绎链的对照');
+  const reasonsBlob = text.includes('reasons={')
+    ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
+    : '';
+  if (reasonsBlob && /茶水间|汤品|旁支/.test(reasonsBlob)) {
+    errors.push('结构版 reasons 不得含旁支块或茶水间事实');
   }
 
-  if (!/绿萝|阅览室/.test(text)) {
-    errors.push('啰嗦版宜含不参与成理由的旁支（如阅览室绿萝）');
-  }
-
-  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  const caseReasonTitles = [...caseBlock.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
   for (const title of LESSON44_REASON_TITLES) {
-    if (!reasonTitles.includes(title)) {
+    if (!caseReasonTitles.includes(title)) {
       errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
     }
   }
-  if (!reasonTitles.includes(LESSON44_SIDE_TITLE)) {
-    errors.push('结构版应标明绿萝旁支块');
+  if (caseReasonTitles.some((t) => /旁支/.test(t))) {
+    errors.push('结构版不得把旁支升格为一条理由');
   }
-  if (reasonTitles.some((t) => /^理由\s*[一二三123]/.test(t.trim()))) {
+  if (caseReasonTitles.some((t) => /^理由\s*[一二三123]/.test(t.trim()))) {
     errors.push('结构版不宜用「理由一、二、三」式标题（留给啰嗦版作错例）');
   }
 
-  const inductionReasons = reasonTitles.filter((t) => /^归纳·/.test(t));
+  const inductionReasons = caseReasonTitles.filter((t) => /^归纳·/.test(t));
   if (inductionReasons.length !== 3) {
     errors.push('CaseCompare 结构版应有三条归纳式并列理由');
   }
 
   if (
     structuredConclusion
-    && /两周/.test(structuredConclusion)
+    && /四周/.test(structuredConclusion)
     && !/原创教学|实际开始后/.test(structuredConclusion)
   ) {
-    errors.push('顶端「两周」等试点期限应标明为原创教学建议（且宜说明自试点实际开始后计）');
+    errors.push('顶端试点期限应标明为原创教学建议（且宜说明自试点实际开始后计）');
   }
 
-  if (!/自助借还机|技术服务部|公共图书馆/.test(caseBlock)) {
-    errors.push('主案例宜使用市级公共图书馆自助借还机晚间同步场景');
+  if (!/办事进度查询|Redis|接口组/.test(caseBlock)) {
+    errors.push('主案例宜使用政务办事进度查询迁缓存场景');
   }
 
-  if (!/不提前写尚未定稿/.test(text)) {
-    errors.push('应写明不提前写尚未定稿的下一课内容');
+  if (!/不提前写尚未定稿|不提前写尚未定稿的后续/.test(text)) {
+    errors.push('应写明不提前写尚未定稿的后续课次');
   }
 
   if (/下一课拟练|第\s*45\s*课[：:]/.test(text)) {
@@ -15389,8 +15383,9 @@ export function validateLesson44Content(text, root = process.cwd()) {
 
   errors.push(...validateLesson44Diagram(root, text));
 
-  if (!/correctId="B"/.test(text)) {
-    errors.push('MicroExercise 正确答案应为 B');
+  const correctMicro = `correctId="${LESSON44_MICRO_CORRECT_ID}"`;
+  if (!text.includes(correctMicro)) {
+    errors.push(`MicroExercise 正确答案应为 ${LESSON44_MICRO_CORRECT_ID}`);
   }
 
   const microBlock = text.includes('<MicroExercise')
@@ -15400,26 +15395,26 @@ export function validateLesson44Content(text, root = process.cwd()) {
   if (microBlock) {
     for (const banned of LESSON44_BANNED_MICRO_SCENES) {
       if (microBlock.includes(banned)) {
-        errors.push(`MicroExercise 题干不宜复用禁用的前几课场景：「${banned}」`);
+        errors.push(`MicroExercise 不宜复用禁用的前几课场景：「${banned}」`);
       }
     }
-    if (!/羽毛球馆|照明回路|社区体育中心/.test(microBlock)) {
-      errors.push('MicroExercise 宜用社区体育中心羽毛球馆照明回路巡检场景');
-    }
-    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/归纳|演绎|并列/.test(optionB)) {
-      errors.push('MicroExercise B 应辨认归纳并列或点出演绎对照');
+    if (!/B-07|件杂货|靠泊|码头/.test(microBlock)) {
+      errors.push('MicroExercise 宜用沿海件杂货码头 B-07 靠泊窗口场景');
     }
     const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionA && !/理由一|理由二|因此/.test(optionA)) {
-      errors.push('MicroExercise A 宜体现假并列的演绎链');
+    if (optionA && !/归纳|演绎|大前提|并列见解/.test(optionA)) {
+      errors.push('MicroExercise 正确选项应辨认归纳并列或写出三步演绎');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/理由一|理由二|因此/.test(optionB)) {
+      errors.push('MicroExercise B 宜体现假并列的演绎链');
     }
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
     if (explanation && !/归纳|演绎|并列/.test(explanation)) {
       errors.push('MicroExercise 解析应点明归纳与演绎差别');
     }
-    if (explanation && !/过强|写得过强|A/.test(explanation)) {
-      errors.push('MicroExercise 解析应点明 A 把演绎链假装成并列且结论过强');
+    if (explanation && !/B/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明 B 选项把演绎链假装成并列');
     }
   }
 
@@ -15463,7 +15458,7 @@ export function validateLesson44Content(text, root = process.cwd()) {
 }
 
 /**
- * Lesson 44 diagram: interval review — parallel induction reasons; library sync facts.
+ * Lesson 44 diagram: interval review — three parallel induction reasons only (no side branch).
  */
 export function validateLesson44Diagram(root, lessonText = '') {
   const errors = [];
@@ -15486,6 +15481,9 @@ export function validateLesson44Diagram(root, lessonText = '') {
   if (!/虚构/.test(diagram.caption ?? '')) {
     errors.push('图注应标明虚构教学案例');
   }
+  if (/旁支|绿萝|茶水间/.test(diagram.caption ?? '')) {
+    errors.push('图注与图解不宜写入旁支节点');
+  }
 
   const top = diagram.levels?.find((l) => l.layer === 'top');
   if (!top) {
@@ -15505,8 +15503,11 @@ export function validateLesson44Diagram(root, lessonText = '') {
 
   const reasonItems = middle.items ?? [];
   const reasonIds = new Set(reasonItems.map((i) => i.id));
-  if (reasonItems.length !== 4) {
-    errors.push('图的中层应含三条归纳理由与一条旁支');
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应正好三条归纳理由，不含旁支');
+  }
+  if (reasonItems.some((i) => /旁支|茶水间|绿萝/.test(i.text ?? ''))) {
+    errors.push('图解中层不宜出现旁支节点');
   }
 
   for (let i = 0; i < LESSON44_REASON_TITLES.length; i++) {
@@ -15515,14 +15516,13 @@ export function validateLesson44Diagram(root, lessonText = '') {
       errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
     }
   }
-  const r4 = reasonItems.find((r) => r.id === 'r4');
-  if (r4 && r4.text !== LESSON44_SIDE_TITLE) {
-    errors.push('图解 r4 应与旁支标题逐字一致');
-  }
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
-  if (facts.length !== 7) {
-    errors.push('图底层应含图书馆同步案例七条事实');
+  if (facts.length !== 6) {
+    errors.push('图底层应含政务查询缓存案例六条事实');
+  }
+  if (facts.some((f) => /茶水间|汤品|旁支|绿萝/.test(f.text ?? ''))) {
+    errors.push('图解事实层不得含旁支内容');
   }
 
   for (const snippet of LESSON44_FACT_SNIPPETS) {
@@ -15538,7 +15538,6 @@ export function validateLesson44Diagram(root, lessonText = '') {
     f4: 'r2',
     f5: 'r3',
     f6: 'r3',
-    f7: 'r4',
   };
   for (const f of facts) {
     if (!f.supports || !reasonIds.has(f.supports)) {
@@ -15547,11 +15546,6 @@ export function validateLesson44Diagram(root, lessonText = '') {
     if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
       errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}`);
     }
-  }
-
-  const r4Facts = facts.filter((f) => f.supports === 'r4');
-  if (!r4Facts.some((f) => /绿萝/.test(f.text ?? ''))) {
-    errors.push('旁支事实应含绿萝句子');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
