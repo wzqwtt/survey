@@ -86,6 +86,8 @@ import {
   validateLesson42Diagram,
   validateLesson43Content,
   validateLesson43Diagram,
+  validateLesson44Content,
+  validateLesson44Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -4102,6 +4104,61 @@ test('validateLessonFile accepts lesson 43 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-29-lesson-43.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson44Content requires fictional label', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 44
+sidebar_position: 45
+date: 2026-12-30
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson44Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson44Diagram rejects wrong fact count', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const diagramFile = path.join(diagramPath, 'pyramid-lesson-44-diagram.json');
+  if (!fs.existsSync(diagramFile)) {
+    return;
+  }
+  const backup = fs.readFileSync(diagramFile, 'utf8');
+  try {
+    fs.writeFileSync(
+      diagramFile,
+      JSON.stringify({
+        caption: '间隔复习 归纳 演绎 虚构',
+        levels: [
+          {layer: 'top', label: '顶端', items: [{id: 's1', text: 'x'}]},
+          {layer: 'middle', items: [{id: 'r1', text: 'a'}, {id: 'r2', text: 'b'}, {id: 'r3', text: 'c'}]},
+          {layer: 'bottom', id: 'facts', items: [{id: 'f1', supports: 'r1', text: 'one'}]},
+        ],
+      }),
+    );
+    const errors = validateLesson44Diagram(root);
+    assert.ok(errors.some((e) => e.includes('六条事实')));
+  } finally {
+    fs.writeFileSync(diagramFile, backup);
+  }
+});
+
+test('validateLessonFile accepts lesson 44 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2026-12-30-lesson-44.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
