@@ -242,6 +242,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson44Content(text, root));
   }
 
+  if (fm?.lesson === '45') {
+    errors.push(...validateLesson45Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -15558,6 +15562,428 @@ export function validateLesson44Diagram(root, lessonText = '') {
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (caseConclusion && caseConclusion !== LESSON44_CONCLUSION) {
     errors.push('课文 conclusion 应与 LESSON44_CONCLUSION 逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON45_RECAP_LESSON44 =
+  '间隔回顾第 10 课——辨认你在用归纳（同类理由并列）还是演绎（前句引出后句成链），别把演绎链伪装成三条并列理由；事实与原有不确定性保持原样。';
+
+const LESSON45_ONE_LINER =
+  '把第 10 课与第 44 课复习过的「辨认归纳和演绎」用到改稿上：决定整体用同类并列（归纳）还是局部用前句引后句（演绎），不再把演绎链拆成三条假并列理由；改完仍用原事实与原有不确定性。';
+
+const LESSON45_CHECK_1 = LESSON44_CHECK_1;
+const LESSON45_CHECK_2 = LESSON44_CHECK_2;
+const LESSON45_CHECK_3 = LESSON44_CHECK_3;
+
+const LESSON45_CONCLUSION =
+  '建议先在只读查询占比较高的命名空间试点把九十天以上日志迁入对象存储冷层，近九十天日志暂留热索引，四周试跑（提议周期）后再评估是否扩大范围；财务 Q2 预算与冷层密钥轮转 SOP 是否算已生效边界还不确定，试跑中一并核对。';
+
+const LESSON45_REASON_TITLES = [
+  '归纳·查询与索引收益：九十天以上日志可能占六成索引体积但查询好像不到一成，全量索引查询 p95 好像达 2.1 秒（是否与凌晨批量报表重叠还不确定），先迁只读查询高的命名空间最直接。',
+  '归纳·合规保留与加密边界：审计日志须至少可查一百八十天，冷层密钥轮转 SOP 还是草案，是否算已生效操作边界还不确定。',
+  '归纳·改造窗口与预算：冷迁移可能需两个周末变更窗口，在线 reindex 能否不停机跑完还不确定；对象存储扩容预算也许 Q2 能批，是否覆盖双写过渡期还不确定。',
+];
+
+const LESSON45_VERBOSE_SIDE_SNIPPET = '九楼茶水间本周换了绿植摆放位置，与日志归档方案无关。';
+
+const LESSON45_FACT_SNIPPETS = [
+  '平台组估算热索引里保留九十天以上的日志可能约占六成索引体积，但对应查询请求好像只占不到一成；是否与凌晨批量报表任务重叠还不确定。',
+  '上周监控快照写全量索引查询 p95 好像达到 2.1 秒，内部 SLO 草案写宜压在 1.5 秒以内。',
+  '信息安全规范要求审计类日志至少在线可查一百八十天。',
+  '对象存储冷层加密密钥轮转 SOP 还是草案，是否算已生效操作边界还不确定。',
+  '平台组估算冷迁移改造可能需占用两个周末变更窗口；Elasticsearch 在线 reindex 能否不停机跑完还不确定。',
+  '财务那边听说对象存储扩容预算也许 Q2 能批，是否覆盖双写过渡期还不确定。',
+];
+
+const LESSON45_BANNED_MAIN_SCENES = [
+  '办事进度查询',
+  'Redis 缓存',
+  '公开办事进度状态',
+  '统一初始化脚本',
+  '企业账单 CSV',
+  '城燃工单',
+  '科技期刊',
+  '注号不一致',
+  '结账页',
+  '订阅制 SaaS',
+];
+
+const LESSON45_BANNED_MICRO_SCENES = [
+  '微波炉',
+  '耳机柜',
+  '结账放弃率',
+  '优惠码校验',
+];
+
+const LESSON45_MICRO_CORRECT_ID = 'A';
+
+/**
+ * Lesson 45 semantics: application — induction vs deduction (log cold archive case).
+ */
+export function validateLesson45Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第45课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON45_RECAP_LESSON44) || !/上一课.*第\s*44\s*课.*我们练过/.test(text)) {
+    errors.push('上节回顾应与规定的第44课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|改稿|把第\s*10\s*课与第\s*44\s*课/.test(text)) {
+    errors.push('应写明本节是应用练习：把第10课/第44课辨认归纳与演绎用到草稿上改稿');
+  }
+
+  if (!/应用练习|不是新原理课/.test(text)) {
+    errors.push('应写明本课是应用练习，不是新原理课');
+  }
+
+  if (!/不是间隔复习/.test(text)) {
+    errors.push('应点出本课不是间隔复习课');
+  }
+
+  if (!text.includes(LESSON45_CHECK_1)) {
+    errors.push('归纳要点表述应与第10课教学设计逐字一致');
+  }
+  if (!text.includes(LESSON45_CHECK_2)) {
+    errors.push('演绎要点表述应与第10课教学设计逐字一致');
+  }
+  if (!text.includes(LESSON45_CHECK_3)) {
+    errors.push('应写明两种推理都常见、都合法，并帮读者辨认');
+  }
+
+  if (!/第\s*10\s*课/.test(text) || !/第\s*44\s*课/.test(text)) {
+    errors.push('正文应点出第10课与第44课');
+  }
+
+  if (!/deduction and induction|explains the difference between deduction and induction/i.test(text)) {
+    errors.push('应引用 Pearson 公开介绍 explains the difference between deduction and induction');
+  }
+
+  if (!/相似低层事实收成一组|相似.*事实收成一组/.test(text)) {
+    errors.push('应点明官网概念页与归纳思路的衔接');
+  }
+
+  if (!/课程页.*并未|未单独列出.*归纳/.test(text)) {
+    errors.push('应说明课程页未单独列出归纳与演绎条目，不宜据课程页下结论');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('应用三步应标明为教学设计');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明应用三步是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/第一步.*辨认|辨认.*理由一/.test(text)) {
+    errors.push('正文应写明教学设计第一步：辨认演绎链被标成并列理由');
+  }
+  if (!/第二步.*改写|改写关系/.test(text)) {
+    errors.push('正文应写明教学设计第二步：改写为真正并列的归纳理由');
+  }
+  if (!/第三步|核对结论|过强结论/.test(text)) {
+    errors.push('正文应写明教学设计第三步：核对结论强度与旁支');
+  }
+
+  if (!/不得偷偷加码|同一批事实/.test(text)) {
+    errors.push('应强调改稿后仍用原事实，不得偷偷加码');
+  }
+
+  if (!/^sidebar_position:\s*46$/m.test(text)) {
+    errors.push('sidebar_position 应为 46');
+  }
+
+  if (!/^lesson:\s*45$/m.test(text)) {
+    errors.push('front matter lesson 应为 45');
+  }
+
+  for (const snippet of LESSON45_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留日志冷存案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON45_BANNED_MAIN_SCENES) {
+    if (text.includes(banned)) {
+      errors.push(`第45课主案例不宜复用第42–44课场景：「${banned.slice(0, 12)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定', '听说'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON45_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON45_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !verbose.includes(LESSON45_VERBOSE_SIDE_SNIPPET)) {
+    errors.push('啰嗦版宜含茶水间绿植旁支且与主线无关');
+  }
+  if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
+    errors.push('啰嗦版宜把演绎链伪装成理由一、二、三');
+  }
+  if (verbose && !/所以|因此/.test(verbose)) {
+    errors.push('啰嗦版宜用所以/因此串联伪装并列的推演');
+  }
+  if (verbose && !/全量迁冷存|一步到位迁完/.test(verbose)) {
+    errors.push('啰嗦版宜示范跳跃式全量上线结论');
+  }
+  if (structuredConclusion && !/^建议/.test(structuredConclusion)) {
+    errors.push('结构版结论宜以正面短句「建议」起笔');
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (compareNotesBlob.includes('**')) {
+    errors.push('compareNotes 不宜写 Markdown 加粗星号');
+  }
+
+  if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/第一步.*辨认|辨认/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第一步（辨认）改了什么');
+  }
+  if (!/第二步|改写关系|归纳/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第二步（改写关系）改了什么');
+  }
+  if (!/第三步|过强|旁支/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第三步（核对强度与旁支）改了什么');
+  }
+
+  if (!/演绎链|大前提|小前提|推论/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应给出大前提、小前提、推论的三步演绎对照');
+  }
+
+  if (!/绿植|茶水间/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明旁支只留在啰嗦版');
+  }
+
+  const reasonsBlob = text.includes('reasons={')
+    ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
+    : '';
+  if (reasonsBlob && /茶水间|绿植|旁支/.test(reasonsBlob)) {
+    errors.push('结构版 reasons 不得含旁支块或茶水间事实');
+  }
+
+  const caseReasonTitles = [...caseBlock.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON45_REASON_TITLES) {
+    if (!caseReasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  if (caseReasonTitles.some((t) => /^理由\s*[一二三123]/.test(t.trim()))) {
+    errors.push('结构版不宜用「理由一、二、三」式标题（留给啰嗦版作错例）');
+  }
+
+  const inductionReasons = caseReasonTitles.filter((t) => /^归纳·/.test(t));
+  if (inductionReasons.length !== 3) {
+    errors.push('CaseCompare 结构版应有三条归纳式并列理由');
+  }
+
+  if (
+    structuredConclusion
+    && /四周试跑/.test(structuredConclusion)
+    && !/提议周期/.test(structuredConclusion)
+  ) {
+    errors.push('顶端四周试跑应标明为提议周期');
+  }
+
+  if (!/九十天|对象存储|热索引|日志/.test(caseBlock)) {
+    errors.push('主案例宜使用企业内部日志检索平台九十天以上热日志迁冷存场景');
+  }
+
+  if (/下一课拟练|第\s*46\s*课[：:]/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
+  }
+
+  errors.push(...validateLesson45Diagram(root, text));
+
+  const correctMicro = `correctId="${LESSON45_MICRO_CORRECT_ID}"`;
+  if (!text.includes(correctMicro)) {
+    errors.push(`MicroExercise 正确答案应为 ${LESSON45_MICRO_CORRECT_ID}`);
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  if (microBlock) {
+    for (const banned of LESSON45_BANNED_MICRO_SCENES) {
+      if (microBlock.includes(banned)) {
+        errors.push(`MicroExercise 不宜复用禁用的前几课场景：「${banned}」`);
+      }
+    }
+    if (!/冷链|温湿度|冷库/.test(microBlock)) {
+      errors.push('MicroExercise 宜用冷链仓储温湿度巡检告警场景');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/归纳|演绎|大前提|并列见解/.test(optionA)) {
+      errors.push('MicroExercise 正确选项应辨认归纳并列或写出三步演绎');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/理由一|理由二|因此/.test(optionB)) {
+      errors.push('MicroExercise B 宜体现假并列的演绎链');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/归纳|演绎|并列/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明归纳与演绎差别');
+    }
+    if (explanation && !/B/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明 B 选项把演绎链假装成并列');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON45_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第45课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-31"/.test(text) || !/^date:\s*2026-12-31$/m.test(text)) {
+    errors.push('日期应为 2026-12-31（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l45 = roadmap.lessons?.find((l) => l.lesson === 45);
+      if (!l45 || l45.title !== '应用：归纳和演绎：两种常见推理方式') {
+        errors.push('路线图应有第 45 课「应用：归纳和演绎：两种常见推理方式」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  if (!/不代替|不适用/.test(text)) {
+    errors.push('适用边界应提及本课不代替第10课、第44课分项练习');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 45 diagram: application — three parallel induction reasons (log cold archive).
+ */
+export function validateLesson45Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-45-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-45-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-45-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/应用|归纳|演绎/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明应用课辨认归纳与演绎并改稿');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+  if (/旁支|茶水间|绿植/.test(diagram.caption ?? '')) {
+    errors.push('图注与图解不宜写入旁支节点');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON45_CONCLUSION) {
+    errors.push('图顶层应与 LESSON45_CONCLUSION 逐字一致');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应正好三条归纳理由，不含旁支');
+  }
+  if (reasonItems.some((i) => /旁支|茶水间|绿植/.test(i.text ?? ''))) {
+    errors.push('图解中层不宜出现旁支节点');
+  }
+
+  for (let i = 0; i < LESSON45_REASON_TITLES.length; i++) {
+    const item = reasonItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON45_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含日志冷存案例六条事实');
+  }
+  if (facts.some((f) => /茶水间|绿植|旁支/.test(f.text ?? ''))) {
+    errors.push('图解事实层不得含旁支内容');
+  }
+
+  for (const snippet of LESSON45_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r2',
+    f5: 'r3',
+    f6: 'r3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}`);
+    }
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON45_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON45_CONCLUSION 逐字一致');
   }
 
   return errors;
