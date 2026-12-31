@@ -242,6 +242,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson44Content(text, root));
   }
 
+  if (fm?.lesson === '45') {
+    errors.push(...validateLesson45Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -15558,6 +15562,500 @@ export function validateLesson44Diagram(root, lessonText = '') {
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (caseConclusion && caseConclusion !== LESSON44_CONCLUSION) {
     errors.push('课文 conclusion 应与 LESSON44_CONCLUSION 逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON45_RECAP_LESSON44 =
+  '间隔回顾第 10 课——辨认你在用归纳（同类理由并列）还是演绎（前句引出后句成链），别把演绎链伪装成三条并列理由；事实与原有不确定性保持原样。';
+
+const LESSON45_ONE_LINER =
+  '把第 10 课与第 44 课复习过的「辨认归纳和演绎」用到改稿上：决定整体用同类并列（归纳）还是局部用前句引后句（演绎），不再把演绎链拆成三条假并列理由；改完仍用原事实与原有不确定性。';
+
+const LESSON45_CHECK_1 = LESSON44_CHECK_1;
+const LESSON45_CHECK_2 = LESSON44_CHECK_2;
+const LESSON45_CHECK_3 = LESSON44_CHECK_3;
+
+const LESSON45_CONCLUSION =
+  '建议把答疑改为「高频基础题录播沉淀 + 双周一次专题直播 + 日常文字工单」，既不再每周开全场大班直播，也不彻底取消实时直播。';
+
+const LESSON45_REASON_TITLES = [
+  '归纳·基础问题重复度高，适合先用录播和文字分流：近两个月约七成提问集中在同一批环境配置与入门操作问题，新学员也经常重复追问前一周刚讲过的基础步骤。',
+  '归纳·复杂排障仍需实时交互：纯文字工单来回要多轮才能定位，部分老学员好像更习惯共享屏幕演示报错，但还不确定是否代表多数老学员，不宜一刀切取消直播。',
+  '归纳·教务底线与讲师精力：每期须至少一次实时互动答疑，改为双周专题可守住底线，也可能减轻每周大班后半段重复讲基础题对专题备课的挤压。',
+];
+
+const LESSON45_VERBOSE_SIDE_SNIPPET = '直播间背景海报有点反光，与模式调整无关。';
+
+const LESSON45_FACT_SNIPPETS = [
+  '近两个月答疑记录显示，约七成提问集中在同一批环境配置与入门操作问题。',
+  '新学员经常在直播间重复追问前一周刚讲过的基础步骤。',
+  '遇到复杂项目报错时，纯文字工单平均要来回三四轮才能定位清楚。',
+  '班主任反馈，部分老学员好像更习惯在直播间当场共享屏幕演示报错，但还不确定是否代表多数老学员。',
+  '教务规则明确规定，正式付费班每期须提供至少一次实时互动答疑，但未规定必须每周开播。',
+  '讲师团队反映，目前每周两小时大班答疑后半段重复讲基础题耗时较多，可能挤压专题备课时间。',
+];
+
+const LESSON45_DEDUCTION_MAJOR =
+  '教务规则明确规定，正式付费班每期须提供至少一次实时互动答疑。';
+
+const LESSON45_DEDUCTION_MINOR =
+  '若彻底取消所有直播答疑、只留录播与文字工单，正式付费班将不再提供实时互动答疑。';
+
+const LESSON45_DEDUCTION_CONCLUSION =
+  '因此，若可选方式只剩直播、录播和文字工单，正式付费班每期仍须至少保留一次直播答疑。';
+
+const LESSON45_BANNED_MAIN_SCENES = [
+  '办事进度查询',
+  'Redis 缓存',
+  '备件仓',
+  '中心仓',
+  '热索引',
+  '对象存储',
+  'SOP 还是草案',
+  '预算也许',
+  '试跑（提议周期）',
+  '评审会上两条意见',
+];
+
+const LESSON45_BANNED_SHELL_TITLES = [
+  '归纳·查询与索引收益',
+  '归纳·合规保留与加密边界',
+  '归纳·改造窗口与预算',
+  '归纳·重复库存与仓点物理条件',
+];
+
+const LESSON45_BANNED_MICRO_SCENES = [
+  '配钥匙',
+  '便民小修',
+  '便利店',
+  '冷链',
+  '结账页',
+  '小流量试跑',
+  '提议周期',
+];
+
+const LESSON45_MICRO_CORRECT_ID = 'C';
+
+/**
+ * Lesson 45 semantics: application — induction vs deduction (live Q&A mode case).
+ */
+export function validateLesson45Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第45课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON45_RECAP_LESSON44) || !/上一课.*第\s*44\s*课.*我们练过/.test(text)) {
+    errors.push('上节回顾应与规定的第44课一句话回顾逐字一致');
+  }
+
+  if (!/今天只练一件事|改稿|把第\s*10\s*课与第\s*44\s*课/.test(text)) {
+    errors.push('应写明本节是应用练习：把第10课/第44课辨认归纳与演绎用到草稿上改稿');
+  }
+
+  if (!/应用练习|不是新原理课/.test(text)) {
+    errors.push('应写明本课是应用练习，不是新原理课');
+  }
+
+  if (!/不是间隔复习/.test(text)) {
+    errors.push('应点出本课不是间隔复习课');
+  }
+
+  if (!text.includes(LESSON45_CHECK_1)) {
+    errors.push('归纳要点表述应与第10课教学设计逐字一致');
+  }
+  if (!text.includes(LESSON45_CHECK_2)) {
+    errors.push('演绎要点表述应与第10课教学设计逐字一致');
+  }
+  if (!text.includes(LESSON45_CHECK_3)) {
+    errors.push('应写明两种推理都常见、都合法，并帮读者辨认');
+  }
+
+  if (!/第\s*10\s*课/.test(text) || !/第\s*44\s*课/.test(text)) {
+    errors.push('正文应点出第10课与第44课');
+  }
+
+  if (!/归纳与演绎两种推理方式之别/.test(text)) {
+    errors.push('应转述 Pearson 公开介绍：该书说明归纳与演绎两种推理方式之别');
+  }
+
+  if (/explains the difference between deduction and induction/i.test(text)) {
+    errors.push('正文宜用中文转述 Pearson 介绍，不宜保留英文原句');
+  }
+
+  if (!/相似低层事实收成一组|相似.*事实收成一组/.test(text)) {
+    errors.push('应点明官网概念页与归纳思路的衔接');
+  }
+
+  if (!/课程页.*并未|未单独列出.*归纳/.test(text)) {
+    errors.push('应说明课程页未单独列出归纳与演绎条目，不宜据课程页下结论');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('应用三步应标明为教学设计');
+  }
+
+  if (!/不是原书目录|不是作者官方/.test(text)) {
+    errors.push('应声明应用三步是本系列教学设计，不是原书目录或作者官方固定流程');
+  }
+
+  if (!/第一步.*辨认|辨认.*理由一/.test(text)) {
+    errors.push('正文应写明教学设计第一步：辨认演绎链被标成并列理由');
+  }
+  if (!/第二步.*改写|改写关系/.test(text)) {
+    errors.push('正文应写明教学设计第二步：改写为真正并列的归纳理由');
+  }
+  if (!/第三步|核对结论|过强结论/.test(text)) {
+    errors.push('正文应写明教学设计第三步：核对结论强度与旁支');
+  }
+
+  if (!/不得偷偷加码|同一批事实/.test(text)) {
+    errors.push('应强调改稿后仍用原事实，不得偷偷加码');
+  }
+
+  if (!/^sidebar_position:\s*46$/m.test(text)) {
+    errors.push('sidebar_position 应为 46');
+  }
+
+  if (!/^lesson:\s*45$/m.test(text)) {
+    errors.push('front matter lesson 应为 45');
+  }
+
+  for (const snippet of LESSON45_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留售后备件仓网案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON45_BANNED_MAIN_SCENES) {
+    if (text.includes(banned)) {
+      errors.push(`第45课主案例不宜复用第42–44课场景：「${banned.slice(0, 12)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '可能', '还不确定', '约', '据说'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  for (const shell of LESSON45_BANNED_SHELL_TITLES) {
+    if (text.includes(shell)) {
+      errors.push(`第45课不宜照搬第44课理由维度旧壳：「${shell}」`);
+    }
+  }
+
+  if (/八条正经|评审分歧全部挂入|是否都进了结构版/.test(text)) {
+    errors.push('正文不宜保留编辑核对腔表述');
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (/SOP 还是草案|预算也许|试跑中一并核对/.test(caseBlock)) {
+    errors.push('主案例不宜沿用第44课 SOP 草案、预算传闻或局部试跑骨架');
+  }
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON45_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON45_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !verbose.includes(LESSON45_VERBOSE_SIDE_SNIPPET)) {
+    errors.push('啰嗦版宜含反光海报旁支且与主线无关');
+  }
+  if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
+    errors.push('啰嗦版宜把演绎链伪装成理由一、二、三');
+  }
+  if (verbose && !/所以|因此/.test(verbose)) {
+    errors.push('啰嗦版宜用所以/因此串联伪装并列的推演');
+  }
+  if (verbose && !/彻底取消所有直播|一律改为文字工单/.test(verbose)) {
+    errors.push('啰嗦版宜示范彻底取消直播的过激结论');
+  }
+  if (structuredConclusion && !/^建议/.test(structuredConclusion)) {
+    errors.push('结构版结论宜以正面短句「建议」起笔');
+  }
+
+  const compareNotesBlob = text.includes('compareNotes')
+    ? text.slice(text.indexOf('compareNotes'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (compareNotesBlob.includes('**')) {
+    errors.push('compareNotes 不宜写 Markdown 加粗星号');
+  }
+
+  if (!/同一批事实|不确定/.test(compareNotesBlob + text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/第一步.*辨认|辨认/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第一步（辨认）改了什么');
+  }
+  if (!/第二步|改写关系|归纳/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第二步（改写关系）改了什么');
+  }
+  if (!/第三步|过强|旁支/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明第三步（核对强度与旁支）改了什么');
+  }
+
+  if (!/演绎链|大前提|小前提|推论/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应给出大前提、小前提、推论的三步演绎对照');
+  }
+
+  if (!/反光|海报/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明旁支只留在啰嗦版');
+  }
+
+  if (!/断裂|假并列/.test(compareNotesBlob)) {
+    errors.push('compareNotes 应点明啰嗦版为断裂假并列');
+  }
+
+  if (!text.includes(LESSON45_DEDUCTION_MAJOR)) {
+    errors.push('compareNotes 演绎大前提应与教务规则原文逐字一致');
+  }
+  if (!text.includes(LESSON45_DEDUCTION_MINOR)) {
+    errors.push('compareNotes 应含小前提：彻底取消直播则不再提供实时互动答疑');
+  }
+  if (!text.includes(LESSON45_DEDUCTION_CONCLUSION)) {
+    errors.push('compareNotes 演绎推论应与课文规定逐字一致');
+  }
+
+  const reasonsBlob = text.includes('reasons={')
+    ? text.slice(text.indexOf('reasons={'), text.indexOf('compareNotes'))
+    : '';
+  if (reasonsBlob && /反光|海报|旁支/.test(reasonsBlob)) {
+    errors.push('结构版 reasons 不得含旁支块或反光海报事实');
+  }
+
+  const caseReasonTitles = [...caseBlock.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON45_REASON_TITLES) {
+    if (!caseReasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与图解一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+  if (caseReasonTitles.some((t) => /^理由\s*[一二三123]/.test(t.trim()))) {
+    errors.push('结构版不宜用「理由一、二、三」式标题（留给啰嗦版作错例）');
+  }
+
+  const inductionReasons = caseReasonTitles.filter((t) => /^归纳·/.test(t));
+  if (inductionReasons.length !== 3) {
+    errors.push('CaseCompare 结构版应有三条归纳式并列理由');
+  }
+
+  if (structuredConclusion && /试跑/.test(structuredConclusion) && !/提议周期/.test(structuredConclusion)) {
+    errors.push('若结论含试跑应标明提议周期');
+  }
+
+  if (!/直播答疑|教研组|内训/.test(caseBlock)) {
+    errors.push('主案例宜使用企业内训直播答疑模式调整场景');
+  }
+
+  if (caseBlock && /彻底取消实时直播/.test(structuredConclusion) && !/也不彻底取消实时直播/.test(structuredConclusion)) {
+    errors.push('结构版结论应写明不彻底取消实时直播');
+  }
+
+  if (/下一课拟练|第\s*46\s*课[：:]/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
+  }
+
+  errors.push(...validateLesson45Diagram(root, text));
+
+  const correctMicro = `correctId="${LESSON45_MICRO_CORRECT_ID}"`;
+  if (!text.includes(correctMicro)) {
+    errors.push(`MicroExercise 正确答案应为 ${LESSON45_MICRO_CORRECT_ID}`);
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  if (microBlock) {
+    for (const banned of LESSON45_BANNED_MICRO_SCENES) {
+      if (microBlock.includes(banned)) {
+        errors.push(`MicroExercise 不宜复用禁用的前几课场景：「${banned}」`);
+      }
+    }
+    if (!/Wiki|独立访问权限|接口字典/.test(microBlock)) {
+      errors.push('MicroExercise 宜使用技术文档 Wiki 合并评估场景');
+    }
+    const optionC = microBlock.match(/id:\s*'C'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionC && !/大前提|小前提|推论/.test(optionC)) {
+      errors.push('MicroExercise 正确选项应写出三步演绎');
+    }
+    if (optionC && !/涉及生产密钥说明的页面须保留独立访问权限/.test(optionC)) {
+      errors.push('MicroExercise 正确选项演绎大前提应来自题干安全审计规范原文');
+    }
+    if (optionC && /小流量试跑|提议周期|双周一次/.test(optionC)) {
+      errors.push('MicroExercise 正确选项不宜套用保留+试跑旧模板');
+    }
+    const optionA = microBlock.match(/id:\s*'A'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionA && !/下周五|必须全部合并|以后再说/.test(optionA)) {
+      errors.push('MicroExercise A 宜忽略规则并下过强合并期限');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/加强协作|持续优化|摆在一起/.test(optionB)) {
+      errors.push('MicroExercise B 宜体现异质堆叠或口号式写法');
+    }
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/演绎|推论|大前提/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明演绎边界');
+    }
+    if (explanation && !/A/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明 A 选项问题');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON45_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第45课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2026-12-31"/.test(text) || !/^date:\s*2026-12-31$/m.test(text)) {
+    errors.push('日期应为 2026-12-31（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l45 = roadmap.lessons?.find((l) => l.lesson === 45);
+      if (!l45 || l45.title !== '应用：归纳和演绎：两种常见推理方式') {
+        errors.push('路线图应有第 45 课「应用：归纳和演绎：两种常见推理方式」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  if (!/不代替|不适用/.test(text)) {
+    errors.push('适用边界应提及本课不代替第10课、第44课分项练习');
+  }
+
+  return errors;
+}
+
+/**
+ * Lesson 45 diagram: application — live Q&A mode, six facts in three pairs.
+ */
+export function validateLesson45Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-45-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-45-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-45-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/应用|归纳|演绎/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明应用课辨认归纳与演绎并改稿');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+  if (/拆掉假并列演绎链/.test(diagram.caption ?? '')) {
+    errors.push('图注不宜写「拆掉假并列演绎链」');
+  }
+  if (/旁支|反光|海报/.test(diagram.caption ?? '')) {
+    errors.push('图注与图解不宜写入旁支节点');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  if (!top) {
+    errors.push('图缺少顶层');
+    return errors;
+  }
+  const topText = top.items?.[0]?.text ?? '';
+  if (topText !== LESSON45_CONCLUSION) {
+    errors.push('图顶层应与 LESSON45_CONCLUSION 逐字一致');
+  }
+
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+
+  const reasonItems = middle.items ?? [];
+  const reasonIds = new Set(reasonItems.map((i) => i.id));
+  if (reasonItems.length !== 3) {
+    errors.push('图的中层应正好三条归纳理由，不含旁支');
+  }
+  if (reasonItems.some((i) => /旁支|反光|海报/.test(i.text ?? ''))) {
+    errors.push('图解中层不宜出现旁支节点');
+  }
+
+  for (let i = 0; i < LESSON45_REASON_TITLES.length; i++) {
+    const item = reasonItems.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON45_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含直播答疑模式案例六条事实');
+  }
+  if (facts.some((f) => /反光|海报|旁支/.test(f.text ?? ''))) {
+    errors.push('图解事实层不得含旁支内容');
+  }
+
+  for (const snippet of LESSON45_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const factOrder = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
+  for (let i = 0; i < factOrder.length; i++) {
+    if (facts[i]?.id !== factOrder[i]) {
+      errors.push(`图底层事实顺序应为 f1–f6 按 r1(f1,f2)→r2(f3,f4)→r3(f5,f6) 排列`);
+      break;
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r2',
+    f5: 'r3',
+    f6: 'r3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}`);
+    }
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON45_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON45_CONCLUSION 逐字一致');
   }
 
   return errors;
