@@ -4205,7 +4205,7 @@ test('validateLesson45Diagram rejects wrong fact count', () => {
       }),
     );
     const errors = validateLesson45Diagram(root);
-    assert.ok(errors.some((e) => e.includes('六条事实')));
+    assert.ok(errors.some((e) => e.includes('八条事实')));
   } finally {
     fs.writeFileSync(diagramFile, backup);
   }
