@@ -15604,7 +15604,7 @@ const LESSON45_DEDUCTION_MINOR =
   '若彻底取消所有直播答疑、只留录播与文字工单，正式付费班将不再提供实时互动答疑。';
 
 const LESSON45_DEDUCTION_CONCLUSION =
-  '因此，本轮调整不能彻底取消实时直播，只能把高频基础题转给录播与工单，同时保留至少一次实时专题直播。';
+  '因此，若可选方式只剩直播、录播和文字工单，正式付费班每期仍须至少保留一次直播答疑。';
 
 const LESSON45_BANNED_MAIN_SCENES = [
   '办事进度查询',
