@@ -16072,11 +16072,15 @@ const LESSON46_ONE_LINER =
   '拿到一篇汇报或方案草稿后，先判断它主要卡在引入、推理、建议中的哪一环；只卡一环就先修那一环；三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。';
 
 const LESSON46_CONCLUSION =
-  '建议暂不下月加开周末双班，而是针对周五晚至周六上午的复杂配置工单，由一线值班组、研发二线与排班主管分三项动作推进整改，并在三周后（提议复盘节点）复核超时率。';
+  '建议下月暂不加开周末双班，而是针对周五晚至周六上午的复杂配置工单，由一线值班组、研发二线与排班主管分三项动作推进整改，并在三周后（提议复盘节点）复核超时率。';
+
+const LESSON46_SCQ_SITUATION = '过去三个季度，大客户常规工单基本在两小时内响应。';
+const LESSON46_SCQ_COMPLICATION = '上季度大客户工单响应超时率升到 18%。';
+const LESSON46_SCQ_QUESTION = '下月是否要加开周末双班？';
 
 const LESSON46_REASON_TITLES = [
   '一线值班组针对周五晚至周六上午的复杂配置工单补齐排查清单（常规类已稳定在半小时内，不必全面铺开）',
-  '研发二线在周五晚至周六上午增设固定值守窗口（提议动作），直接疏通约六成卡在等二线排查的瓶颈',
+  '研发二线在周五晚至周六上午增设固定值守窗口（提议动作），以减少约六成超时工单卡在等二线排查的情况',
   '排班主管先跟人力核对调休与补贴成本（目前好像还没核对完，还不确定是否批得下来），核清前不启动周末双班',
 ];
 
@@ -16216,6 +16220,13 @@ export function validateLesson46Content(text, root = process.cwd()) {
     ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
     : '';
 
+  if (!text.includes(LESSON46_SCQ_SITUATION) || !text.includes(LESSON46_SCQ_COMPLICATION)) {
+    errors.push('结构版 scq 应保留合格引入的情景与变化');
+  }
+  if (!/scq=\{\{/.test(caseBlock + text) || !text.includes(LESSON46_SCQ_QUESTION)) {
+    errors.push('CaseCompare 应通过 scq 属性保留「下月是否要加开周末双班？」');
+  }
+
   const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (structuredConclusion !== LESSON46_CONCLUSION) {
     errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON46_CONCLUSION）');
@@ -16332,6 +16343,9 @@ export function validateLesson46Diagram(root, lessonText = '') {
 
   if (!/虚构/.test(diagram.caption ?? '')) {
     errors.push('图注应标明虚构教学案例');
+  }
+  if (!/六条事实|结构版/.test(diagram.caption ?? '')) {
+    errors.push('图注应说明背景引入见正文结构版、图聚焦六条事实');
   }
 
   const top = diagram.levels?.find((l) => l.layer === 'top');
