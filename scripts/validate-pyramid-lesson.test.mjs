@@ -90,6 +90,8 @@ import {
   validateLesson44Diagram,
   validateLesson45Content,
   validateLesson45Diagram,
+  validateLesson46Content,
+  validateLesson46Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -4216,6 +4218,56 @@ test('validateLessonFile accepts lesson 45 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2026-12-31-lesson-45.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson46Content requires fictional label', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const badSnippet = `---
+series: pyramid
+lesson: 46
+sidebar_position: 47
+date: 2027-01-01
+one_liner: x
+---
+<PyramidSeriesRoot>无虚构标注</PyramidSeriesRoot>`;
+  const errors = validateLesson46Content(badSnippet, root);
+  assert.ok(errors.length > 0);
+  assert.ok(errors.some((e) => e.includes('原创')));
+});
+
+test('validateLesson46Diagram rejects bad supports', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const diagramFile = path.join(diagramPath, 'pyramid-lesson-46-diagram.json');
+  if (!fs.existsSync(diagramFile)) {
+    return;
+  }
+  const backup = fs.readFileSync(diagramFile, 'utf8');
+  try {
+    const diagram = JSON.parse(backup);
+    const factsLevel = diagram.levels?.find((l) => l.id === 'facts');
+    if (factsLevel?.items?.[0]) {
+      factsLevel.items[0].supports = 'r99';
+    }
+    fs.writeFileSync(diagramFile, JSON.stringify(diagram));
+    const errors = validateLesson46Diagram(root);
+    assert.ok(errors.some((e) => e.includes('supports')));
+  } finally {
+    fs.writeFileSync(diagramFile, backup);
+  }
+});
+
+test('validateLessonFile accepts lesson 46 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2027-01-01-lesson-46.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;
