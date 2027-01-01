@@ -16072,34 +16072,31 @@ const LESSON46_ONE_LINER =
   '拿到一篇汇报或方案草稿后，先判断它主要卡在引入、推理、建议中的哪一环；只卡一环就先修那一环；三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。';
 
 const LESSON46_CONCLUSION =
-  '总判断：不宜现在就拍板春节前全面更换三块门诊分诊叫号屏；应先由后勤保障组核对走线会不会挡疏散示意贴，再由信息科汇总单窗试屏样本与口头抱怨记录，然后由护理部核对早高峰能否兼顾血压复测队列说明与约四十分钟培训窗口；其后可再考虑限定范围换屏。「两周」为单窗试屏实际开始后的原创教学建议观察窗口表述，不是已确认立即开工的承诺。';
+  '建议暂不下月加开周末双班，而是针对周五晚至周六上午的复杂配置工单，由一线值班组、研发二线与排班主管分三项动作推进整改，并在三周后（提议复盘节点）复核超时率。';
 
 const LESSON46_REASON_TITLES = [
-  '疏散与走线核对：走线槽与扶手重叠会不会挡疏散示意贴还不确定，应最先核对，以免尚未核对就拍板换屏。',
-  '试屏样本与反馈：两周单窗试屏样本好像还不够、感受不一，口头抱怨还不确定能否支撑春节前全线更换。',
-  '人手与培训窗口：早高峰两人还要兼顾血压复测说明，每人约四十分钟培训能否腾出时间还不确定，应排在看清试屏之后。',
+  '一线值班组针对周五晚至周六上午的复杂配置工单补齐排查清单（常规类已稳定在半小时内，不必全面铺开）',
+  '研发二线在周五晚至周六上午增设固定值守窗口（提议动作），直接疏通约六成卡在等二线排查的瓶颈',
+  '排班主管先跟人力核对调休与补贴成本（目前好像还没核对完，还不确定是否批得下来），核清前不启动周末双班',
 ];
 
 const LESSON46_FACT_SNIPPETS = [
-  '旧叫号屏在早高峰有时会卡住约两三分钟，还不确定是不是每个工作日都会这样。',
-  '单窗试屏两周：有人说号码更清楚，也有人抱怨反光，还不确定哪种声音更多。',
-  '试屏只覆盖八个上午、登记大约一百二十人次，样本好像还不够代表各科室。',
-  '物业要求施工不得遮挡疏散路线示意贴。',
-  '走线槽好像要与走廊扶手重叠，还不确定会不会挡住疏散示意贴。',
-  '早高峰通常两名导诊护士，新屏操作培训每人大约要四十分钟。',
-  '其中一人还要兼顾血压复测队列说明，能否腾出培训时间还没核对。',
-  '厂商报价大约四万八千元，预算审批路径尚未核实。',
-  '有人希望春节后再换，也有人说拖延可能错过节前安装档；上周口头抱怨条数好像在一到两条之间波动，还没有连续六周的记录。',
+  '超时主要集中在周五晚到周六上午的复杂配置工单。',
+  '常规密码与权限类工单仍稳定在半小时内响应。',
+  '一线值班组统计，约六成超时工单卡在等研发二线排查日志，而不是一线无人接单。',
+  '周末白天的常规咨询量并没有明显上升，一线值班组目前仍能接住。',
+  '排班主管核对过现有工时，一线值班组排班已接近上限。',
+  '加开周末双班涉及的调休与补贴成本好像还没跟人力核对完，还不确定是否批得下来。',
 ];
 
 const LESSON46_BANNED_MAIN_SCENES = [
-  '企业账单 CSV',
-  '城燃工单',
-  'Redis 缓存',
-  'SaaS 结账',
-  '直播答疑',
-  'Wiki 空间',
-  '售后备件仓网',
+  '叫号屏',
+  '分诊',
+  '试屏只覆盖八个',
+  '四万八千元',
+  '疏散示意贴',
+  '晨曦路',
+  '雨具架',
 ];
 
 /**
@@ -16168,8 +16165,24 @@ export function validateLesson46Content(text, root = process.cwd()) {
     errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
   }
 
-  if (!/主要缺.*建议|主要缺建议环|缺第\s*9\s*课建议/.test(text)) {
-    errors.push('主案例应判为主要缺建议环（引入与推理可读）');
+  if (!/分散练过|串成一套诊断/.test(text)) {
+    errors.push('应写明本课把前几阶段分散练过的引入、推理、建议串成诊断顺序');
+  }
+
+  if (/37、41、43、45\s*课.*串联过|37\s*课串联/.test(text)) {
+    errors.push('不宜声称第37、41、43、45课早已串联过三环');
+  }
+
+  if (/不写章节页码|不引用页码|撰写本节前已打开|后续课次只作衔接|不提前写尚未定稿/.test(text)) {
+    errors.push('正文不宜保留编辑说明残留（页码、后续课次、撰写核对等）');
+  }
+
+  if (!/两环同时|引入 → 推理 → 建议/.test(text)) {
+    errors.push('应说明两环或三环卡住时按引入→推理→建议先后处理');
+  }
+
+  if (!/主要卡在建议环|主要缺建议环|唯独缺建议环|主要缺第\s*9\s*课建议/.test(text)) {
+    errors.push('主案例应判为主要缺建议环（引入与推理合格）');
   }
 
   if (!/^sidebar_position:\s*47$/m.test(text)) {
@@ -16182,17 +16195,17 @@ export function validateLesson46Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON46_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留叫号屏案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留运维复盘案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
   for (const banned of LESSON46_BANNED_MAIN_SCENES) {
     if (text.includes(banned)) {
-      errors.push(`第46课主案例不宜复用第42–45课场景：「${banned.slice(0, 12)}…」`);
+      errors.push(`第46课不宜复用旧主案例或模板场景：「${banned.slice(0, 12)}…」`);
     }
   }
 
-  const hedgeTokens = ['好像', '还不确定', '大约'];
+  const hedgeTokens = ['好像', '还不确定', '约'];
   for (const token of hedgeTokens) {
     if (!text.includes(token)) {
       errors.push(`正文应保留「${token}」等原样措辞`);
@@ -16209,19 +16222,22 @@ export function validateLesson46Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
-  if (verbose && !/酌情升级|待研究|持续关注/.test(verbose)) {
-    errors.push('啰嗦版宜示范建议环空泛（酌情升级、待研究）');
+  if (verbose && !/高度重视大客户体验|加强一线与研发协同|完善值班响应机制/.test(verbose)) {
+    errors.push('啰嗦版宜示范建议环口号式结尾');
   }
-  if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
-    errors.push('啰嗦版宜含假并列理由标签');
+  if (verbose && !/过去三个季度|18%|周末双班/.test(verbose)) {
+    errors.push('啰嗦版开头宜含合格 SCQ 引入（常态、18% 变化、周末双班问题）');
+  }
+  if (verbose && !/工单时段与类型|瓶颈与一线负载|排班与加班成本/.test(verbose)) {
+    errors.push('啰嗦版中间宜含三组归类小标题，体现合格归纳');
   }
 
-  if (!/社区|叫号屏|分诊/.test(caseBlock)) {
-    errors.push('主案例宜使用社区卫生服务中心门诊分诊叫号屏场景');
+  if (!/B2B|客户运维|周末双班|18%/.test(caseBlock)) {
+    errors.push('主案例宜使用 B2B 云服务客户运维团队周末双班复盘场景');
   }
 
-  if (!/药房冰箱|温湿度台账|厂商.*金奖/.test(text)) {
-    errors.push('啰嗦版宜含不参与成理由的旁支（厂商金奖或药房海报）');
+  if (!/茶水间咖啡机|新豆子/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（茶水间咖啡机）');
   }
 
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -16231,32 +16247,32 @@ export function validateLesson46Content(text, root = process.cwd()) {
     }
   }
 
-  if (!/同一批事实|不确定/.test(text)) {
-    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  if (!/同一批六条事实|六条事实/.test(text)) {
+    errors.push('compareNotes 应点明两版使用同一批六条事实');
   }
 
-  if (!/先判断|建议环|第\s*9\s*课/.test(text)) {
-    errors.push('compareNotes 应点明先判断缺哪一环及本课主案例判定');
+  if (!/引入环合格|推理环合格|建议环/.test(text)) {
+    errors.push('compareNotes 应点明引入与推理合格、主要缺建议环');
   }
 
   errors.push(...validateLesson46Diagram(root, text));
 
-  if (!/correctId="C"/.test(text)) {
-    errors.push('MicroExercise 正确答案应为 C');
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
   }
 
   const microBlock = text.includes('<MicroExercise')
     ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
     : '';
 
-  if (microBlock && !/冷链|冷库|温感探头/.test(microBlock)) {
-    errors.push('MicroExercise 宜使用华东冷链仓储温控告警复盘场景');
+  if (microBlock && !/草稿甲|草稿乙|草稿丙/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用三份短草稿对号入座配对题');
   }
 
   if (microBlock) {
     const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
-    if (explanation && !/推理|归纳|假并列|第\s*10/.test(explanation)) {
-      errors.push('MicroExercise 解析应点明先判断缺推理环');
+    if (explanation && !/引入环|推理环|建议环/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明甲/乙/丙各卡哪一环');
     }
   }
 
@@ -16314,9 +16330,6 @@ export function validateLesson46Diagram(root, lessonText = '') {
     return errors;
   }
 
-  if (!/先判断|引入|推理|建议/.test(diagram.caption ?? '')) {
-    errors.push('图注应点明先判断卡在引入、推理、建议哪一环');
-  }
   if (!/虚构/.test(diagram.caption ?? '')) {
     errors.push('图注应标明虚构教学案例');
   }
@@ -16332,34 +16345,31 @@ export function validateLesson46Diagram(root, lessonText = '') {
   }
 
   const topItems = top?.items ?? [];
-  const topIds = new Set(topItems.map((i) => i.id));
-  for (const id of ['s1', 'd1', 'd2', 'd3', 'd4']) {
-    if (!topIds.has(id)) {
-      errors.push(`图顶层应含判断方法 s1 与诊断症状 ${id}`);
-    }
+  if (topItems.length !== 1) {
+    errors.push('图顶层应只放一条结构版总建议，不得混入通用诊断说明');
+  }
+  const topText = topItems[0]?.text ?? '';
+  if (topText !== LESSON46_CONCLUSION) {
+    errors.push('图顶层应与 LESSON46_CONCLUSION 逐字一致');
   }
 
   const middleIds = (middle.items ?? []).map((i) => i.id);
   const reasonIds = new Set(middleIds);
-  const gItems = (middle.items ?? []).filter((i) => i.id?.startsWith('g'));
-  if (gItems.length !== 3 || middleIds.length !== 3) {
-    errors.push('图中间层应正好三条理由 g1–g3');
+  const rItems = (middle.items ?? []).filter((i) => i.id?.startsWith('r'));
+  if (rItems.length !== 3 || middleIds.length !== 3) {
+    errors.push('图中间层应正好三条并列行动 r1–r3');
   }
 
   for (let i = 0; i < 3; i++) {
-    const item = middle.items?.find((r) => r.id === `g${i + 1}`);
+    const item = middle.items?.find((r) => r.id === `r${i + 1}`);
     if (item && item.text !== LESSON46_REASON_TITLES[i]) {
-      errors.push(`图解 g${i + 1} 应与理由标题逐字一致`);
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
     }
   }
 
-  if (!/d3|建议/.test(JSON.stringify(topItems))) {
-    errors.push('图顶层应点出主要缺建议环的症状条目（d3）');
-  }
-
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
-  if (facts.length !== 9) {
-    errors.push('图底层应含叫号屏案例九条事实');
+  if (facts.length !== 6) {
+    errors.push('图底层应含运维复盘案例六条事实');
   }
 
   for (const snippet of LESSON46_FACT_SNIPPETS) {
@@ -16368,16 +16378,21 @@ export function validateLesson46Diagram(root, lessonText = '') {
     }
   }
 
+  const factOrder = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
+  for (let i = 0; i < factOrder.length; i++) {
+    if (facts[i]?.id !== factOrder[i]) {
+      errors.push('图底层事实顺序应为 f1–f6 按 r1(f1,f2)→r2(f3,f4)→r3(f5,f6) 排列');
+      break;
+    }
+  }
+
   const expectedSupports = {
-    f4: 'g1',
-    f5: 'g1',
-    f1: 'g2',
-    f2: 'g2',
-    f3: 'g2',
-    f9: 'g2',
-    f6: 'g3',
-    f7: 'g3',
-    f8: 'g3',
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r2',
+    f5: 'r3',
+    f6: 'r3',
   };
   for (const f of facts) {
     if (!f.supports || !reasonIds.has(f.supports)) {
@@ -16386,6 +16401,10 @@ export function validateLesson46Diagram(root, lessonText = '') {
     if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
       errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
     }
+  }
+
+  if (facts.some((f) => /咖啡机|新豆子/.test(f.text ?? ''))) {
+    errors.push('图解事实层不得含旁支内容');
   }
 
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';

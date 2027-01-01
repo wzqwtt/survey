@@ -4250,12 +4250,14 @@ test('validateLesson46Diagram rejects bad supports', () => {
   }
   const backup = fs.readFileSync(diagramFile, 'utf8');
   try {
-    fs.writeFileSync(
-      diagramFile,
-      JSON.stringify({caption: '先判断 引入 推理 建议 虚构', levels: []}),
-    );
+    const diagram = JSON.parse(backup);
+    const factsLevel = diagram.levels?.find((l) => l.id === 'facts');
+    if (factsLevel?.items?.[0]) {
+      factsLevel.items[0].supports = 'r99';
+    }
+    fs.writeFileSync(diagramFile, JSON.stringify(diagram));
     const errors = validateLesson46Diagram(root);
-    assert.ok(errors.length > 0);
+    assert.ok(errors.some((e) => e.includes('supports')));
   } finally {
     fs.writeFileSync(diagramFile, backup);
   }
