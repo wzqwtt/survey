@@ -246,6 +246,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson45Content(text, root));
   }
 
+  if (fm?.lesson === '46') {
+    errors.push(...validateLesson46Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -16056,6 +16060,337 @@ export function validateLesson45Diagram(root, lessonText = '') {
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (caseConclusion && caseConclusion !== LESSON45_CONCLUSION) {
     errors.push('课文 conclusion 应与 LESSON45_CONCLUSION 逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON46_RECAP_LESSON45 =
+  '把第 10 课与第 44 课复习过的「辨认归纳和演绎」用到改稿上：决定整体用同类并列（归纳）还是局部用前句引后句（演绎），不再把演绎链拆成三条假并列理由；改完仍用原事实与原有不确定性。';
+
+const LESSON46_ONE_LINER =
+  '拿到一篇汇报或方案草稿后，先判断它主要卡在引入、推理、建议中的哪一环；只卡一环就先修那一环；三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。';
+
+const LESSON46_CONCLUSION =
+  '总判断：不宜现在就拍板春节前全面更换三块门诊分诊叫号屏；应先由后勤保障组核对走线会不会挡疏散示意贴，再由信息科汇总单窗试屏样本与口头抱怨记录，然后由护理部核对早高峰能否兼顾血压复测队列说明与约四十分钟培训窗口；其后可再考虑限定范围换屏。「两周」为单窗试屏实际开始后的原创教学建议观察窗口表述，不是已确认立即开工的承诺。';
+
+const LESSON46_REASON_TITLES = [
+  '疏散与走线核对：走线槽与扶手重叠会不会挡疏散示意贴还不确定，应最先核对，以免尚未核对就拍板换屏。',
+  '试屏样本与反馈：两周单窗试屏样本好像还不够、感受不一，口头抱怨还不确定能否支撑春节前全线更换。',
+  '人手与培训窗口：早高峰两人还要兼顾血压复测说明，每人约四十分钟培训能否腾出时间还不确定，应排在看清试屏之后。',
+];
+
+const LESSON46_FACT_SNIPPETS = [
+  '旧叫号屏在早高峰有时会卡住约两三分钟，还不确定是不是每个工作日都会这样。',
+  '单窗试屏两周：有人说号码更清楚，也有人抱怨反光，还不确定哪种声音更多。',
+  '试屏只覆盖八个上午、登记大约一百二十人次，样本好像还不够代表各科室。',
+  '物业要求施工不得遮挡疏散路线示意贴。',
+  '走线槽好像要与走廊扶手重叠，还不确定会不会挡住疏散示意贴。',
+  '早高峰通常两名导诊护士，新屏操作培训每人大约要四十分钟。',
+  '其中一人还要兼顾血压复测队列说明，能否腾出培训时间还没核对。',
+  '厂商报价大约四万八千元，预算审批路径尚未核实。',
+  '有人希望春节后再换，也有人说拖延可能错过节前安装档；上周口头抱怨条数好像在一到两条之间波动，还没有连续六周的记录。',
+];
+
+const LESSON46_BANNED_MAIN_SCENES = [
+  '企业账单 CSV',
+  '城燃工单',
+  'Redis 缓存',
+  'SaaS 结账',
+  '直播答疑',
+  'Wiki 空间',
+  '售后备件仓网',
+];
+
+/**
+ * Lesson 46 semantics: stage review — intro / reasoning / recommendation rings.
+ */
+export function validateLesson46Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第46课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON46_RECAP_LESSON45) || !/上一课.*第\s*45\s*课.*我们练过/.test(text)) {
+    errors.push('上节回顾应与规定的第45课一句话回顾逐字一致');
+  }
+
+  if (!/阶段复习|不是新概念课/.test(text)) {
+    errors.push('应写明本课是阶段复习，不是新概念课');
+  }
+
+  if (!/不是应用改稿|也不是应用改稿/.test(text)) {
+    errors.push('应写明本课不是应用改稿课');
+  }
+
+  if (!/先判断/.test(text) || !/引入.*推理.*建议|哪一环/.test(text)) {
+    errors.push('应写明先判断草稿卡在引入、推理、建议哪一环');
+  }
+
+  if (!/第\s*36/.test(text) || !/第\s*45/.test(text)) {
+    errors.push('应回看第36–45课间隔复习与应用，每项只回一句要点');
+  }
+
+  if (!/第\s*4\s*课|读者心里/.test(text) || !/第\s*36|第\s*37/.test(text)) {
+    errors.push('应回叙引入环：读者心里的问题（第 4、36–37 课）');
+  }
+
+  if (!/第\s*8\s*课|情景/.test(text) || !/第\s*40|第\s*41/.test(text)) {
+    errors.push('应回叙引入环：情景把读者带到问题前（第 8、40–41 课）');
+  }
+
+  if (!/第\s*9\s*课|推动行动|能执行/.test(text) || !/第\s*42|第\s*43/.test(text)) {
+    errors.push('应回叙建议环：行动建议（第 9、42–43 课）');
+  }
+
+  if (!/第\s*10\s*课|归纳|演绎/.test(text) || !/第\s*44|第\s*45/.test(text)) {
+    errors.push('应回叙推理环：归纳与演绎（第 10、44–45 课）');
+  }
+
+  if (!/identify the reader's question/i.test(text)) {
+    errors.push('应转述课程页 identify the reader\'s question');
+  }
+
+  if (!/provoke action/i.test(text) || !/lead to change/i.test(text)) {
+    errors.push('应转述课程页 provoke action and lead to change');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('三环串联顺序应标明为教学设计，不是原书固定流程');
+  }
+
+  if (!/引入 → 推理 → 建议|引入.*推理.*建议/.test(text)) {
+    errors.push('应写明三环都缺时按引入→推理→建议串联改稿');
+  }
+
+  if (/第\s*47\s*课[：:]/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
+  }
+
+  if (!/主要缺.*建议|主要缺建议环|缺第\s*9\s*课建议/.test(text)) {
+    errors.push('主案例应判为主要缺建议环（引入与推理可读）');
+  }
+
+  if (!/^sidebar_position:\s*47$/m.test(text)) {
+    errors.push('sidebar_position 应为 47');
+  }
+
+  if (!/^lesson:\s*46$/m.test(text)) {
+    errors.push('front matter lesson 应为 46');
+  }
+
+  for (const snippet of LESSON46_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留叫号屏案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON46_BANNED_MAIN_SCENES) {
+    if (text.includes(banned)) {
+      errors.push(`第46课主案例不宜复用第42–45课场景：「${banned.slice(0, 12)}…」`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '还不确定', '大约'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON46_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON46_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !/酌情升级|待研究|持续关注/.test(verbose)) {
+    errors.push('啰嗦版宜示范建议环空泛（酌情升级、待研究）');
+  }
+  if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
+    errors.push('啰嗦版宜含假并列理由标签');
+  }
+
+  if (!/社区|叫号屏|分诊/.test(caseBlock)) {
+    errors.push('主案例宜使用社区卫生服务中心门诊分诊叫号屏场景');
+  }
+
+  if (!/药房冰箱|温湿度台账|厂商.*金奖/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（厂商金奖或药房海报）');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON46_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与课文一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+
+  if (!/同一批事实|不确定/.test(text)) {
+    errors.push('compareNotes 应点明两版使用同一批事实与不确定词');
+  }
+
+  if (!/先判断|建议环|第\s*9\s*课/.test(text)) {
+    errors.push('compareNotes 应点明先判断缺哪一环及本课主案例判定');
+  }
+
+  errors.push(...validateLesson46Diagram(root, text));
+
+  if (!/correctId="C"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 C');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  if (microBlock && !/冷链|冷库|温感探头/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用华东冷链仓储温控告警复盘场景');
+  }
+
+  if (microBlock) {
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/推理|归纳|假并列|第\s*10/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明先判断缺推理环');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON46_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第46课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2027-01-01"/.test(text) || !/^date:\s*2027-01-01$/m.test(text)) {
+    errors.push('日期应为 2027-01-01（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l46 = roadmap.lessons?.find((l) => l.lesson === 46);
+      if (!l46 || l46.title !== '阶段复习：先判断草稿卡在「引入、推理、建议」哪一环') {
+        errors.push('路线图应有第 46 课「阶段复习：先判断草稿卡在「引入、推理、建议」哪一环」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  if (!/不适用|不代替/.test(text)) {
+    errors.push('适用边界应提及本课不代替第36–45课分项练习');
+  }
+
+  return errors;
+}
+
+export function validateLesson46Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-46-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-46-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-46-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/先判断|引入|推理|建议/.test(diagram.caption ?? '')) {
+    errors.push('图注应点明先判断卡在引入、推理、建议哪一环');
+  }
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!top) {
+    errors.push('图缺少顶层');
+  }
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+
+  const topItems = top?.items ?? [];
+  const topIds = new Set(topItems.map((i) => i.id));
+  for (const id of ['s1', 'd1', 'd2', 'd3', 'd4']) {
+    if (!topIds.has(id)) {
+      errors.push(`图顶层应含判断方法 s1 与诊断症状 ${id}`);
+    }
+  }
+
+  const middleIds = (middle.items ?? []).map((i) => i.id);
+  const reasonIds = new Set(middleIds);
+  const gItems = (middle.items ?? []).filter((i) => i.id?.startsWith('g'));
+  if (gItems.length !== 3 || middleIds.length !== 3) {
+    errors.push('图中间层应正好三条理由 g1–g3');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = middle.items?.find((r) => r.id === `g${i + 1}`);
+    if (item && item.text !== LESSON46_REASON_TITLES[i]) {
+      errors.push(`图解 g${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  if (!/d3|建议/.test(JSON.stringify(topItems))) {
+    errors.push('图顶层应点出主要缺建议环的症状条目（d3）');
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 9) {
+    errors.push('图底层应含叫号屏案例九条事实');
+  }
+
+  for (const snippet of LESSON46_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const expectedSupports = {
+    f4: 'g1',
+    f5: 'g1',
+    f1: 'g2',
+    f2: 'g2',
+    f3: 'g2',
+    f9: 'g2',
+    f6: 'g3',
+    f7: 'g3',
+    f8: 'g3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON46_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON46_CONCLUSION 逐字一致');
   }
 
   return errors;
