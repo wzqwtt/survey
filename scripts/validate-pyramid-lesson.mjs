@@ -250,6 +250,10 @@ export function validateLessonFile(filePath, root = process.cwd()) {
     errors.push(...validateLesson46Content(text, root));
   }
 
+  if (fm?.lesson === '47') {
+    errors.push(...validateLesson47Content(text, root));
+  }
+
   return {ok: errors.length === 0, errors, rel};
 }
 
@@ -16424,6 +16428,386 @@ export function validateLesson46Diagram(root, lessonText = '') {
   const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
   if (caseConclusion && caseConclusion !== LESSON46_CONCLUSION) {
     errors.push('课文 conclusion 应与 LESSON46_CONCLUSION 逐字一致');
+  }
+
+  return errors;
+}
+
+const LESSON47_RECAP_LESSON46 =
+  '拿到一篇汇报或方案草稿后，先判断它主要卡在引入、推理、建议中的哪一环；只卡一环就先修那一环；三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。';
+
+const LESSON47_ONE_LINER =
+  '把第 46 课的三环诊断顺序用到改稿上：先逐环判断引入、推理、建议，三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。';
+
+const LESSON47_CONCLUSION =
+  '建议下月改为『保留精简图文月刊 + 每周两条短视频引流』（提议方案），不全面停掉图文，也不启动短视频日更。';
+
+const LESSON47_SCQ_SITUATION = '过去一年，会员月刊图文推文平均打开率稳定在 18% 左右。';
+const LESSON47_SCQ_COMPLICATION = '最近两个月打开率降到 11%。';
+const LESSON47_SCQ_QUESTION = '下月要不要全面停掉图文、改成短视频日更？';
+
+const LESSON47_REASON_TITLES = [
+  '图文仍承担老会员翻找清单与成分表的作用，由内容编辑组精简长文篇幅（提议动作），不必全面停掉图文',
+  '短视频单条完播率约 35%，但引流到券页的点击率好像还没有图文高、是否受发布时间影响还不确定，先由视频拍摄组与会员运营专员按每周两条试发四周（提议周期）观察效果',
+  '视频拍摄组人手吃紧，且外包剪辑月度报价据说多出约三万元、预算能否追加还没跟财务核对完、还不确定，由会员运营专员先与财务核对预算，核清前不启动日更',
+];
+
+const LESSON47_FACT_SNIPPETS = [
+  '会员运营专员抽查发现，老会员最常收藏的是门店优惠清单和新品成分表，图文更方便随时翻找。',
+  '近两月图文推文平均字数拉长到三千字以上，后半段阅读完成率明显偏低。',
+  '上月试发了三条短视频，单条完播率约 35%。',
+  '这三条短视频引流到券页的点击率好像还没有图文高，是否受发布时间影响还不确定。',
+  '视频拍摄组目前只有两人，还要兼顾门店活动拍摄，按日更节奏脚本和剪辑产能明显跟不上。',
+  '外包剪辑的月度报价据说要多出约三万元，市场部季度预算能不能追加还没跟财务核对完，还不确定。',
+];
+
+const LESSON47_BANNED_MAIN_SCENES = [
+  '周末双班',
+  '大客户工单',
+  'B2B 云服务',
+  '共享测试池',
+  '测试环境',
+  'DBA',
+  '研发代表',
+  '独占测试节点',
+  '叫号屏',
+  '四万八千元',
+];
+
+/**
+ * Lesson 47 semantics: application — three intro/reasoning/recommendation rings.
+ */
+export function validateLesson47Content(text, root = process.cwd()) {
+  const errors = [];
+
+  if (!/原创虚构/.test(text)) {
+    errors.push('第47课正文应标明案例为原创虚构（非原书/非真实事件）');
+  }
+
+  if (!text.includes(LESSON47_RECAP_LESSON46) || !/上一课.*第\s*46\s*课.*我们练过/.test(text)) {
+    errors.push('上节回顾应与规定的第46课一句话回顾逐字一致');
+  }
+
+  if (!/应用练习/.test(text) || !/不是阶段复习/.test(text)) {
+    errors.push('应写明本课是应用练习，不是阶段复习');
+  }
+
+  if (!/三环诊断|先判断|哪一环/.test(text)) {
+    errors.push('应写明应用第46课三环诊断顺序');
+  }
+
+  if (!/第\s*46/.test(text)) {
+    errors.push('应回指第 46 课判断方法');
+  }
+
+  if (!/引入.*推理.*建议|引入 → 推理 → 建议/.test(text)) {
+    errors.push('应写明三环都卡时按引入→推理→建议依次改稿');
+  }
+
+  if (!/identify the reader's question/i.test(text)) {
+    errors.push('应转述课程页 identify the reader\'s question');
+  }
+
+  if (!/provoke action/i.test(text) || !/lead to change/i.test(text)) {
+    errors.push('应转述课程页 provoke action and lead to change');
+  }
+
+  if (!/organise your thinking before you start writing/i.test(text)) {
+    errors.push('应转述 Pearson organise your thinking before you start writing');
+  }
+
+  if (!/教学设计/.test(text)) {
+    errors.push('串联步骤应标明为教学设计，不是原书固定流程');
+  }
+
+  if (/第\s*48\s*课[：:]/.test(text)) {
+    errors.push('读者可见正文（含适用边界）不得预告尚未定稿的下一课标题');
+  }
+
+  if (!/三环都卡|三环同时|三环都缺/.test(text)) {
+    errors.push('主案例应判为三环都卡（与第46课只卡建议环形成互补）');
+  }
+
+  if (!/^sidebar_position:\s*48$/m.test(text)) {
+    errors.push('sidebar_position 应为 48');
+  }
+
+  if (!/^lesson:\s*47$/m.test(text)) {
+    errors.push('front matter lesson 应为 47');
+  }
+
+  for (const snippet of LESSON47_FACT_SNIPPETS) {
+    if (!text.includes(snippet)) {
+      errors.push(`CaseCompare/图解应保留会员月刊案例事实：「${snippet.slice(0, 16)}…」`);
+    }
+  }
+
+  for (const banned of LESSON47_BANNED_MAIN_SCENES) {
+    const caseBlockPre = text.includes('<CaseCompare')
+      ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+      : '';
+    if (caseBlockPre.includes(banned)) {
+      errors.push(`第47课主案例不宜复用旧场景：「${banned.slice(0, 12)}…」`);
+    }
+  }
+
+  const caseBlockEarly = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+  if (!/零售|会员月刊|打开率/.test(caseBlockEarly)) {
+    errors.push('主案例宜使用零售连锁会员月刊改版场景');
+  }
+  for (const role of ['内容编辑组', '视频拍摄组', '会员运营专员', '财务']) {
+    if (caseBlockEarly && !caseBlockEarly.includes(role)) {
+      errors.push(`啰嗦版主案例应明确交代角色：${role}`);
+    }
+  }
+
+  const hedgeTokens = ['好像', '还不确定', '约', '据说'];
+  for (const token of hedgeTokens) {
+    if (!text.includes(token)) {
+      errors.push(`正文应保留「${token}」等原样措辞`);
+    }
+  }
+
+  const caseBlock = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+
+  if (!text.includes(LESSON47_SCQ_SITUATION) || !text.includes(LESSON47_SCQ_COMPLICATION)) {
+    errors.push('结构版 scq 应保留合格引入的情景与变化');
+  }
+  if (!/scq=\{\{/.test(caseBlock + text) || !text.includes(LESSON47_SCQ_QUESTION)) {
+    errors.push('CaseCompare 应通过 scq 属性保留停图文改日更的决策问题');
+  }
+
+  const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (structuredConclusion !== LESSON47_CONCLUSION) {
+    errors.push('CaseCompare conclusion 应与课文/图解顶层判断逐字一致（见 LESSON47_CONCLUSION）');
+  }
+
+  const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !verbose.includes(LESSON47_SCQ_SITUATION)) {
+    errors.push('啰嗦版应含与 scq 情景一致的打开率基线');
+  }
+  if (verbose && !verbose.includes(LESSON47_SCQ_COMPLICATION)) {
+    errors.push('啰嗦版应含与 scq 变化一致的打开率下降');
+  }
+  if (verbose && !/短视频时代|流量红利|转变思维|拥抱短视频浪潮/.test(verbose)) {
+    errors.push('啰嗦版宜示范引入错位与口号式建议环');
+  }
+  if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
+    errors.push('啰嗦版宜示范推理环假并列标签');
+  }
+
+  if (!/投影仪|灯泡/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（会议室投影仪灯泡）');
+  }
+
+  if (/三环同时发软|推理环发软/.test(text)) {
+    errors.push('正文宜用「三环同时卡住」「推理环薄弱」等表述，不宜用「发软」');
+  }
+
+  if (/不提前写尚未定稿/.test(text)) {
+    errors.push('读者可见正文不宜保留编辑说明（不提前写尚未定稿等）');
+  }
+
+  const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
+  for (const title of LESSON47_REASON_TITLES) {
+    if (!reasonTitles.includes(title)) {
+      errors.push(`结构版理由标题应与课文一致：「${title.slice(0, 20)}…」`);
+    }
+  }
+
+  if (!/同一批六条事实|六条事实/.test(text)) {
+    errors.push('compareNotes 应点明两版使用同一批六条事实');
+  }
+
+  if (!/引入环|推理环|建议环/.test(text)) {
+    errors.push('compareNotes 应分环点明啰嗦版卡点');
+  }
+
+  if (!/只卡建议环|第\s*46\s*课/.test(text)) {
+    errors.push('应点明与第46课只卡建议环案例的互补关系');
+  }
+
+  errors.push(...validateLesson47Diagram(root, text));
+
+  if (!/correctId="B"/.test(text)) {
+    errors.push('MicroExercise 正确答案应为 B');
+  }
+
+  const microBlock = text.includes('<MicroExercise')
+    ? text.slice(text.indexOf('<MicroExercise'), text.indexOf('/>', text.indexOf('<MicroExercise')) + 2)
+    : '';
+
+  if (microBlock && !/社区医院|叫号屏/.test(microBlock)) {
+    errors.push('MicroExercise 宜使用社区医院门诊叫号屏改造申请场景');
+  }
+
+  if (microBlock) {
+    const explanation = microBlock.match(/explanation="([^"]+)"/)?.[1] ?? '';
+    if (explanation && !/推理环/.test(explanation)) {
+      errors.push('MicroExercise 解析应点明主要卡在推理环');
+    }
+    if (explanation && !/引入|建议/.test(explanation)) {
+      errors.push('MicroExercise 解析应说明引入与建议已合格');
+    }
+    if (explanation && !/传闻|据说|定论/.test(explanation)) {
+      errors.push('MicroExercise 解析应提醒不要把据说线路写成定论');
+    }
+    if (microBlock.includes('十寸屏') || /供应商排期/.test(microBlock)) {
+      errors.push('MicroExercise 宜用「大厅叫号屏」表述，且选项不宜引入题干未写的「排期」');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/前置条件|风险|假并列|据说/.test(optionB)) {
+      errors.push('MicroExercise B 宜点明前置条件/风险被假并列后推出过强结论');
+    }
+  }
+
+  const hero = text.match(/oneLiner="([^"]+)"/)?.[1] ?? '';
+  const fmOneLiner = text.match(/^one_liner:\s*(.+)$/m)?.[1]?.trim() ?? '';
+  if (hero && fmOneLiner && hero !== fmOneLiner) {
+    errors.push('one_liner 应与 LessonHero oneLiner 完全一致');
+  }
+
+  if (hero && hero !== LESSON47_ONE_LINER) {
+    errors.push('LessonHero oneLiner 应与第47课规定的一句话要点一致');
+  }
+
+  if (!/localeDate="2027-01-02"/.test(text) || !/^date:\s*2027-01-02$/m.test(text)) {
+    errors.push('日期应为 2027-01-02（front matter 与 LessonChrome）');
+  }
+
+  const roadmapPath = path.join(root, 'src/data/pyramid-roadmap.json');
+  if (fs.existsSync(roadmapPath)) {
+    try {
+      const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
+      const l47 = roadmap.lessons?.find((l) => l.lesson === 47);
+      if (!l47 || l47.title !== '应用：先判断草稿卡在「引入、推理、建议」哪一环') {
+        errors.push('路线图应有第 47 课「应用：先判断草稿卡在「引入、推理、建议」哪一环」');
+      }
+    } catch {
+      errors.push('无法解析 pyramid-roadmap.json');
+    }
+  }
+
+  const prose = text.replace(/^import[^\n]+\n/gm, '');
+  if (/CaseCompare\s*组件|PyramidDiagram\s*组件|\bJSON\b|pull request/i.test(prose)) {
+    errors.push('正文不宜出现组件、JSON、PR 等开发术语');
+  }
+
+  if (!/不适用|不代替/.test(text)) {
+    errors.push('适用边界应提及本课不代替第36–46课分项练习');
+  }
+
+  return errors;
+}
+
+export function validateLesson47Diagram(root, lessonText = '') {
+  const errors = [];
+  const diagramPath = path.join(root, 'src/data/pyramid-lesson-47-diagram.json');
+  if (!fs.existsSync(diagramPath)) {
+    errors.push('缺少 pyramid-lesson-47-diagram.json');
+    return errors;
+  }
+  let diagram;
+  try {
+    diagram = JSON.parse(fs.readFileSync(diagramPath, 'utf8'));
+  } catch {
+    errors.push('pyramid-lesson-47-diagram.json 不是合法 JSON');
+    return errors;
+  }
+
+  if (!/虚构/.test(diagram.caption ?? '')) {
+    errors.push('图注应标明虚构教学案例');
+  }
+  if (!/六条事实|三条行动/.test(diagram.caption ?? '')) {
+    errors.push('图注应说明情景—变化—问题见正文引入、图聚焦六条事实');
+  }
+  if (/\bscq\b/i.test(diagram.caption ?? '')) {
+    errors.push('图注不宜出现内部字段名 scq');
+  }
+  if (!/情景—变化—问题/.test(diagram.caption ?? '')) {
+    errors.push('图注应写明情景—变化—问题见正文结构版引入');
+  }
+
+  const top = diagram.levels?.find((l) => l.layer === 'top');
+  const middle = diagram.levels?.find((l) => l.layer === 'middle');
+  if (!top) {
+    errors.push('图缺少顶层');
+  }
+  if (!middle) {
+    errors.push('图缺少中间层');
+    return errors;
+  }
+
+  const topItems = top?.items ?? [];
+  if (topItems.length !== 1) {
+    errors.push('图顶层应只放一条结构版总建议');
+  }
+  const topText = topItems[0]?.text ?? '';
+  if (topText !== LESSON47_CONCLUSION) {
+    errors.push('图顶层应与 LESSON47_CONCLUSION 逐字一致');
+  }
+
+  const middleIds = (middle.items ?? []).map((i) => i.id);
+  const reasonIds = new Set(middleIds);
+  const rItems = (middle.items ?? []).filter((i) => i.id?.startsWith('r'));
+  if (rItems.length !== 3 || middleIds.length !== 3) {
+    errors.push('图中间层应正好三条并列行动 r1–r3');
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const item = middle.items?.find((r) => r.id === `r${i + 1}`);
+    if (item && item.text !== LESSON47_REASON_TITLES[i]) {
+      errors.push(`图解 r${i + 1} 应与理由标题逐字一致`);
+    }
+  }
+
+  const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
+  if (facts.length !== 6) {
+    errors.push('图底层应含会员月刊案例六条事实');
+  }
+
+  for (const snippet of LESSON47_FACT_SNIPPETS) {
+    if (!facts.some((f) => f.text === snippet)) {
+      errors.push(`图底层事实应与课文一致：「${snippet.slice(0, 14)}…」`);
+    }
+  }
+
+  const factOrder = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
+  for (let i = 0; i < factOrder.length; i++) {
+    if (facts[i]?.id !== factOrder[i]) {
+      errors.push('图底层事实顺序应为 f1–f6 按 r1(f1,f2)→r2(f3,f4)→r3(f5,f6) 排列');
+      break;
+    }
+  }
+
+  const expectedSupports = {
+    f1: 'r1',
+    f2: 'r1',
+    f3: 'r2',
+    f4: 'r2',
+    f5: 'r3',
+    f6: 'r3',
+  };
+  for (const f of facts) {
+    if (!f.supports || !reasonIds.has(f.supports)) {
+      errors.push(`事实「${f.text?.slice(0, 12)}…」的 supports 必须指向有效理由 id`);
+    }
+    if (expectedSupports[f.id] && f.supports !== expectedSupports[f.id]) {
+      errors.push(`事实 ${f.id} 应 supports ${expectedSupports[f.id]}，不宜挂在其他理由下`);
+    }
+  }
+
+  if (facts.some((f) => /投影仪|灯泡|食堂/.test(f.text ?? ''))) {
+    errors.push('图解事实层不得含旁支内容');
+  }
+
+  const caseConclusion = lessonText.match(/conclusion="([^"]+)"/)?.[1] ?? '';
+  if (caseConclusion && caseConclusion !== LESSON47_CONCLUSION) {
+    errors.push('课文 conclusion 应与 LESSON47_CONCLUSION 逐字一致');
   }
 
   return errors;
