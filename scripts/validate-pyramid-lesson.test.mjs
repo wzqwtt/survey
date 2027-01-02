@@ -92,6 +92,8 @@ import {
   validateLesson45Diagram,
   validateLesson46Content,
   validateLesson46Diagram,
+  validateLesson47Content,
+  validateLesson47Diagram,
 } from './validate-pyramid-lesson.mjs';
 
 test('parseFrontMatter reads keys', () => {
@@ -4268,6 +4270,53 @@ test('validateLessonFile accepts lesson 46 fixture when present', () => {
   const lesson = path.join(
     root,
     'docs/learning/thinking/pyramid-principle-daily/2027-01-01-lesson-46.mdx',
+  );
+  if (!fs.existsSync(lesson)) {
+    return;
+  }
+  const r = validateLessonFile(lesson, root);
+  assert.equal(r.ok, true, r.errors?.join('; '));
+});
+
+test('validateLesson47Content requires fictional label', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr47-'));
+  const badSnippet = `---
+lesson: 47
+sidebar_position: 48
+---
+上一课（第 46 课）我们练过，拿到一篇汇报或方案草稿后，先判断它主要卡在引入、推理、建议中的哪一环；只卡一环就先修那一环；三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。
+`;
+  const errors = validateLesson47Content(badSnippet, root);
+  assert.ok(errors.some((e) => e.includes('虚构')));
+});
+
+test('validateLesson47Diagram rejects bad supports', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const diagramPath = path.join(root, 'src/data');
+  const diagramFile = path.join(diagramPath, 'pyramid-lesson-47-diagram.json');
+  if (!fs.existsSync(diagramFile)) {
+    return;
+  }
+  const backup = fs.readFileSync(diagramFile, 'utf8');
+  try {
+    const diagram = JSON.parse(backup);
+    const factsLevel = diagram.levels?.find((l) => l.id === 'facts');
+    if (factsLevel?.items?.[0]) {
+      factsLevel.items[0].supports = 'r99';
+    }
+    fs.writeFileSync(diagramFile, JSON.stringify(diagram));
+    const errors = validateLesson47Diagram(root);
+    assert.ok(errors.some((e) => e.includes('supports')));
+  } finally {
+    fs.writeFileSync(diagramFile, backup);
+  }
+});
+
+test('validateLessonFile accepts lesson 47 fixture when present', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const lesson = path.join(
+    root,
+    'docs/learning/thinking/pyramid-principle-daily/2027-01-02-lesson-47.mdx',
   );
   if (!fs.existsSync(lesson)) {
     return;

@@ -1,0 +1,164 @@
+---
+series: pyramid
+sidebar_position: 48
+sidebar_label: 第47课
+title: 第47课：应用：先判断草稿卡在「引入、推理、建议」哪一环
+description: 把第46课三环诊断顺序落到测试环境排队治理草稿改稿：三环都卡则按引入→推理→建议依次修；原创虚构案例，事实与不确定性自洽。
+tags: [金字塔原理, 每日学习]
+date: 2027-01-02
+lesson: 47
+one_liner: 把第 46 课的三环诊断顺序用到改稿上：先逐环判断引入、推理、建议，三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。
+---
+
+import PyramidSeriesRoot from '@site/src/components/pyramid-series/PyramidSeriesRoot';
+import LessonChrome from '@site/src/components/pyramid-series/LessonChrome';
+import CourseRoadmap from '@site/src/components/pyramid-series/CourseRoadmap';
+import LessonHero from '@site/src/components/pyramid-series/LessonHero';
+import PyramidDiagram from '@site/src/components/pyramid-series/PyramidDiagram';
+import CaseCompare from '@site/src/components/pyramid-series/CaseCompare';
+import MicroExercise from '@site/src/components/pyramid-series/MicroExercise';
+import CollapsiblePanel from '@site/src/components/pyramid-series/CollapsiblePanel';
+import ReviewPrompt from '@site/src/components/pyramid-series/ReviewPrompt';
+import diagram from '@site/src/data/pyramid-lesson-47-diagram.json';
+
+<PyramidSeriesRoot>
+
+<LessonChrome
+  seriesTitle="《金字塔原理》每日一小课"
+  lessonLabel="第47课：应用：先判断草稿卡在「引入、推理、建议」哪一环"
+  designMinutes="3 到 5 分钟"
+  localeDate="2027-01-02"
+/>
+
+<CourseRoadmap currentLesson={47} />
+
+<LessonHero oneLiner="把第 46 课的三环诊断顺序用到改稿上：先逐环判断引入、推理、建议，三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。" />
+
+上一课（第 46 课）我们练过，拿到一篇汇报或方案草稿后，先判断它主要卡在引入、推理、建议中的哪一环；只卡一环就先修那一环；三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。
+
+今天只练一件事：**把这套三环诊断顺序，落到某企业内部研发平台「测试环境排队拥堵治理」汇报草稿上，示范三环都卡时如何按引入 → 推理 → 建议依次改稿**。本课是应用练习，不是新概念课，也不是阶段复习课。不整篇重讲第 4、8、9、10、11 课，也不代替第 36–46 课的分项练习。本课案例与微练习均为原创虚构，不是原书案例，也不是真实事件。
+
+## 为什么要把三环诊断用到改稿上
+
+第 46 课已教你**先诊断、再动手**：引入环对准读者心里的问题；推理环把同类事实收成并列见解，或把推演写成链；建议环写出可执行分工与验收口径。知道顺序不等于真改过一稿。很多草稿会**三环同时发软**：开头讲愿景、中间乱并列、结尾喊口号——若不分环处理，容易越改越散。
+
+[课程页](https://www.barbaraminto.com/course)在 **How to Build a Pyramid** 中写明：how to **identify the reader's question**, and then use the pyramid rules to discover and organize the points needed to **answer that question**。在 **How to Deal with Action Ideas** 中还有：present recommendations so that they **provoke action** and **lead to change**。
+
+[Pearson 书目页](https://www.pearson.com/en-gb/subject-catalog/p/the-pyramid-principle/P200000015259/9781292763255)的**出版社公开介绍**写明 “**organise your thinking before you start writing**” 与 “using the powerful **pyramid structure**”。
+
+下列三步是**本系列教学设计的应用步骤**，用来把第 46 课诊断落到改稿动作上；**不是原书目录顺序，也不是作者官方的固定流程**：
+
+1. **引入环（第 4、8、11 课要点）**：用读者已接受的常态与随之出现的变化，把「本季度要不要批准采购新增二十个独占测试节点？」写进正文开头；别让顶端先讲研发效能文化或无关议题。
+2. **推理环（第 10、44–45 课要点）**：去掉「理由一、二、三」假标签，把六条事实收成三组同类并列归纳，共同支撑总建议；不把「排队久 → 所以买机器 → 因此全员上服务网格」拆成并列理由。
+3. **建议环（第 9 课要点）**：写出总建议、三项分工与六周后提议复盘节点；不停在「高度重视研发体验、加强跨部门协同」。
+
+对着主案例：啰嗦版**三环都卡**——引入讲文化、没对准二十节点采购；推理把现象与推论假并列；建议只有口号。结构版在**不增删六条事实**的前提下，按上述三步依次改稿。与第 46 课「只卡建议环」的运维复盘案例形成互补：本课练**三环都缺，必须串联**。
+
+<PyramidDiagram data={diagram} />
+
+<CaseCompare
+  scene="场景：某企业内部研发平台向基础设施委员会提交季度治理汇报，回应：过去四周测试环境平均排队约四十八小时，本季度要不要批准采购新增二十个独占测试节点？"
+  verbose="平台要打造世界一流研发效能文化，建议全体员工拥抱云原生与服务网格。理由一：过去四周研发同学申请测试环境平均要等约四十八小时。理由二：因此要本季度立刻采购新增二十个独占节点。理由三：队列监控显示约七成拥堵在工作日上午十点到下午两点，所以平台必须尽快全面上服务网格。过去四周，研发同学提交测试环境申请后，平均排队等待约四十八小时才能拿到独占环境。队列监控显示，约七成拥堵发生在工作日上午十点到下午两点之间提交的申请。平台运维组统计，约四成超时排队卡在等待数据库快照恢复，而不是计算节点本身不足。现有共享测试池节点数近三个月没有扩容，好像仍按去年峰值容量在跑。财务侧本季度弹性预算窗口据说还在审批链上，还不确定能不能批出新增二十个节点的采购。去年批准的备用算力扩容资金好像已全部投入使用，本季度若采购二十节点须重新走弹性预算，还不确定审批节奏。食堂无辣线路上周刚上线，与测试池扩容无关。因此，建议高度重视研发体验，加强平台运维与研发代表协同，持续推进测试环境治理现代化。"
+  scq={{
+    situation: '过去四个季度，共享测试池在常规月份基本能在二十四小时内分到独占环境。',
+    complication: '过去四周平均排队等待升到约四十八小时。',
+    question: '本季度要不要批准采购新增二十个独占测试节点？',
+  }}
+  conclusion="建议本季度暂不一刀切采购新增二十个独占测试节点，而是由平台运维组、DBA 小组与研发代表分三项动作缓解工作日上午高峰排队，并在六周后（提议复盘节点）复核平均等待是否仍高于三十六小时。"
+  reasons={[
+    {
+      title: '平台运维组在工作日上午十点到下午两点推行申请错峰与临时共享优先级（约七成拥堵集中该时段，不必全周一刀切加机器）',
+      facts: [
+        '过去四周，研发同学提交测试环境申请后，平均排队等待约四十八小时才能拿到独占环境。',
+        '队列监控显示，约七成拥堵发生在工作日上午十点到下午两点之间提交的申请。',
+      ],
+    },
+    {
+      title: 'DBA 小组先梳理数据库快照恢复链路的平均耗时与重试情况（约四成排队卡在恢复而非算力不足；共享池近三月好像仍按去年峰值容量在跑）',
+      facts: [
+        '平台运维组统计，约四成超时排队卡在等待数据库快照恢复，而不是计算节点本身不足。',
+        '现有共享测试池节点数近三个月没有扩容，好像仍按去年峰值容量在跑。',
+      ],
+    },
+    {
+      title: '研发代表先与财务对齐本季度弹性预算审批节点（据说还在审批链上，还不确定能否批出二十个节点采购），核清前不启动独占扩容采购',
+      facts: [
+        '财务侧本季度弹性预算窗口据说还在审批链上，还不确定能不能批出新增二十个节点的采购。',
+        '去年批准的备用算力扩容资金好像已全部投入使用，本季度若采购二十节点须重新走弹性预算，还不确定审批节奏。',
+      ],
+    },
+  ]}
+  compareNotes={[
+    '啰嗦版与结构版使用同一批六条事实与保留词（「约」「好像」「据说」「还不确定」等保持原样）；差别在三环是否对症改写，没有新增节点数或未经标明的既定审批结论。',
+    '诊断：引入环卡在文化愿景与服务网格，没写清二十节点采购问题；推理环把排队、采购、服务网格混成假并列；建议环停在高度重视与持续推进现代化。',
+    '改稿顺序：先补 SCQ 与读者问题；再收成三组归纳并列行动；最后写出暂不一刀切采购、三项分工与六周后提议复盘节点，并与图解顶层逐字一致。',
+    '食堂无辣线路旁支只留在啰嗦版；结构版与图解不含旁支。',
+  ]}
+/>
+
+<MicroExercise
+  prompt="（以下为原创虚构草稿片段，不是真实医院项目。）某社区医院门诊部要向院办申请：要不要在春节前更换门诊大厅两块叫号屏？正文开头已写清：过去两年两块屏在高峰时段基本可用；上周有一块在十点前后偶发整屏闪白约两分钟；院办要决定是否在春节前换两块十寸屏，预算牌价约四万八千元。结尾也写明了若同意，由信息科春节前两周联系供应商到场拆换，急诊科保留一块旧屏备用。但中间把「消防规范要求疏散通道附近电子屏须有备用电源」和「据说老线路好似扛不住两台新屏同时开机」写成并列理由一、二，第三句直接写「因此下周五前必须两块一起换完」。若要按第 46 课先判断卡在哪一环、再对症改稿，你最该先做什么？"
+  options={[
+    {
+      id: 'A',
+      text: '先重写引入情景，因为正文没写候诊量大不大。',
+    },
+    {
+      id: 'B',
+      text: '先修推理环：规范前提与线路负荷不宜假并列，「因此下周五必须换完」也不能跳过供应商排期；引入与结尾动作已合格，不必先推倒建议环。',
+    },
+    {
+      id: 'C',
+      text: '先加口号式建议，如「建议各方提高认识、协同推进」，让读者更有紧迫感。',
+    },
+  ]}
+  correctId="B"
+  explanation="引入环已用常态、闪白变化与「春节前换不换屏」收住；建议环已写信息科拆换与急诊备用屏。主要卡在推理环：把规范前提与据说线路写成假并列，并用「因此」推出过强时间表。应先修推理关系，而不是重写合格引入（A）或把建议改回口号（C）。"
+/>
+
+<ReviewPrompt
+  questions={[
+    '你拿到三环都软的草稿时，会不会真的按引入 → 推理 → 建议顺序改，还是习惯从最关心的那一环直接动笔？',
+    '若只有推理环发软、引入与建议已合格，你还会先把引入重写一遍吗？',
+    '改稿后你会核对六条事实与「好像」「据说」「还不确定」是否与原草稿一致吗？',
+  ]}
+/>
+
+<CollapsiblePanel title="适用边界">
+  <p>这一课是应用练习：练把第 46 课三环诊断落到改稿，不是阶段复习，也不代替第 36–46 课分项或复习练习。</p>
+  <ul>
+    <li>「引入 → 推理 → 建议」串联步骤是本系列教学设计，不是 Pearson 公开目录顺序，也不是作者规定的官方检查流程。</li>
+    <li>本课主案例故意三环都卡，以便示范串联改稿；你的草稿可能只卡一环（如第 46 课只卡建议环），那时只修那一环即可。</li>
+    <li>判断必须对症：不要把推理问题当成引入问题，也不要在读者问题仍错位时只抛光建议措辞。</li>
+    <li>不提前写尚未定稿的后续课次；本系列学习顺序是自拟路线，不是原书 12 章课表。</li>
+  </ul>
+</CollapsiblePanel>
+
+<CollapsiblePanel title="可靠来源">
+  <ul>
+    <li>
+      <a href="https://www.barbaraminto.com/course">课程页</a>：**How to Build a Pyramid** — identify the reader's question；**How to Deal with Action Ideas** — provoke action and lead to change。
+    </li>
+    <li>
+      <a href="https://www.barbaraminto.com/concept">概念页</a>：相似事实收成组、抽出见解、组成金字塔；本课用来说明三组事实如何支撑可执行总建议。
+    </li>
+    <li>
+      <a href="https://www.pearson.com/en-gb/subject-catalog/p/the-pyramid-principle/P200000015259/9781292763255">
+        Pearson 书目页
+      </a>
+      ：**出版社公开介绍**含 organise your thinking before you start writing、pyramid structure。
+    </li>
+    <li>
+      <a href="https://www.barbaraminto.com/textbook">教材页</a>：1996 教材与 12 章表述不是本每日课表。
+    </li>
+    <li>
+      <a href="https://www.asd-ste100.org/">ASD-STE100</a> 与{' '}
+      <a href="https://www.asd-europe.org/standards-specifications/simplified-technical-english/what-are-the-basics-of-simplified-technical-english/">
+        ASD 简介
+      </a>
+      ：只用于说明课文写法的借鉴来源。
+    </li>
+  </ul>
+</CollapsiblePanel>
+
+</PyramidSeriesRoot>
