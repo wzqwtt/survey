@@ -16449,7 +16449,7 @@ const LESSON47_SCQ_QUESTION = '本季度要不要批准采购新增二十个独�
 
 const LESSON47_REASON_TITLES = [
   '平台运维组在工作日上午十点到下午两点推行申请错峰与临时共享优先级（约七成拥堵集中该时段，不必全周一刀切加机器）',
-  'DBA 小组先梳理数据库快照恢复链路的平均耗时与重试情况（约四成排队卡在恢复而非算力不足；共享池近三月好像仍按去年峰值容量在跑）',
+  'DBA 小组先梳理数据库快照恢复链路的平均耗时与重试情况（约四成排队卡在恢复而非算力不足；快照恢复任务近三月好像仍按去年全量导入脚本在跑）',
   '研发代表先与财务对齐本季度弹性预算审批节点（据说还在审批链上，还不确定能否批出二十个节点采购），核清前不启动独占扩容采购',
 ];
 
@@ -16457,7 +16457,7 @@ const LESSON47_FACT_SNIPPETS = [
   '过去四周，研发同学提交测试环境申请后，平均排队等待约四十八小时才能拿到独占环境。',
   '队列监控显示，约七成拥堵发生在工作日上午十点到下午两点之间提交的申请。',
   '平台运维组统计，约四成超时排队卡在等待数据库快照恢复，而不是计算节点本身不足。',
-  '现有共享测试池节点数近三个月没有扩容，好像仍按去年峰值容量在跑。',
+  '数据库快照恢复任务近三个月没有改造，好像仍按去年全量导入脚本在跑。',
   '财务侧本季度弹性预算窗口据说还在审批链上，还不确定能不能批出新增二十个节点的采购。',
   '去年批准的备用算力扩容资金好像已全部投入使用，本季度若采购二十节点须重新走弹性预算，还不确定审批节奏。',
 ];
@@ -16577,6 +16577,9 @@ export function validateLesson47Content(text, root = process.cwd()) {
   }
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
+  if (verbose && !verbose.includes(LESSON47_SCQ_SITUATION)) {
+    errors.push('啰嗦版应含与 scq.situation 一致的基线事实');
+  }
   if (verbose && !/世界一流研发效能|服务网格|高度重视研发体验/.test(verbose)) {
     errors.push('啰嗦版宜示范引入错位与口号式建议环');
   }
@@ -16628,6 +16631,13 @@ export function validateLesson47Content(text, root = process.cwd()) {
     }
     if (explanation && !/引入|建议/.test(explanation)) {
       errors.push('MicroExercise 解析应说明引入与建议已合格');
+    }
+    if (microBlock.includes('十寸屏') || /供应商排期/.test(microBlock)) {
+      errors.push('MicroExercise 宜用「大厅叫号屏」表述，且选项不宜引入题干未写的「排期」');
+    }
+    const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
+    if (optionB && !/前置条件|风险|假并列/.test(optionB)) {
+      errors.push('MicroExercise B 宜点明前置条件/风险被假并列后推出过强结论');
     }
   }
 
