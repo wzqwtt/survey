@@ -16440,34 +16440,36 @@ const LESSON47_ONE_LINER =
   '把第 46 课的三环诊断顺序用到改稿上：先逐环判断引入、推理、建议，三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。';
 
 const LESSON47_CONCLUSION =
-  '建议本季度暂不一刀切采购新增二十个独占测试节点，而是由平台运维组、DBA 小组与研发代表分三项动作缓解工作日上午高峰排队，并在六周后（提议复盘节点）复核平均等待是否仍高于三十六小时。';
+  '建议下月改为『保留精简图文月刊 + 每周两条短视频引流』（提议方案），不全面停掉图文，也不启动短视频日更。';
 
-const LESSON47_SCQ_SITUATION =
-  '过去四个季度，共享测试池在常规月份基本能在二十四小时内分到独占环境。';
-const LESSON47_SCQ_COMPLICATION = '过去四周平均排队等待升到约四十八小时。';
-const LESSON47_SCQ_QUESTION = '本季度要不要批准采购新增二十个独占测试节点？';
+const LESSON47_SCQ_SITUATION = '过去一年，会员月刊图文推文平均打开率稳定在 18% 左右。';
+const LESSON47_SCQ_COMPLICATION = '最近两个月打开率降到 11%。';
+const LESSON47_SCQ_QUESTION = '下月要不要全面停掉图文、改成短视频日更？';
 
 const LESSON47_REASON_TITLES = [
-  '平台运维组在工作日上午十点到下午两点推行申请错峰与临时共享优先级（约七成拥堵集中该时段，不必全周一刀切加机器）',
-  'DBA 小组先梳理数据库快照恢复链路的平均耗时与重试情况（约四成排队卡在恢复而非算力不足；快照恢复任务近三月好像仍按去年全量导入脚本在跑）',
-  '研发代表先与财务对齐本季度弹性预算审批节点（据说还在审批链上，还不确定能否批出二十个节点采购），核清前不启动独占扩容采购',
+  '图文仍承担老会员翻找清单与成分表的作用，由内容编辑组精简长文篇幅（提议动作），不必全面停掉图文',
+  '短视频单条完播率约 35%，但引流到券页的点击率好像还没有图文高、是否受发布时间影响还不确定，先由视频拍摄组与会员运营专员按每周两条试发四周（提议周期）观察效果',
+  '视频拍摄组人手吃紧，且外包剪辑月度报价据说多出约三万元、预算能否追加还没跟财务核对完、还不确定，由会员运营专员先与财务核对预算，核清前不启动日更',
 ];
 
 const LESSON47_FACT_SNIPPETS = [
-  '过去四周，研发同学提交测试环境申请后，平均排队等待约四十八小时才能拿到独占环境。',
-  '队列监控显示，约七成拥堵发生在工作日上午十点到下午两点之间提交的申请。',
-  '平台运维组统计，约四成超时排队卡在等待数据库快照恢复，而不是计算节点本身不足。',
-  '数据库快照恢复任务近三个月没有改造，好像仍按去年全量导入脚本在跑。',
-  '财务侧本季度弹性预算窗口据说还在审批链上，还不确定能不能批出新增二十个节点的采购。',
-  '去年批准的备用算力扩容资金好像已全部投入使用，本季度若采购二十节点须重新走弹性预算，还不确定审批节奏。',
+  '会员运营专员抽查发现，老会员最常收藏的是门店优惠清单和新品成分表，图文更方便随时翻找。',
+  '近两月图文推文平均字数拉长到三千字以上，后半段阅读完成率明显偏低。',
+  '上月试发了三条短视频，单条完播率约 35%。',
+  '这三条短视频引流到券页的点击率好像还没有图文高，是否受发布时间影响还不确定。',
+  '视频拍摄组目前只有两人，还要兼顾门店活动拍摄，按日更节奏脚本和剪辑产能明显跟不上。',
+  '外包剪辑的月度报价据说要多出约三万元，市场部季度预算能不能追加还没跟财务核对完，还不确定。',
 ];
 
 const LESSON47_BANNED_MAIN_SCENES = [
   '周末双班',
   '大客户工单',
   'B2B 云服务',
-  '大班直播',
-  '政务 Redis',
+  '共享测试池',
+  '测试环境',
+  'DBA',
+  '研发代表',
+  '独占测试节点',
   '叫号屏',
   '四万八千元',
 ];
@@ -16536,7 +16538,7 @@ export function validateLesson47Content(text, root = process.cwd()) {
 
   for (const snippet of LESSON47_FACT_SNIPPETS) {
     if (!text.includes(snippet)) {
-      errors.push(`CaseCompare/图解应保留测试池案例事实：「${snippet.slice(0, 16)}…」`);
+      errors.push(`CaseCompare/图解应保留会员月刊案例事实：「${snippet.slice(0, 16)}…」`);
     }
   }
 
@@ -16549,8 +16551,16 @@ export function validateLesson47Content(text, root = process.cwd()) {
     }
   }
 
-  if (!/测试环境|研发平台|共享测试池/.test(text)) {
-    errors.push('主案例宜使用企业内部研发平台测试环境排队场景');
+  const caseBlockEarly = text.includes('<CaseCompare')
+    ? text.slice(text.indexOf('<CaseCompare'), text.indexOf('/>', text.indexOf('<CaseCompare')) + 2)
+    : '';
+  if (!/零售|会员月刊|打开率/.test(caseBlockEarly)) {
+    errors.push('主案例宜使用零售连锁会员月刊改版场景');
+  }
+  for (const role of ['内容编辑组', '视频拍摄组', '会员运营专员', '财务']) {
+    if (caseBlockEarly && !caseBlockEarly.includes(role)) {
+      errors.push(`啰嗦版主案例应明确交代角色：${role}`);
+    }
   }
 
   const hedgeTokens = ['好像', '还不确定', '约', '据说'];
@@ -16568,7 +16578,7 @@ export function validateLesson47Content(text, root = process.cwd()) {
     errors.push('结构版 scq 应保留合格引入的情景与变化');
   }
   if (!/scq=\{\{/.test(caseBlock + text) || !text.includes(LESSON47_SCQ_QUESTION)) {
-    errors.push('CaseCompare 应通过 scq 属性保留二十节点采购问题');
+    errors.push('CaseCompare 应通过 scq 属性保留停图文改日更的决策问题');
   }
 
   const structuredConclusion = caseBlock.match(/conclusion="([^"]+)"/)?.[1] ?? '';
@@ -16578,17 +16588,28 @@ export function validateLesson47Content(text, root = process.cwd()) {
 
   const verbose = caseBlock.match(/verbose="([^"]*)"/)?.[1] ?? '';
   if (verbose && !verbose.includes(LESSON47_SCQ_SITUATION)) {
-    errors.push('啰嗦版应含与 scq.situation 一致的基线事实');
+    errors.push('啰嗦版应含与 scq 情景一致的打开率基线');
   }
-  if (verbose && !/世界一流研发效能|服务网格|高度重视研发体验/.test(verbose)) {
+  if (verbose && !verbose.includes(LESSON47_SCQ_COMPLICATION)) {
+    errors.push('啰嗦版应含与 scq 变化一致的打开率下降');
+  }
+  if (verbose && !/短视频时代|流量红利|转变思维|拥抱短视频浪潮/.test(verbose)) {
     errors.push('啰嗦版宜示范引入错位与口号式建议环');
   }
   if (verbose && !/理由一|理由二|理由三/.test(verbose)) {
     errors.push('啰嗦版宜示范推理环假并列标签');
   }
 
-  if (!/食堂无辣|食堂/.test(text)) {
-    errors.push('啰嗦版宜含不参与成理由的旁支（食堂无辣线路）');
+  if (!/投影仪|灯泡/.test(text)) {
+    errors.push('啰嗦版宜含不参与成理由的旁支（会议室投影仪灯泡）');
+  }
+
+  if (/三环同时发软|推理环发软/.test(text)) {
+    errors.push('正文宜用「三环同时卡住」「推理环薄弱」等表述，不宜用「发软」');
+  }
+
+  if (/不提前写尚未定稿/.test(text)) {
+    errors.push('读者可见正文不宜保留编辑说明（不提前写尚未定稿等）');
   }
 
   const reasonTitles = [...text.matchAll(/title:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -16632,11 +16653,14 @@ export function validateLesson47Content(text, root = process.cwd()) {
     if (explanation && !/引入|建议/.test(explanation)) {
       errors.push('MicroExercise 解析应说明引入与建议已合格');
     }
+    if (explanation && !/传闻|据说|定论/.test(explanation)) {
+      errors.push('MicroExercise 解析应提醒不要把据说线路写成定论');
+    }
     if (microBlock.includes('十寸屏') || /供应商排期/.test(microBlock)) {
       errors.push('MicroExercise 宜用「大厅叫号屏」表述，且选项不宜引入题干未写的「排期」');
     }
     const optionB = microBlock.match(/id:\s*'B'[\s\S]*?text:\s*'([^']+)'/)?.[1] ?? '';
-    if (optionB && !/前置条件|风险|假并列/.test(optionB)) {
+    if (optionB && !/前置条件|风险|假并列|据说/.test(optionB)) {
       errors.push('MicroExercise B 宜点明前置条件/风险被假并列后推出过强结论');
     }
   }
@@ -16698,8 +16722,14 @@ export function validateLesson47Diagram(root, lessonText = '') {
   if (!/虚构/.test(diagram.caption ?? '')) {
     errors.push('图注应标明虚构教学案例');
   }
-  if (!/六条|结构版|scq/i.test(diagram.caption ?? '')) {
-    errors.push('图注应说明情景引入见正文结构版、图聚焦六条事实');
+  if (!/六条事实|三条行动/.test(diagram.caption ?? '')) {
+    errors.push('图注应说明情景—变化—问题见正文引入、图聚焦六条事实');
+  }
+  if (/\bscq\b/i.test(diagram.caption ?? '')) {
+    errors.push('图注不宜出现内部字段名 scq');
+  }
+  if (!/情景—变化—问题/.test(diagram.caption ?? '')) {
+    errors.push('图注应写明情景—变化—问题见正文结构版引入');
   }
 
   const top = diagram.levels?.find((l) => l.layer === 'top');
@@ -16737,7 +16767,7 @@ export function validateLesson47Diagram(root, lessonText = '') {
 
   const facts = diagram.levels?.find((l) => l.id === 'facts')?.items ?? [];
   if (facts.length !== 6) {
-    errors.push('图底层应含测试池案例六条事实');
+    errors.push('图底层应含会员月刊案例六条事实');
   }
 
   for (const snippet of LESSON47_FACT_SNIPPETS) {
@@ -16771,7 +16801,7 @@ export function validateLesson47Diagram(root, lessonText = '') {
     }
   }
 
-  if (facts.some((f) => /食堂|无辣/.test(f.text ?? ''))) {
+  if (facts.some((f) => /投影仪|灯泡|食堂/.test(f.text ?? ''))) {
     errors.push('图解事实层不得含旁支内容');
   }
 

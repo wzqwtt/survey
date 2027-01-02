@@ -4280,14 +4280,18 @@ test('validateLessonFile accepts lesson 46 fixture when present', () => {
 
 test('validateLesson47Content requires fictional label', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pyr47-'));
-  const badSnippet = `---
+  try {
+    const badSnippet = `---
 lesson: 47
 sidebar_position: 48
 ---
 上一课（第 46 课）我们练过，拿到一篇汇报或方案草稿后，先判断它主要卡在引入、推理、建议中的哪一环；只卡一环就先修那一环；三环都卡则按「引入 → 推理 → 建议」依次改稿；事实与原有不确定性保持原样。
 `;
-  const errors = validateLesson47Content(badSnippet, root);
-  assert.ok(errors.some((e) => e.includes('虚构')));
+    const errors = validateLesson47Content(badSnippet, root);
+    assert.ok(errors.some((e) => e.includes('虚构')));
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
 });
 
 test('validateLesson47Diagram rejects bad supports', () => {
